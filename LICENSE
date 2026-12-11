@@ -22,9 +22,10 @@ SOFTWARE.
 
 ---
 
-The MIT License above covers the source code. It does NOT cover the photographs
-in `sample/` and the screenshots in `docs/`: those are © 2026 Martino Crippa,
-all rights reserved. They are distributed only so the game can show each car
-next to the photo it was built from; do not reuse them elsewhere.
+The MIT License above covers the source code. It does NOT cover the drawings
+in `art/` (characters, vehicles, tracks, interface, effects): those are
+© 2026 Martino Crippa, all rights reserved. They are distributed only so the
+game can be played; do not reuse them elsewhere. The fonts in `art/fonts/` keep
+their own licences.
 
 Third-party components are listed in THIRD_PARTY.md.

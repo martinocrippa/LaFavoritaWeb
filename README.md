@@ -31,4 +31,4 @@ Dal terzo giocatore in poi servono i gamepad. I tasti si cambiano nelle opzioni.
 
 ## Licenze
 
-Codice sotto licenza MIT (vedi [LICENSE](LICENSE)). Componenti di terzi e font: [THIRD_PARTY.md](THIRD_PARTY.md).
+Codice sotto licenza MIT (vedi [LICENSE](LICENSE)). I disegni in `art/` restano di tutti i diritti riservati. Componenti di terzi e font: [THIRD_PARTY.md](THIRD_PARTY.md).
