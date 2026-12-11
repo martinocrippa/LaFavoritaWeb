@@ -1,10 +1,11 @@
 {
   "$note": "Comportamento di armi, urti, ostacoli, raccolte, carburante e AI (master spec §6–§8, §17.1; D142–D150). Tutti valori iniziali di bilanciamento, da verificare nei test di gioco. Distanze longitudinali in segmenti, laterali in mezze larghezze di strada.",
-  "racerBox": { "lengthSegments": 1.0, "width": 0.5 },
+  "$racerBox": "Autore 11/12 (D269): gli avversari urtavano anche da lontano. Scatola da 1.0×0.5 a 0.6×0.4, spinta laterale da 0.3 a 0.2.",
+  "racerBox": { "lengthSegments": 0.6, "width": 0.4, "projectileReachSegments": 0.6 },
   "startCalm": { "$note": "D257: partenza tranquilla. Per i primi seconds dopo il via le AI tengono la corsia della griglia, non sparano e non sbagliano; i contatti spingono soltanto (niente danno, frenata o ribaltamento). Poi in easeSeconds tornano alla guida normale.", "seconds": 5, "easeSeconds": 2 },
   "bump": {
     "$note": "Affiancati (distanza longitudinale sotto sideSegments) i mezzi si spingono di lato e basta: si può sorpassare a contatto. Tamponando, chi sta dietro scende a slowShare della velocità di chi sta davanti e prende danno.",
-    "push": 0.3,
+    "push": 0.2,
     "sideSegments": 0.5,
     "slowShare": 0.93,
     "damage": 3,
@@ -157,6 +158,8 @@
     "defendRangeSegments": 5,
     "rubberBandGapShareOfLap": 0.08,
     "rubberBandMaxShare": 1.02,
+    "$catchUpShare": "Autore 12/12: dopo uno schianto da primo la rimonta dev'essere possibile. Davanti a un giocatore il computer rallenta almeno di questa quota (come rubberBand, a pieno a rubberBandGapShareOfLap di distacco), anche in Hard e Crazy.",
+    "catchUpShare": 0.13,
     "hardCurve": 4.5,
     "hardCurveSpeedShare": 0.7
   }

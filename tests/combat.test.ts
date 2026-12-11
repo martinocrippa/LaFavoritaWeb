@@ -253,7 +253,8 @@ test('combat: stopped against a cypress, the driver steers back onto the road (D
   const back = { ...IDLE, accelerate: true, steer: -1 };
   run(s, 0.3, [back]);
   assert.ok(r.x < solid.def.offset - 0.3, 'bounced off the cypress');
-  run(s, 3, [back]);
+  // Steering until the road is under the wheels (held to full lock for long, it crosses the road).
+  for (let t = 0; t < 3 && Math.abs(r.x) > 1; t += 0.1) run(s, 0.1, [back]);
   assert.ok(Math.abs(r.x) <= 1, `back on the road (x ${r.x.toFixed(2)})`);
   assert.equal(r.stun, null);
 });

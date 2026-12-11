@@ -6,7 +6,9 @@
   "brakeSeconds": 1,
   "coastSeconds": 5,
   "offroadBrakeSeconds": 2,
-  "offroadSpeedShare": 0.25,
+  "$offroad": "Autore 11/12 (D269): fuori strada era difficile rientrare. Velocità minima fuori strada da 0.25 a 0.35 e sterzo fuori strada almeno offroadSteerShare.",
+  "offroadSpeedShare": 0.35,
+  "offroadSteerShare": 0.7,
   "$climb": "D269 (autore 11/12: \"salita rallenta un po'\"): in salita la velocità massima cala fino a slowShare e l'accelerazione fino a accelShare, nelle salite più ripide (pendenza full); in pianura e in discesa niente. Vale per tutti, piloti del computer compresi.",
   "climb": { "full": 0.5, "slowShare": 0.12, "accelShare": 0.35 },
   "$surfaces": "D269 (D314): aderenza del fondo stradale. grip moltiplica lo sterzo (la spinta fuori curva resta uguale); slideSeconds è il ritardo con cui il mezzo segue lo sterzo (scivola); brakeShare e coastShare moltiplicano frenata e rallentamento senza gas (frenata più lunga). Terra e legno come prima. D318: l'asfalto di T12 tiene di più (sterzo e frenata).",
@@ -31,5 +33,6 @@
   "kmhAtMaxSpeed": 120,
   "startGrid": { "rowGapSegments": 6, "lineGapSegments": 4, "lanes": [-0.65, 0, 0.65] },
   "$boost": "Strisce turbo sulla strada (autore 11/12, scelta A): messe in automatico sui rettilinei, lontano da partenza, casse e acqua; ci passi sopra e per seconds secondi la velocità massima sale di speedShare e la spinta è più forte. La Gazzosa (scelta B) dà la stessa spinta per drinkSeconds.",
-  "boost": { "padSegments": 8, "padHalfWidth": 0.3, "lanes": [-0.45, 0.45, 0], "straightSegments": 45, "maxCurve": 1.5, "spacingSegments": 140, "keepAwaySegments": 20, "afterStartSegments": 50, "seconds": 1.0, "drinkSeconds": 2.5, "fadeSeconds": 0.6, "speedShare": 1.3, "accelerateSeconds": 1.2 }
+  "$boostEasier": "Autore 12/12: turbo un filo più facile da prendere: strisce da 8 a 12 tratti e da 0,3 a 0,4 di mezza larghezza. Dopo uno schianto, un ribaltamento o un'esplosione si riparte con restartSeconds di spinta (rimonta).",
+  "boost": { "padSegments": 12, "padHalfWidth": 0.4, "restartSeconds": 1.2, "lanes": [-0.45, 0.45, 0], "straightSegments": 45, "maxCurve": 1.5, "spacingSegments": 140, "keepAwaySegments": 20, "afterStartSegments": 50, "seconds": 1.0, "drinkSeconds": 2.5, "fadeSeconds": 0.6, "speedShare": 1.3, "accelerateSeconds": 1.2 }
 }

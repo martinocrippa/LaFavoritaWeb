@@ -4,6 +4,7 @@
 // 3 px block on a 1920×1080 output (INT-011). The view's HUD sits above at full resolution.
 
 import { Container, Graphics, PerspectiveMesh, Rectangle, RenderTexture, Sprite, Texture, TilingSprite, type Renderer } from 'pixi.js';
+import { RoadMesh } from './road-mesh';
 import lightJson from '../../art/props/lf_prop_start_light.json' with { type: 'json' };
 import renderJson from '../../data/render.json' with { type: 'json' };
 // Design's light animation data (INT-017/INT-021): driver height per subject on its vehicle.
@@ -291,6 +292,8 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
 export type RaceTextures = Awaited<ReturnType<typeof loadRaceTextures>>;
 
 const MAX_SPRITES = 300;
+/** Pixels a ground point may sit below the crest line before the sprite is cut (rounding noise). */
+const CLIP_TOLERANCE = 3;
 const WATER_KIT = 'lf_fx_waterkit_rear';
 /** Start/finish arch (INT-022): poles at x 120 and 1080 of its 1200 canvas, standing on the outer rumble edge. */
 const FINISH_ARCH = 'lf_prop_finish_arch';
@@ -339,6 +342,8 @@ export class RaceView {
   private readonly world = new Container();
   private readonly ground = new Graphics();
   private readonly road = new Graphics();
+  /** Grass, rumble, road, lane and start line of the visible strips, one mesh (Pi budget, 12/12). */
+  private roadMesh: RoadMesh | null = null;
   private readonly spriteLayer = new Container();
   private readonly pool: Sprite[] = [];
   private used = 0;
@@ -447,18 +452,22 @@ export class RaceView {
     // The drawing stands on its ground point (manifest anchor), not on the bottom of its canvas: the
     // margin below it, times a tall prop like the farmhouse, made props hover (INT-039).
     if (!tex) return null;
+    const groundY = y;
     y += (1 - (this.tex.anchors.get(tex) ?? 1)) * height;
     if (height < 1 || y - height >= clipY) return null;
     // Behind a crest the bottom of the sprite is hidden by the hill: only the part above clipY is drawn
-    // (drawn whole, houses beyond a rise looked like they were flying).
-    const hidden = y > clipY ? (y - clipY) / height : 0;
+    // (drawn whole, houses beyond a rise looked like they were flying). The cut starts only when the
+    // ground point is really behind the hill (CLIP_TOLERANCE pixels): on rounding noise of a pixel or two
+    // rocks and trees were cut and not cut on alternate frames, and blinked (author 12/12, T08).
+    const hidden = groundY - clipY > CLIP_TOLERANCE ? (y - clipY) / height : 0;
     const shown = hidden > 0 ? this.cropped(tex, 1 - hidden) : tex;
     const s = this.sprite(shown);
     if (!s) return null;
     const width = (height * tex.width) / tex.height;
     s.height = height * (shown.height / tex.height);
     s.width = width * (flip ? -1 : 1);
-    s.position.set(Math.round(x), Math.round(hidden > 0 ? clipY : y));
+    // The top of the drawing stays put whatever the cut (cut in 1/32 steps, the drawing hopped up and down).
+    s.position.set(Math.round(x), Math.round(y - height + s.height));
     return s;
   }
 
@@ -526,6 +535,14 @@ export class RaceView {
 
     const g = this.road;
     g.clear();
+    if (!this.roadMesh) {
+      const colors = [...Object.values(pal).flatMap((v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : Object.values(v ?? {}))), '#222222', '#5E8AA8', '#527E9C']
+        .filter((c): c is string => typeof c === 'string');
+      this.roadMesh = new RoadMesh(colors);
+      this.world.addChildAt(this.roadMesh.mesh, this.world.getChildIndex(this.road));
+    }
+    const rm = this.roadMesh;
+    rm.begin();
     const marks = groundMarksOf(track);
     const markTex = (marks?.assets ?? []).map((id) => this.tex.sprites.get(id)).filter((t): t is Texture => !!t);
     this.marksUsed = 0;
@@ -537,13 +554,14 @@ export class RaceView {
       if (ps.segment.water) {
         // A river under the road: the grass becomes water, edge to edge (author 11/12, D269).
         const w = pal.water ?? ['#5E8AA8', '#527E9C'];
-        this.strip(g, ps, { ...band, grass: (ps.segment.band === 'dark' ? w[1] : w[0]) ?? '#5E8AA8' }, lineAt(ps));
+        this.strip(rm, ps, { ...band, grass: (ps.segment.band === 'dark' ? w[1] : w[0]) ?? '#5E8AA8' }, lineAt(ps));
         continue;
       }
-      this.strip(g, ps, band, lineAt(ps));
+      this.strip(rm, ps, band, lineAt(ps));
       if (marks && markTex.length) this.groundSprites(ps, marks, markTex);
       else if (marks) this.groundMarks(g, ps, marks);
     }
+    rm.end();
     for (let i = this.marksUsed; i < this.marks.length; i++) (this.marks[i] as Sprite).visible = false;
     this.boostPads(g, proj.scanned, track, race);
     this.skidMarks(g, proj.scanned, track, fx);
@@ -884,15 +902,15 @@ export class RaceView {
     }
   }
 
-  private strip(g: Graphics, ps: ProjectedSegment, c: { road: string; grass: string; rumble: string; lane: string | null }, chequer = false) {
+  private strip(m: RoadMesh, ps: ProjectedSegment, c: { road: string; grass: string; rumble: string; lane: string | null }, chequer = false) {
     const { x: x1, y: y1, w: w1 } = ps.near;
     const { x: x2, y: y2, w: w2 } = ps.far;
-    g.rect(0, y2, this.w, y1 - y2).fill(c.grass);
+    m.rect(0, y2, this.w, y1 - y2, c.grass);
     const r1 = w1 / 8;
     const r2 = w2 / 8;
-    g.poly([x1 - w1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - w2 - r2, y2]).fill(c.rumble);
-    g.poly([x1 + w1 + r1, y1, x1 + w1, y1, x2 + w2, y2, x2 + w2 + r2, y2]).fill(c.rumble);
-    g.poly([x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2]).fill(c.road);
+    m.quad(x1 - w1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - w2 - r2, y2, c.rumble);
+    m.quad(x1 + w1 + r1, y1, x1 + w1, y1, x2 + w2, y2, x2 + w2 + r2, y2, c.rumble);
+    m.quad(x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, c.road);
     if (chequer) {
       // Start/finish line: a chequered band across the road, two rows of ten squares.
       const cols = 10;
@@ -907,7 +925,7 @@ export class RaceView {
         for (let i = (ps.segment.index + j) % 2; i < cols; i += 2) {
           const u0 = -1 + (2 * i) / cols;
           const u1 = -1 + (2 * (i + 1)) / cols;
-          g.poly([xa + u0 * wa, ya, xa + u1 * wa, ya, xb + u1 * wb, yb, xb + u0 * wb, yb]).fill('#222222');
+          m.quad(xa + u0 * wa, ya, xa + u1 * wa, ya, xb + u1 * wb, yb, xb + u0 * wb, yb, '#222222');
         }
       }
       return;
@@ -915,7 +933,7 @@ export class RaceView {
     if (c.lane) {
       const l1 = w1 / 40;
       const l2 = w2 / 40;
-      g.poly([x1 - l1, y1, x1 + l1, y1, x2 + l2, y2, x2 - l2, y2]).fill(c.lane);
+      m.quad(x1 - l1, y1, x1 + l1, y1, x2 + l2, y2, x2 - l2, y2, c.lane);
     }
   }
 
@@ -1097,6 +1115,7 @@ export class RaceView {
   destroy(): void {
     // The sky's layers are textures of their own (rasterised for this race): freed with it.
     this.skyRig?.destroy();
+    this.roadMesh?.destroy();
     this.target.destroy(true);
     this.world.destroy({ children: true });
     this.display.destroy();

@@ -107,11 +107,25 @@
    "height": 15
   },
   {
-   "enter": 13,
-   "hold": 14,
-   "leave": 13,
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
    "curve": 4,
    "height": -15
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 2,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 27,
+   "leave": 25,
+   "curve": -4,
+   "height": 15
   },
   {
    "enter": 30,
@@ -205,11 +219,25 @@
    "height": 15
   },
   {
-   "enter": 10,
-   "hold": 10,
-   "leave": 10,
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
    "curve": 3,
    "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": -4,
+   "height": -15
+  },
+  {
+   "enter": 16,
+   "hold": 18,
+   "leave": 16,
+   "curve": -3,
+   "height": 15
   },
   {
    "enter": 30,
@@ -338,11 +366,39 @@
    "height": 5
   },
   {
-   "enter": 26,
-   "hold": 28,
-   "leave": 26,
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
    "curve": 0,
    "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": -3,
+   "height": -5
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 2,
+   "height": 5
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": -2,
+   "height": 0
+  },
+  {
+   "enter": 1,
+   "hold": 1,
+   "leave": 1,
+   "curve": 3,
+   "height": -5
   },
   {
    "enter": 30,
@@ -394,9 +450,23 @@
    "height": 0
   },
   {
-   "enter": 23,
-   "hold": 24,
-   "leave": 23,
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 2,
+   "hold": 3,
+   "leave": 2,
    "curve": 0,
    "height": 0
   },
@@ -474,7 +544,14 @@
    "enter": 30,
    "hold": 30,
    "leave": 30,
-   "curve": 0,
+   "curve": 2,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 20,
+   "leave": 20,
+   "curve": -2,
    "height": 0
   },
   {
@@ -527,27 +604,55 @@
    "height": 0
   },
   {
-   "enter": 6,
-   "hold": 8,
-   "leave": 6,
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 2,
+   "hold": 4,
+   "leave": 2,
    "curve": 0,
    "height": 0
   }
  ],
  "startSegments": [
-  6340
+  7565
  ],
- "finish": 6340,
- "legSegments": 1050,
+ "finish": 7565,
+ "legSegments": 1075,
  "surfaces": [
   [
-   4900,
-   5800,
+   5717,
+   6767,
    "sand"
   ],
   [
-   5800,
-   6540,
+   6767,
+   7765,
    "wood"
   ]
  ],
@@ -594,43 +699,43 @@
   {
    "segment": 10,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.93,
+   "offset": 2.03,
    "height": 4200
   },
   {
    "segment": 17,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.25,
+   "offset": -3.05,
    "height": 4200
   },
   {
    "segment": 24,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.42,
+   "offset": 2.58,
    "height": 4200
   },
   {
    "segment": 31,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.2,
+   "offset": -2.14,
    "height": 4200
   },
   {
    "segment": 38,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.47,
+   "offset": 2.55,
    "height": 4200
   },
   {
    "segment": 45,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.47,
+   "offset": -2.58,
    "height": 4200
   },
   {
    "segment": 52,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.04,
+   "offset": 3.33,
    "height": 4200
   },
   {
@@ -642,115 +747,115 @@
   {
    "segment": 66,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.13,
+   "offset": -2.1,
    "height": 4200
   },
   {
    "segment": 73,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.75,
+   "offset": 2.3,
    "height": 4200
   },
   {
    "segment": 80,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.05,
+   "offset": -3.08,
    "height": 4200
   },
   {
    "segment": 87,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.69,
+   "offset": 2.79,
    "height": 4200
   },
   {
    "segment": 94,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.71,
+   "offset": -2.2,
    "height": 4200
   },
   {
    "segment": 101,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.05,
+   "offset": 2.6,
    "height": 4200
   },
   {
    "segment": 108,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.3,
+   "offset": -2.86,
    "height": 4200
   },
   {
    "segment": 115,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.91,
+   "offset": 2.45,
    "height": 4200
   },
   {
    "segment": 122,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.6,
+   "offset": -3.05,
    "height": 4200
   },
   {
    "segment": 129,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.9,
+   "offset": 2.18,
    "height": 4200
   },
   {
    "segment": 136,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.03,
+   "offset": -3.24,
    "height": 4200
   },
   {
    "segment": 143,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.02,
+   "offset": 2.81,
    "height": 4200
   },
   {
    "segment": 150,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.88,
+   "offset": -2.1,
    "height": 4200
   },
   {
    "segment": 157,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.6,
+   "offset": 2.75,
    "height": 4200
   },
   {
    "segment": 164,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.0,
+   "offset": -3.38,
    "height": 4200
   },
   {
    "segment": 171,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.25,
+   "offset": 2.51,
    "height": 4200
   },
   {
    "segment": 178,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.61,
+   "offset": -2.11,
    "height": 4200
   },
   {
    "segment": 185,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.15,
+   "offset": 2.5,
    "height": 4200
   },
   {
    "segment": 192,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.51,
+   "offset": -2.1,
    "height": 4200
   },
   {
@@ -762,19 +867,19 @@
   {
    "segment": 206,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.38,
+   "offset": 2.07,
    "height": 4200
   },
   {
    "segment": 213,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.17,
+   "offset": -3.09,
    "height": 4200
   },
   {
    "segment": 220,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.1,
+   "offset": 3.31,
    "height": 4200
   },
   {
@@ -786,91 +891,91 @@
   {
    "segment": 234,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.42,
+   "offset": 3.35,
    "height": 4200
   },
   {
    "segment": 241,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.32,
+   "offset": -2.7,
    "height": 4200
   },
   {
    "segment": 248,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.48,
+   "offset": 2.44,
    "height": 4200
   },
   {
    "segment": 255,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.33,
+   "offset": -2.91,
    "height": 4200
   },
   {
    "segment": 262,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.27,
+   "offset": 3.35,
    "height": 4200
   },
   {
    "segment": 269,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.13,
+   "offset": -2.88,
    "height": 4200
   },
   {
    "segment": 276,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.16,
+   "offset": 2.85,
    "height": 4200
   },
   {
    "segment": 283,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.62,
+   "offset": -2.7,
    "height": 4200
   },
   {
    "segment": 290,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.14,
+   "offset": 2.03,
    "height": 4200
   },
   {
    "segment": 297,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.63,
+   "offset": -3.2,
    "height": 4200
   },
   {
    "segment": 304,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.03,
+   "offset": 2.64,
    "height": 4200
   },
   {
    "segment": 311,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.08,
+   "offset": -3.02,
    "height": 4200
   },
   {
    "segment": 318,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.07,
+   "offset": 2.83,
    "height": 4200
   },
   {
    "segment": 325,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.24,
+   "offset": -2.73,
    "height": 4200
   },
   {
    "segment": 332,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.0,
+   "offset": 2.47,
    "height": 4200
   },
   {
@@ -882,31 +987,31 @@
   {
    "segment": 346,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.08,
+   "offset": -2.1,
    "height": 4200
   },
   {
    "segment": 353,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.42,
+   "offset": 2.6,
    "height": 4200
   },
   {
    "segment": 360,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.03,
+   "offset": -2.76,
    "height": 4200
   },
   {
    "segment": 367,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.31,
+   "offset": 3.2,
    "height": 4200
   },
   {
    "segment": 374,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.24,
+   "offset": -2.19,
    "height": 4200
   },
   {
@@ -918,79 +1023,79 @@
   {
    "segment": 388,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.03,
+   "offset": -2.33,
    "height": 4200
   },
   {
    "segment": 395,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.01,
+   "offset": 3.08,
    "height": 4200
   },
   {
    "segment": 402,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.5,
+   "offset": -3.12,
    "height": 4200
   },
   {
    "segment": 409,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.62,
+   "offset": 2.01,
    "height": 4200
   },
   {
    "segment": 416,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.98,
+   "offset": -3.4,
    "height": 4200
   },
   {
    "segment": 423,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.19,
+   "offset": 2.99,
    "height": 4200
   },
   {
    "segment": 430,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.4,
+   "offset": -2.66,
    "height": 4200
   },
   {
    "segment": 437,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.83,
+   "offset": 2.78,
    "height": 4200
   },
   {
    "segment": 444,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.45,
+   "offset": -2.53,
    "height": 4200
   },
   {
    "segment": 451,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.55,
+   "offset": 2.58,
    "height": 4200
   },
   {
    "segment": 458,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.65,
+   "offset": -2.12,
    "height": 4200
   },
   {
    "segment": 465,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.35,
+   "offset": 2.85,
    "height": 4200
   },
   {
    "segment": 472,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.25,
+   "offset": -3.12,
    "height": 4200
   },
   {
@@ -1002,115 +1107,115 @@
   {
    "segment": 486,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.74,
+   "offset": 2.58,
    "height": 4200
   },
   {
    "segment": 493,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.26,
+   "offset": -2.59,
    "height": 4200
   },
   {
    "segment": 500,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.31,
+   "offset": 3.28,
    "height": 4200
   },
   {
    "segment": 507,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.74,
+   "offset": -2.5,
    "height": 4200
   },
   {
    "segment": 514,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.99,
+   "offset": 2.1,
    "height": 4200
   },
   {
    "segment": 521,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.06,
+   "offset": -2.5,
    "height": 4200
   },
   {
    "segment": 528,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.87,
+   "offset": 2.91,
    "height": 4200
   },
   {
    "segment": 535,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.3,
+   "offset": -2.55,
    "height": 4200
   },
   {
    "segment": 542,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.11,
+   "offset": 2.96,
    "height": 4200
   },
   {
    "segment": 549,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.73,
+   "offset": -3.16,
    "height": 4200
   },
   {
    "segment": 556,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.22,
+   "offset": 2.93,
    "height": 4200
   },
   {
    "segment": 563,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.17,
+   "offset": -2.93,
    "height": 4200
   },
   {
    "segment": 570,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.45,
+   "offset": 3.04,
    "height": 4200
   },
   {
    "segment": 577,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.48,
+   "offset": -3.27,
    "height": 4200
   },
   {
    "segment": 584,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.38,
+   "offset": 2.01,
    "height": 4200
   },
   {
    "segment": 591,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.03,
+   "offset": -2.04,
    "height": 4200
   },
   {
    "segment": 598,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.05,
+   "offset": 3.19,
    "height": 4200
   },
   {
    "segment": 605,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.33,
+   "offset": -3.26,
    "height": 4200
   },
   {
    "segment": 612,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.74,
+   "offset": 2.09,
    "height": 4200
   },
   {
@@ -1122,115 +1227,115 @@
   {
    "segment": 626,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.83,
+   "offset": -2.28,
    "height": 4200
   },
   {
    "segment": 633,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.87,
+   "offset": 2.69,
    "height": 4200
   },
   {
    "segment": 640,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.8,
+   "offset": -2.08,
    "height": 4200
   },
   {
    "segment": 647,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.91,
+   "offset": 2.88,
    "height": 4200
   },
   {
    "segment": 654,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.39,
+   "offset": -2.27,
    "height": 4200
   },
   {
    "segment": 661,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.65,
+   "offset": 2.93,
    "height": 4200
   },
   {
    "segment": 668,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.37,
+   "offset": -2.1,
    "height": 4200
   },
   {
    "segment": 675,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.73,
+   "offset": 2.7,
    "height": 4200
   },
   {
    "segment": 682,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.15,
+   "offset": -2.61,
    "height": 4200
   },
   {
    "segment": 689,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.87,
+   "offset": 2.14,
    "height": 4200
   },
   {
    "segment": 696,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.28,
+   "offset": -2.76,
    "height": 4200
   },
   {
    "segment": 703,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.02,
+   "offset": 2.68,
    "height": 4200
   },
   {
    "segment": 710,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.02,
+   "offset": -3.12,
    "height": 4200
   },
   {
    "segment": 717,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.89,
+   "offset": 2.4,
    "height": 4200
   },
   {
    "segment": 724,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.04,
+   "offset": -2.99,
    "height": 4200
   },
   {
    "segment": 731,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.06,
+   "offset": 2.88,
    "height": 4200
   },
   {
    "segment": 738,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.86,
+   "offset": -2.75,
    "height": 4200
   },
   {
    "segment": 745,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.16,
+   "offset": 3.04,
    "height": 4200
   },
   {
    "segment": 752,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.44,
+   "offset": -3.09,
    "height": 4200
   },
   {
@@ -1242,115 +1347,115 @@
   {
    "segment": 766,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.6,
+   "offset": 3.05,
    "height": 4200
   },
   {
    "segment": 773,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.66,
+   "offset": -3.06,
    "height": 4200
   },
   {
    "segment": 780,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.03,
+   "offset": 2.9,
    "height": 4200
   },
   {
    "segment": 787,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.17,
+   "offset": -2.79,
    "height": 4200
   },
   {
    "segment": 794,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.56,
+   "offset": 2.54,
    "height": 4200
   },
   {
    "segment": 801,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.31,
+   "offset": -2.33,
    "height": 4200
   },
   {
    "segment": 808,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.73,
+   "offset": 2.22,
    "height": 4200
   },
   {
    "segment": 815,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.19,
+   "offset": -3.22,
    "height": 4200
   },
   {
    "segment": 822,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.04,
+   "offset": 3.02,
    "height": 4200
   },
   {
    "segment": 829,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.06,
+   "offset": -2.8,
    "height": 4200
   },
   {
    "segment": 836,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.94,
+   "offset": 3.24,
    "height": 4200
   },
   {
    "segment": 843,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.25,
+   "offset": -2.42,
    "height": 4200
   },
   {
    "segment": 850,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.17,
+   "offset": 2.07,
    "height": 4200
   },
   {
    "segment": 857,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.28,
+   "offset": -2.55,
    "height": 4200
   },
   {
    "segment": 864,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.07,
+   "offset": 3.38,
    "height": 4200
   },
   {
    "segment": 871,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.71,
+   "offset": -2.7,
    "height": 4200
   },
   {
    "segment": 878,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.38,
+   "offset": 3.08,
    "height": 4200
   },
   {
    "segment": 885,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.81,
+   "offset": -3.32,
    "height": 4200
   },
   {
    "segment": 892,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.04,
+   "offset": 3.23,
    "height": 4200
   },
   {
@@ -1362,115 +1467,115 @@
   {
    "segment": 906,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.1,
+   "offset": -2.83,
    "height": 4200
   },
   {
    "segment": 913,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.05,
+   "offset": 3.27,
    "height": 4200
   },
   {
    "segment": 920,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.08,
+   "offset": -2.58,
    "height": 4200
   },
   {
    "segment": 927,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.96,
+   "offset": 3.16,
    "height": 4200
   },
   {
    "segment": 934,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.41,
+   "offset": -2.52,
    "height": 4200
   },
   {
    "segment": 941,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.65,
+   "offset": 2.49,
    "height": 4200
   },
   {
    "segment": 948,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.8,
+   "offset": -2.79,
    "height": 4200
   },
   {
    "segment": 955,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.62,
+   "offset": 2.73,
    "height": 4200
   },
   {
    "segment": 962,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.4,
+   "offset": -2.88,
    "height": 4200
   },
   {
    "segment": 969,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.56,
+   "offset": 3.01,
    "height": 4200
   },
   {
    "segment": 976,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.33,
+   "offset": -3.19,
    "height": 4200
   },
   {
    "segment": 983,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.12,
+   "offset": 2.93,
    "height": 4200
   },
   {
    "segment": 990,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.48,
+   "offset": -3.06,
    "height": 4200
   },
   {
    "segment": 997,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.32,
+   "offset": 2.08,
    "height": 4200
   },
   {
    "segment": 1004,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.11,
+   "offset": -2.67,
    "height": 4200
   },
   {
    "segment": 1011,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.98,
+   "offset": 2.1,
    "height": 4200
   },
   {
    "segment": 1018,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.31,
+   "offset": -2.64,
    "height": 4200
   },
   {
    "segment": 1025,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.38,
+   "offset": 2.34,
    "height": 4200
   },
   {
    "segment": 1032,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.96,
+   "offset": -2.09,
    "height": 4200
   },
   {
@@ -1482,115 +1587,115 @@
   {
    "segment": 1046,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.04,
+   "offset": 2.64,
    "height": 4200
   },
   {
    "segment": 1053,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.14,
+   "offset": -3.1,
    "height": 4200
   },
   {
    "segment": 1060,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.19,
+   "offset": 2.57,
    "height": 4200
   },
   {
    "segment": 1067,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.45,
+   "offset": -3.29,
    "height": 4200
   },
   {
    "segment": 1074,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.73,
+   "offset": 2.18,
    "height": 4200
   },
   {
    "segment": 1081,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.72,
+   "offset": -2.05,
    "height": 4200
   },
   {
    "segment": 1088,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.72,
+   "offset": 2.13,
    "height": 4200
   },
   {
    "segment": 1095,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.72,
+   "offset": -2.84,
    "height": 4200
   },
   {
    "segment": 1102,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.28,
+   "offset": 3.39,
    "height": 4200
   },
   {
    "segment": 1109,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.01,
+   "offset": -3.26,
    "height": 4200
   },
   {
    "segment": 1116,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.7,
+   "offset": 2.26,
    "height": 4200
   },
   {
    "segment": 1123,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.82,
+   "offset": -2.91,
    "height": 4200
   },
   {
    "segment": 1130,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.32,
+   "offset": 2.29,
    "height": 4200
   },
   {
    "segment": 1137,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.44,
+   "offset": -2.13,
    "height": 4200
   },
   {
    "segment": 1144,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.29,
+   "offset": 3.19,
    "height": 4200
   },
   {
    "segment": 1151,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.41,
+   "offset": -2.62,
    "height": 4200
   },
   {
    "segment": 1158,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.78,
+   "offset": 2.05,
    "height": 4200
   },
   {
    "segment": 1165,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.4,
+   "offset": -2.5,
    "height": 4200
   },
   {
    "segment": 1172,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.3,
+   "offset": 2.79,
    "height": 4200
   },
   {
@@ -1602,5177 +1707,6640 @@
   {
    "segment": 1186,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.58,
+   "offset": -3.23,
    "height": 4200
   },
   {
    "segment": 1193,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.3,
+   "offset": 3.12,
    "height": 4200
   },
   {
    "segment": 1200,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.57,
+   "offset": -2.74,
    "height": 4200
   },
   {
    "segment": 1207,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.32,
+   "offset": 3.38,
    "height": 4200
   },
   {
    "segment": 1214,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.09,
+   "offset": -2.48,
    "height": 4200
   },
   {
    "segment": 1221,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.45,
+   "offset": 3.31,
    "height": 4200
   },
   {
    "segment": 1228,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.06,
+   "offset": -3.16,
    "height": 4200
   },
   {
    "segment": 1235,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.12,
+   "offset": 2.66,
    "height": 4200
   },
   {
    "segment": 1242,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.66,
+   "offset": -2.45,
    "height": 4200
   },
   {
    "segment": 1249,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.0,
+   "offset": 2.67,
    "height": 4200
   },
   {
    "segment": 1256,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.06,
+   "offset": -2.71,
    "height": 4200
   },
   {
    "segment": 1263,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.17,
+   "offset": 3.3,
    "height": 4200
   },
   {
    "segment": 1270,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.59,
+   "offset": -2.78,
    "height": 4200
   },
   {
    "segment": 1277,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.28,
+   "offset": 3.13,
    "height": 4200
   },
   {
    "segment": 1284,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.87,
+   "offset": -3.13,
    "height": 4200
   },
   {
    "segment": 1291,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.16,
+   "offset": 2.77,
    "height": 4200
   },
   {
    "segment": 1298,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.77,
-   "height": 4200
-  },
-  {
-   "segment": 1300,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.85,
-   "height": 4200
-  },
-  {
-   "segment": 1311,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.48,
-   "height": 4200
-  },
-  {
-   "segment": 1320,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1333,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.62,
-   "height": 4200
-  },
-  {
-   "segment": 1344,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.65,
-   "height": 4200
-  },
-  {
-   "segment": 1350,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1355,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.95,
-   "height": 4200
-  },
-  {
-   "segment": 1366,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.3,
-   "height": 4200
-  },
-  {
-   "segment": 1380,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1382,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1388,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.17,
-   "height": 4200
-  },
-  {
-   "segment": 1399,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.21,
-   "height": 4200
-  },
-  {
-   "segment": 1410,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1421,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.57,
-   "height": 4200
-  },
-  {
-   "segment": 1432,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.8,
-   "height": 4200
-  },
-  {
-   "segment": 1440,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1454,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.24,
-   "height": 4200
-  },
-  {
-   "segment": 1465,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.98,
-   "height": 4200
-  },
-  {
-   "segment": 1470,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1476,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.02,
-   "height": 4200
-  },
-  {
-   "segment": 1487,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.96,
-   "height": 4200
-  },
-  {
-   "segment": 1500,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1502,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1509,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.36,
-   "height": 4200
-  },
-  {
-   "segment": 1520,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.49,
-   "height": 4200
-  },
-  {
-   "segment": 1530,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1542,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.07,
-   "height": 4200
-  },
-  {
-   "segment": 1553,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.96,
-   "height": 4200
-  },
-  {
-   "segment": 1560,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1575,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.84,
-   "height": 4200
-  },
-  {
-   "segment": 1586,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.98,
-   "height": 4200
-  },
-  {
-   "segment": 1590,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1597,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.99,
-   "height": 4200
-  },
-  {
-   "segment": 1608,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.97,
-   "height": 4200
-  },
-  {
-   "segment": 1620,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1622,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1630,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.55,
-   "height": 4200
-  },
-  {
-   "segment": 1641,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.97,
-   "height": 4200
-  },
-  {
-   "segment": 1650,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1663,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.4,
-   "height": 4200
-  },
-  {
-   "segment": 1674,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.89,
-   "height": 4200
-  },
-  {
-   "segment": 1680,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1685,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.9,
-   "height": 4200
-  },
-  {
-   "segment": 1696,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.62,
-   "height": 4200
-  },
-  {
-   "segment": 1710,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1718,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.36,
-   "height": 4200
-  },
-  {
-   "segment": 1729,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.65,
-   "height": 4200
-  },
-  {
-   "segment": 1740,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1742,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1751,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.33,
-   "height": 4200
-  },
-  {
-   "segment": 1762,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.56,
-   "height": 4200
-  },
-  {
-   "segment": 1770,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1784,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.35,
-   "height": 4200
-  },
-  {
-   "segment": 1795,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.32,
-   "height": 4200
-  },
-  {
-   "segment": 1800,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1806,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.82,
-   "height": 4200
-  },
-  {
-   "segment": 1817,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.38,
-   "height": 4200
-  },
-  {
-   "segment": 1830,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1839,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.9,
-   "height": 4200
-  },
-  {
-   "segment": 1850,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.6,
-   "height": 4200
-  },
-  {
-   "segment": 1860,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1862,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1872,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.13,
-   "height": 4200
-  },
-  {
-   "segment": 1883,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.12,
-   "height": 4200
-  },
-  {
-   "segment": 1890,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1905,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.87,
-   "height": 4200
-  },
-  {
-   "segment": 1916,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.71,
-   "height": 4200
-  },
-  {
-   "segment": 1920,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1927,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.79,
-   "height": 4200
-  },
-  {
-   "segment": 1938,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.25,
-   "height": 4200
-  },
-  {
-   "segment": 1950,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1960,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.88,
-   "height": 4200
-  },
-  {
-   "segment": 1971,
-   "asset": "lf_prop_maritime_pine",
    "offset": -3.23,
    "height": 4200
   },
   {
-   "segment": 1980,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1982,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 1993,
+   "segment": 1305,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.82,
+   "offset": 3.27,
    "height": 4200
   },
   {
-   "segment": 2004,
+   "segment": 1312,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.25,
+   "offset": -2.26,
    "height": 4200
   },
   {
-   "segment": 2010,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
+   "segment": 1320,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
   },
   {
-   "segment": 2015,
+   "segment": 1326,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.72,
+   "offset": 3.37,
    "height": 4200
   },
   {
-   "segment": 2026,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.38,
-   "height": 4200
-  },
-  {
-   "segment": 2040,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2048,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.81,
-   "height": 4200
-  },
-  {
-   "segment": 2059,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.56,
-   "height": 4200
-  },
-  {
-   "segment": 2070,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2081,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.82,
-   "height": 4200
-  },
-  {
-   "segment": 2092,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.25,
-   "height": 4200
-  },
-  {
-   "segment": 2100,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2102,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2114,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.71,
-   "height": 4200
-  },
-  {
-   "segment": 2125,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.29,
-   "height": 4200
-  },
-  {
-   "segment": 2130,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2136,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.01,
-   "height": 4200
-  },
-  {
-   "segment": 2147,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.55,
-   "height": 4200
-  },
-  {
-   "segment": 2160,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2169,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.73,
-   "height": 4200
-  },
-  {
-   "segment": 2180,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.5,
-   "height": 4200
-  },
-  {
-   "segment": 2190,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2202,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.4,
-   "height": 4200
-  },
-  {
-   "segment": 2213,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.9,
-   "height": 4200
-  },
-  {
-   "segment": 2220,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2222,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2235,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.63,
-   "height": 4200
-  },
-  {
-   "segment": 2246,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.93,
-   "height": 4200
-  },
-  {
-   "segment": 2250,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2257,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.55,
-   "height": 4200
-  },
-  {
-   "segment": 2268,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.89,
-   "height": 4200
-  },
-  {
-   "segment": 2280,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2290,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.76,
-   "height": 4200
-  },
-  {
-   "segment": 2301,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.03,
-   "height": 4200
-  },
-  {
-   "segment": 2310,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2323,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.65,
-   "height": 4200
-  },
-  {
-   "segment": 2334,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.3,
-   "height": 4200
-  },
-  {
-   "segment": 2340,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2342,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2345,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.94,
-   "height": 4200
-  },
-  {
-   "segment": 2356,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.64,
-   "height": 4200
-  },
-  {
-   "segment": 2370,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2378,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.66,
-   "height": 4200
-  },
-  {
-   "segment": 2389,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.57,
-   "height": 4200
-  },
-  {
-   "segment": 2400,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2411,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.3,
-   "height": 4200
-  },
-  {
-   "segment": 2422,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.83,
-   "height": 4200
-  },
-  {
-   "segment": 2430,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2444,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.71,
-   "height": 4200
-  },
-  {
-   "segment": 2455,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.05,
-   "height": 4200
-  },
-  {
-   "segment": 2460,
-   "asset": "lf_prop_marble_blocks",
-   "offset": -1.7,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2462,
-   "asset": "lf_prop_marble_blocks",
-   "offset": 1.8,
-   "height": 1300,
-   "mirrorRight": true
-  },
-  {
-   "segment": 2466,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.93,
-   "height": 4200
-  },
-  {
-   "segment": 2477,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.05,
-   "height": 4200
-  },
-  {
-   "segment": 2488,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.0,
-   "height": 4200
-  },
-  {
-   "segment": 2499,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.28,
-   "height": 4200
-  },
-  {
-   "segment": 2500,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.49,
-   "height": 4200
-  },
-  {
-   "segment": 2513,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.27,
-   "height": 4200
-  },
-  {
-   "segment": 2530,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 2532,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 2539,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.61,
-   "height": 4200
-  },
-  {
-   "segment": 2552,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.52,
-   "height": 4200
-  },
-  {
-   "segment": 2565,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.4,
-   "height": 4200
-  },
-  {
-   "segment": 2575,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 2591,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.96,
-   "height": 4200
-  },
-  {
-   "segment": 2604,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.25,
-   "height": 4200
-  },
-  {
-   "segment": 2620,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 2622,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 2630,
+   "segment": 1333,
    "asset": "lf_prop_maritime_pine",
    "offset": -2.72,
    "height": 4200
   },
   {
-   "segment": 2643,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.31,
-   "height": 4200
-  },
-  {
-   "segment": 2656,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.42,
-   "height": 4200
-  },
-  {
-   "segment": 2665,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 2667,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 2680,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 2682,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.65,
-   "height": 4200
-  },
-  {
-   "segment": 2695,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.69,
-   "height": 4200
-  },
-  {
-   "segment": 2710,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 2721,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.59,
-   "height": 4200
-  },
-  {
-   "segment": 2734,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.39,
-   "height": 4200
-  },
-  {
-   "segment": 2747,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.65,
-   "height": 4200
-  },
-  {
-   "segment": 2755,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 2757,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 2773,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.98,
-   "height": 4200
-  },
-  {
-   "segment": 2786,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.6,
-   "height": 4200
-  },
-  {
-   "segment": 2800,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 2802,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 2812,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.74,
-   "height": 4200
-  },
-  {
-   "segment": 2825,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.43,
-   "height": 4200
-  },
-  {
-   "segment": 2838,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.51,
-   "height": 4200
-  },
-  {
-   "segment": 2845,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 2851,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.16,
-   "height": 4200
-  },
-  {
-   "segment": 2860,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 2864,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.82,
-   "height": 4200
-  },
-  {
-   "segment": 2877,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.3,
-   "height": 4200
-  },
-  {
-   "segment": 2890,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 2892,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 2903,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.46,
-   "height": 4200
-  },
-  {
-   "segment": 2916,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.44,
-   "height": 4200
-  },
-  {
-   "segment": 2929,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.55,
-   "height": 4200
-  },
-  {
-   "segment": 2935,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 2937,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 2942,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.97,
-   "height": 4200
-  },
-  {
-   "segment": 2955,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.32,
-   "height": 4200
-  },
-  {
-   "segment": 2968,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.66,
-   "height": 4200
-  },
-  {
-   "segment": 2980,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 2994,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.68,
-   "height": 4200
-  },
-  {
-   "segment": 3007,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.13,
-   "height": 4200
-  },
-  {
-   "segment": 3020,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.7,
-   "height": 4200
-  },
-  {
-   "segment": 3025,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3027,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3033,
+   "segment": 1340,
    "asset": "lf_prop_maritime_pine",
    "offset": 2.67,
    "height": 4200
   },
   {
-   "segment": 3040,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 3046,
+   "segment": 1347,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.07,
+   "offset": -2.71,
    "height": 4200
   },
   {
-   "segment": 3059,
+   "segment": 1354,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.19,
+   "offset": 2.7,
    "height": 4200
   },
   {
-   "segment": 3070,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3072,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3085,
+   "segment": 1361,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.14,
+   "offset": -3.27,
    "height": 4200
   },
   {
-   "segment": 3098,
+   "segment": 1368,
    "asset": "lf_prop_maritime_pine",
-   "offset": 2.51,
+   "offset": 2.35,
    "height": 4200
   },
   {
-   "segment": 3115,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 3124,
+   "segment": 1375,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.46,
+   "offset": -2.28,
    "height": 4200
   },
   {
-   "segment": 3137,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.86,
-   "height": 4200
-  },
-  {
-   "segment": 3150,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.72,
-   "height": 4200
-  },
-  {
-   "segment": 3160,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3162,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3176,
+   "segment": 1382,
    "asset": "lf_prop_maritime_pine",
    "offset": 2.41,
    "height": 4200
   },
   {
-   "segment": 3189,
+   "segment": 1389,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.11,
+   "offset": -2.54,
    "height": 4200
   },
   {
-   "segment": 3205,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3207,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3215,
+   "segment": 1396,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.01,
+   "offset": 2.12,
    "height": 4200
   },
   {
-   "segment": 3220,
+   "segment": 1403,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.75,
+   "height": 4200
+  },
+  {
+   "segment": 1410,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.02,
+   "height": 4200
+  },
+  {
+   "segment": 1417,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.53,
+   "height": 4200
+  },
+  {
+   "segment": 1424,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.79,
+   "height": 4200
+  },
+  {
+   "segment": 1431,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.21,
+   "height": 4200
+  },
+  {
+   "segment": 1438,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.33,
+   "height": 4200
+  },
+  {
+   "segment": 1445,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.74,
+   "height": 4200
+  },
+  {
+   "segment": 1452,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.29,
+   "height": 4200
+  },
+  {
+   "segment": 1460,
    "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
+   "offset": 1.9,
    "height": 1800
   },
   {
-   "segment": 3228,
+   "segment": 1466,
    "asset": "lf_prop_maritime_pine",
-   "offset": -2.76,
+   "offset": -2.88,
    "height": 4200
   },
   {
-   "segment": 3241,
+   "segment": 1473,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.39,
+   "offset": 3.17,
    "height": 4200
   },
   {
-   "segment": 3250,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 3267,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.78,
-   "height": 4200
-  },
-  {
-   "segment": 3280,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.78,
-   "height": 4200
-  },
-  {
-   "segment": 3295,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3297,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3306,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.22,
-   "height": 4200
-  },
-  {
-   "segment": 3319,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.89,
-   "height": 4200
-  },
-  {
-   "segment": 3332,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.5,
-   "height": 4200
-  },
-  {
-   "segment": 3340,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3342,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3358,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.05,
-   "height": 4200
-  },
-  {
-   "segment": 3371,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.44,
-   "height": 4200
-  },
-  {
-   "segment": 3385,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 3397,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.49,
-   "height": 4200
-  },
-  {
-   "segment": 3400,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 3410,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.09,
-   "height": 4200
-  },
-  {
-   "segment": 3423,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.66,
-   "height": 4200
-  },
-  {
-   "segment": 3430,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3432,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3436,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.01,
-   "height": 4200
-  },
-  {
-   "segment": 3449,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.5,
-   "height": 4200
-  },
-  {
-   "segment": 3462,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.47,
-   "height": 4200
-  },
-  {
-   "segment": 3475,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3477,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3488,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.61,
-   "height": 4200
-  },
-  {
-   "segment": 3501,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.65,
-   "height": 4200
-  },
-  {
-   "segment": 3514,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.2,
-   "height": 4200
-  },
-  {
-   "segment": 3520,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 3527,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.1,
-   "height": 4200
-  },
-  {
-   "segment": 3540,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.23,
-   "height": 4200
-  },
-  {
-   "segment": 3553,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.12,
-   "height": 4200
-  },
-  {
-   "segment": 3565,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3567,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3579,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.14,
-   "height": 4200
-  },
-  {
-   "segment": 3580,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 3592,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.49,
-   "height": 4200
-  },
-  {
-   "segment": 3605,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.19,
-   "height": 4200
-  },
-  {
-   "segment": 3610,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3612,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3618,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.26,
-   "height": 4200
-  },
-  {
-   "segment": 3631,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.11,
-   "height": 4200
-  },
-  {
-   "segment": 3644,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.66,
-   "height": 4200
-  },
-  {
-   "segment": 3655,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 3670,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.57,
-   "height": 4200
-  },
-  {
-   "segment": 3683,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.67,
-   "height": 4200
-  },
-  {
-   "segment": 3700,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3702,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3709,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.28,
-   "height": 4200
-  },
-  {
-   "segment": 3722,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.61,
-   "height": 4200
-  },
-  {
-   "segment": 3735,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.89,
-   "height": 4200
-  },
-  {
-   "segment": 3745,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3747,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3760,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 3761,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.86,
-   "height": 4200
-  },
-  {
-   "segment": 3774,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.23,
-   "height": 4200
-  },
-  {
-   "segment": 3790,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 3800,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.5,
-   "height": 4200
-  },
-  {
-   "segment": 3813,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.13,
-   "height": 4200
-  },
-  {
-   "segment": 3826,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.79,
-   "height": 4200
-  },
-  {
-   "segment": 3835,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3837,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3852,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.06,
-   "height": 4200
-  },
-  {
-   "segment": 3865,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.79,
-   "height": 4200
-  },
-  {
-   "segment": 3880,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3882,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3891,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.49,
-   "height": 4200
-  },
-  {
-   "segment": 3904,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.3,
-   "height": 4200
-  },
-  {
-   "segment": 3917,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.81,
-   "height": 4200
-  },
-  {
-   "segment": 3925,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 3940,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 3943,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.72,
-   "height": 4200
-  },
-  {
-   "segment": 3956,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 2.92,
-   "height": 4200
-  },
-  {
-   "segment": 3970,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 3972,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 3982,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -2.59,
-   "height": 4200
-  },
-  {
-   "segment": 3995,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.59,
-   "height": 4200
-  },
-  {
-   "segment": 4008,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.79,
-   "height": 4200
-  },
-  {
-   "segment": 4015,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 4017,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 4021,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.01,
-   "height": 4200
-  },
-  {
-   "segment": 4034,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.25,
-   "height": 4200
-  },
-  {
-   "segment": 4047,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.3,
-   "height": 4200
-  },
-  {
-   "segment": 4060,
-   "asset": "lf_prop_boathouse",
-   "offset": 2.4,
-   "height": 3000
-  },
-  {
-   "segment": 4073,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.13,
-   "height": 4200
-  },
-  {
-   "segment": 4086,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.74,
-   "height": 4200
-  },
-  {
-   "segment": 4099,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.1,
-   "height": 4200
-  },
-  {
-   "segment": 4105,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 4107,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 4112,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.51,
-   "height": 4200
-  },
-  {
-   "segment": 4120,
-   "asset": "lf_prop_fishing_nets",
-   "offset": -1.9,
-   "height": 1800
-  },
-  {
-   "segment": 4125,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.02,
-   "height": 4200
-  },
-  {
-   "segment": 4138,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.13,
-   "height": 4200
-  },
-  {
-   "segment": 4150,
-   "asset": "lf_prop_pontoon",
-   "offset": 1.6,
-   "height": 700
-  },
-  {
-   "segment": 4152,
-   "asset": "lf_prop_gozzo",
-   "offset": 1.9,
-   "height": 1100
-  },
-  {
-   "segment": 4164,
-   "asset": "lf_prop_maritime_pine",
-   "offset": -3.66,
-   "height": 4200
-  },
-  {
-   "segment": 4177,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.23,
-   "height": 4200
-  },
-  {
-   "segment": 4190,
+   "segment": 1480,
    "asset": "lf_prop_maritime_pine",
    "offset": -2.97,
    "height": 4200
   },
   {
-   "segment": 4250,
+   "segment": 1487,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.2,
+   "offset": 2.19,
    "height": 4200
   },
   {
-   "segment": 4340,
+   "segment": 1494,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.2,
+   "offset": -2.02,
    "height": 4200
   },
   {
-   "segment": 4430,
+   "segment": 1501,
    "asset": "lf_prop_maritime_pine",
-   "offset": -3.2,
+   "offset": 2.45,
    "height": 4200
   },
   {
-   "segment": 4520,
+   "segment": 1508,
    "asset": "lf_prop_maritime_pine",
-   "offset": 3.2,
-   "height": 4200
-  },
-  {
-   "segment": 4610,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.2,
-   "height": 4200
-  },
-  {
-   "segment": 4700,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.2,
-   "height": 4200
-  },
-  {
-   "segment": 4790,
-   "asset": "lf_prop_maritime_pine",
-   "offset": 3.2,
-   "height": 4200
-  },
-  {
-   "segment": 4910,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.37,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4919,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.25,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4928,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.12,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4937,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.12,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4941,
-   "asset": "lf_prop_gozzo",
-   "offset": -2.0,
-   "height": 1100
-  },
-  {
-   "segment": 4946,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.92,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4955,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.13,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4964,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.33,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4973,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.13,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4982,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.34,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 4991,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.39,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5000,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.21,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5004,
-   "asset": "lf_prop_gozzo",
-   "offset": 2.0,
-   "height": 1100
-  },
-  {
-   "segment": 5009,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.03,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5018,
-   "asset": "lf_prop_beach_umbrellas",
    "offset": -2.23,
-   "height": 1700,
+   "height": 4200
+  },
+  {
+   "segment": 1515,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.47,
+   "height": 4200
+  },
+  {
+   "segment": 1517,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.5,
+   "height": 4200
+  },
+  {
+   "segment": 1528,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.18,
+   "height": 4200
+  },
+  {
+   "segment": 1537,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
    "mirrorRight": true
   },
   {
-   "segment": 5027,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.36,
-   "height": 1700,
+   "segment": 1550,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.42,
+   "height": 4200
+  },
+  {
+   "segment": 1561,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.11,
+   "height": 4200
+  },
+  {
+   "segment": 1567,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
    "mirrorRight": true
   },
   {
-   "segment": 5036,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.07,
-   "height": 1700,
+   "segment": 1572,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.8,
+   "height": 4200
+  },
+  {
+   "segment": 1583,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.83,
+   "height": 4200
+  },
+  {
+   "segment": 1597,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
    "mirrorRight": true
   },
   {
-   "segment": 5045,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.1,
-   "height": 1700,
+   "segment": 1599,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
    "mirrorRight": true
   },
   {
-   "segment": 5054,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.91,
-   "height": 1700,
+   "segment": 1605,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.75,
+   "height": 4200
+  },
+  {
+   "segment": 1616,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.53,
+   "height": 4200
+  },
+  {
+   "segment": 1627,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
    "mirrorRight": true
   },
   {
-   "segment": 5063,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.91,
-   "height": 1700,
+   "segment": 1638,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.06,
+   "height": 4200
+  },
+  {
+   "segment": 1649,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.94,
+   "height": 4200
+  },
+  {
+   "segment": 1657,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
    "mirrorRight": true
   },
   {
-   "segment": 5067,
+   "segment": 1671,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.92,
+   "height": 4200
+  },
+  {
+   "segment": 1682,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.13,
+   "height": 4200
+  },
+  {
+   "segment": 1687,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1693,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.96,
+   "height": 4200
+  },
+  {
+   "segment": 1704,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.56,
+   "height": 4200
+  },
+  {
+   "segment": 1717,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1719,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1726,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.69,
+   "height": 4200
+  },
+  {
+   "segment": 1737,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.01,
+   "height": 4200
+  },
+  {
+   "segment": 1747,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1759,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.63,
+   "height": 4200
+  },
+  {
+   "segment": 1770,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.74,
+   "height": 4200
+  },
+  {
+   "segment": 1777,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1792,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.28,
+   "height": 4200
+  },
+  {
+   "segment": 1803,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.51,
+   "height": 4200
+  },
+  {
+   "segment": 1807,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1814,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.42,
+   "height": 4200
+  },
+  {
+   "segment": 1825,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.93,
+   "height": 4200
+  },
+  {
+   "segment": 1837,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1839,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1847,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.79,
+   "height": 4200
+  },
+  {
+   "segment": 1858,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.61,
+   "height": 4200
+  },
+  {
+   "segment": 1867,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1880,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.2,
+   "height": 4200
+  },
+  {
+   "segment": 1891,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.26,
+   "height": 4200
+  },
+  {
+   "segment": 1897,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1902,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.82,
+   "height": 4200
+  },
+  {
+   "segment": 1913,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.04,
+   "height": 4200
+  },
+  {
+   "segment": 1927,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1935,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.7,
+   "height": 4200
+  },
+  {
+   "segment": 1946,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.81,
+   "height": 4200
+  },
+  {
+   "segment": 1957,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1959,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1968,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.9,
+   "height": 4200
+  },
+  {
+   "segment": 1979,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.68,
+   "height": 4200
+  },
+  {
+   "segment": 1987,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2001,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.02,
+   "height": 4200
+  },
+  {
+   "segment": 2012,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.13,
+   "height": 4200
+  },
+  {
+   "segment": 2017,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2023,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.62,
+   "height": 4200
+  },
+  {
+   "segment": 2034,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.53,
+   "height": 4200
+  },
+  {
+   "segment": 2047,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2056,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.83,
+   "height": 4200
+  },
+  {
+   "segment": 2067,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.52,
+   "height": 4200
+  },
+  {
+   "segment": 2077,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2079,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2089,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.66,
+   "height": 4200
+  },
+  {
+   "segment": 2100,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.89,
+   "height": 4200
+  },
+  {
+   "segment": 2107,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2122,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.51,
+   "height": 4200
+  },
+  {
+   "segment": 2133,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.43,
+   "height": 4200
+  },
+  {
+   "segment": 2137,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2144,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.99,
+   "height": 4200
+  },
+  {
+   "segment": 2155,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.71,
+   "height": 4200
+  },
+  {
+   "segment": 2167,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2177,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.0,
+   "height": 4200
+  },
+  {
+   "segment": 2188,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.96,
+   "height": 4200
+  },
+  {
+   "segment": 2197,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2199,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2210,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.94,
+   "height": 4200
+  },
+  {
+   "segment": 2221,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.68,
+   "height": 4200
+  },
+  {
+   "segment": 2227,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2232,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.7,
+   "height": 4200
+  },
+  {
+   "segment": 2243,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.68,
+   "height": 4200
+  },
+  {
+   "segment": 2257,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2265,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.31,
+   "height": 4200
+  },
+  {
+   "segment": 2276,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.07,
+   "height": 4200
+  },
+  {
+   "segment": 2287,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2298,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.24,
+   "height": 4200
+  },
+  {
+   "segment": 2309,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.79,
+   "height": 4200
+  },
+  {
+   "segment": 2317,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2319,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2331,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.22,
+   "height": 4200
+  },
+  {
+   "segment": 2342,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.82,
+   "height": 4200
+  },
+  {
+   "segment": 2347,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2353,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.64,
+   "height": 4200
+  },
+  {
+   "segment": 2364,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.13,
+   "height": 4200
+  },
+  {
+   "segment": 2377,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2386,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.63,
+   "height": 4200
+  },
+  {
+   "segment": 2397,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.06,
+   "height": 4200
+  },
+  {
+   "segment": 2407,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2419,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.76,
+   "height": 4200
+  },
+  {
+   "segment": 2430,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.26,
+   "height": 4200
+  },
+  {
+   "segment": 2437,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2439,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2452,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.13,
+   "height": 4200
+  },
+  {
+   "segment": 2463,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.88,
+   "height": 4200
+  },
+  {
+   "segment": 2467,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2474,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.01,
+   "height": 4200
+  },
+  {
+   "segment": 2485,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.1,
+   "height": 4200
+  },
+  {
+   "segment": 2497,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2507,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.61,
+   "height": 4200
+  },
+  {
+   "segment": 2518,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.67,
+   "height": 4200
+  },
+  {
+   "segment": 2527,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2540,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.62,
+   "height": 4200
+  },
+  {
+   "segment": 2551,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.72,
+   "height": 4200
+  },
+  {
+   "segment": 2557,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2559,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2562,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.24,
+   "height": 4200
+  },
+  {
+   "segment": 2573,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.81,
+   "height": 4200
+  },
+  {
+   "segment": 2587,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2595,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.47,
+   "height": 4200
+  },
+  {
+   "segment": 2606,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.97,
+   "height": 4200
+  },
+  {
+   "segment": 2617,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2628,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.7,
+   "height": 4200
+  },
+  {
+   "segment": 2639,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.99,
+   "height": 4200
+  },
+  {
+   "segment": 2647,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2661,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.49,
+   "height": 4200
+  },
+  {
+   "segment": 2672,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.38,
+   "height": 4200
+  },
+  {
+   "segment": 2677,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2679,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2683,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.62,
+   "height": 4200
+  },
+  {
+   "segment": 2694,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.76,
+   "height": 4200
+  },
+  {
+   "segment": 2707,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2716,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.61,
+   "height": 4200
+  },
+  {
+   "segment": 2727,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.58,
+   "height": 4200
+  },
+  {
+   "segment": 2737,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2749,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.52,
+   "height": 4200
+  },
+  {
+   "segment": 2760,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.93,
+   "height": 4200
+  },
+  {
+   "segment": 2767,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2782,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.3,
+   "height": 4200
+  },
+  {
+   "segment": 2793,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.69,
+   "height": 4200
+  },
+  {
+   "segment": 2797,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2799,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.8,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2804,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.67,
+   "height": 4200
+  },
+  {
+   "segment": 2815,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.03,
+   "height": 4200
+  },
+  {
+   "segment": 2827,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2837,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.97,
+   "height": 4200
+  },
+  {
+   "segment": 2848,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.15,
+   "height": 4200
+  },
+  {
+   "segment": 2857,
+   "asset": "lf_prop_marble_blocks",
+   "offset": -1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2870,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.37,
+   "height": 4200
+  },
+  {
+   "segment": 2881,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.4,
+   "height": 4200
+  },
+  {
+   "segment": 2887,
+   "asset": "lf_prop_marble_blocks",
+   "offset": 1.7,
+   "height": 1300,
+   "mirrorRight": true
+  },
+  {
+   "segment": 2892,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.32,
+   "height": 4200
+  },
+  {
+   "segment": 2903,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.1,
+   "height": 4200
+  },
+  {
+   "segment": 2914,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.58,
+   "height": 4200
+  },
+  {
+   "segment": 2917,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.9,
+   "height": 4200
+  },
+  {
+   "segment": 2930,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.0,
+   "height": 4200
+  },
+  {
+   "segment": 2947,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 2949,
    "asset": "lf_prop_gozzo",
-   "offset": -2.0,
+   "offset": 1.9,
    "height": 1100
   },
   {
-   "segment": 5072,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.18,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 2956,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.54,
+   "height": 4200
   },
   {
-   "segment": 5081,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.24,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 2969,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.05,
+   "height": 4200
   },
   {
-   "segment": 5090,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.2,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 2982,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.72,
+   "height": 4200
   },
   {
-   "segment": 5099,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.16,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 2992,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
   },
   {
-   "segment": 5108,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.32,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 3008,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.42,
+   "height": 4200
   },
   {
-   "segment": 5117,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.3,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 3021,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.76,
+   "height": 4200
   },
   {
-   "segment": 5126,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.06,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 3037,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3039,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3047,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.57,
+   "height": 4200
+  },
+  {
+   "segment": 3060,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.65,
+   "height": 4200
+  },
+  {
+   "segment": 3073,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.7,
+   "height": 4200
+  },
+  {
+   "segment": 3082,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3084,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3097,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 3099,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.76,
+   "height": 4200
+  },
+  {
+   "segment": 3112,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.14,
+   "height": 4200
+  },
+  {
+   "segment": 3127,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 3138,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.57,
+   "height": 4200
+  },
+  {
+   "segment": 3151,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.85,
+   "height": 4200
+  },
+  {
+   "segment": 3164,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.2,
+   "height": 4200
+  },
+  {
+   "segment": 3172,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3174,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3190,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.84,
+   "height": 4200
+  },
+  {
+   "segment": 3203,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.0,
+   "height": 4200
+  },
+  {
+   "segment": 3217,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3219,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3229,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.67,
+   "height": 4200
+  },
+  {
+   "segment": 3242,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.21,
+   "height": 4200
+  },
+  {
+   "segment": 3255,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.64,
+   "height": 4200
+  },
+  {
+   "segment": 3262,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 3268,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.41,
+   "height": 4200
+  },
+  {
+   "segment": 3277,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 3281,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.7,
+   "height": 4200
+  },
+  {
+   "segment": 3294,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.24,
+   "height": 4200
+  },
+  {
+   "segment": 3307,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3309,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3320,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.66,
+   "height": 4200
+  },
+  {
+   "segment": 3333,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.32,
+   "height": 4200
+  },
+  {
+   "segment": 3346,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.57,
+   "height": 4200
+  },
+  {
+   "segment": 3352,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3354,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3359,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.07,
+   "height": 4200
+  },
+  {
+   "segment": 3372,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.07,
+   "height": 4200
+  },
+  {
+   "segment": 3385,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.83,
+   "height": 4200
+  },
+  {
+   "segment": 3397,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 3411,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.55,
+   "height": 4200
+  },
+  {
+   "segment": 3424,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.44,
+   "height": 4200
+  },
+  {
+   "segment": 3437,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.08,
+   "height": 4200
+  },
+  {
+   "segment": 3442,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3444,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3450,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.5,
+   "height": 4200
+  },
+  {
+   "segment": 3457,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 3463,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.99,
+   "height": 4200
+  },
+  {
+   "segment": 3476,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.17,
+   "height": 4200
+  },
+  {
+   "segment": 3487,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3489,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3502,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.1,
+   "height": 4200
+  },
+  {
+   "segment": 3515,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.69,
+   "height": 4200
+  },
+  {
+   "segment": 3532,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 3541,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.72,
+   "height": 4200
+  },
+  {
+   "segment": 3554,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.44,
+   "height": 4200
+  },
+  {
+   "segment": 3567,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.38,
+   "height": 4200
+  },
+  {
+   "segment": 3577,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3579,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3593,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.25,
+   "height": 4200
+  },
+  {
+   "segment": 3606,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.54,
+   "height": 4200
+  },
+  {
+   "segment": 3622,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3624,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3632,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.47,
+   "height": 4200
+  },
+  {
+   "segment": 3637,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 3645,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.4,
+   "height": 4200
+  },
+  {
+   "segment": 3658,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.82,
+   "height": 4200
+  },
+  {
+   "segment": 3667,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 3684,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.68,
+   "height": 4200
+  },
+  {
+   "segment": 3697,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.17,
+   "height": 4200
+  },
+  {
+   "segment": 3712,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3714,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3723,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.52,
+   "height": 4200
+  },
+  {
+   "segment": 3736,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.87,
+   "height": 4200
+  },
+  {
+   "segment": 3749,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.63,
+   "height": 4200
+  },
+  {
+   "segment": 3757,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3759,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3775,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.43,
+   "height": 4200
+  },
+  {
+   "segment": 3788,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.75,
+   "height": 4200
+  },
+  {
+   "segment": 3802,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 3814,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.57,
+   "height": 4200
+  },
+  {
+   "segment": 3817,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 3827,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.97,
+   "height": 4200
+  },
+  {
+   "segment": 3840,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.54,
+   "height": 4200
+  },
+  {
+   "segment": 3847,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3849,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3853,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.91,
+   "height": 4200
+  },
+  {
+   "segment": 3866,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.14,
+   "height": 4200
+  },
+  {
+   "segment": 3879,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.25,
+   "height": 4200
+  },
+  {
+   "segment": 3892,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3894,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3905,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.19,
+   "height": 4200
+  },
+  {
+   "segment": 3918,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.44,
+   "height": 4200
+  },
+  {
+   "segment": 3931,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.36,
+   "height": 4200
+  },
+  {
+   "segment": 3937,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 3944,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.82,
+   "height": 4200
+  },
+  {
+   "segment": 3957,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.85,
+   "height": 4200
+  },
+  {
+   "segment": 3970,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.67,
+   "height": 4200
+  },
+  {
+   "segment": 3982,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 3984,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 3996,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.44,
+   "height": 4200
+  },
+  {
+   "segment": 3997,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 4009,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.04,
+   "height": 4200
+  },
+  {
+   "segment": 4022,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.62,
+   "height": 4200
+  },
+  {
+   "segment": 4027,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4029,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4035,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.87,
+   "height": 4200
+  },
+  {
+   "segment": 4048,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.54,
+   "height": 4200
+  },
+  {
+   "segment": 4061,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.48,
+   "height": 4200
+  },
+  {
+   "segment": 4072,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 4087,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.08,
+   "height": 4200
+  },
+  {
+   "segment": 4100,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.77,
+   "height": 4200
+  },
+  {
+   "segment": 4117,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4119,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4126,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.56,
+   "height": 4200
+  },
+  {
+   "segment": 4139,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.7,
+   "height": 4200
+  },
+  {
+   "segment": 4152,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.32,
+   "height": 4200
+  },
+  {
+   "segment": 4162,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4164,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4177,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 4178,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.53,
+   "height": 4200
+  },
+  {
+   "segment": 4191,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.43,
+   "height": 4200
+  },
+  {
+   "segment": 4207,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 4217,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.35,
+   "height": 4200
+  },
+  {
+   "segment": 4230,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.89,
+   "height": 4200
+  },
+  {
+   "segment": 4243,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.72,
+   "height": 4200
+  },
+  {
+   "segment": 4252,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4254,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4269,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.15,
+   "height": 4200
+  },
+  {
+   "segment": 4282,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.33,
+   "height": 4200
+  },
+  {
+   "segment": 4297,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4299,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4308,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.57,
+   "height": 4200
+  },
+  {
+   "segment": 4321,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.7,
+   "height": 4200
+  },
+  {
+   "segment": 4334,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.7,
+   "height": 4200
+  },
+  {
+   "segment": 4342,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 4357,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 4360,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.64,
+   "height": 4200
+  },
+  {
+   "segment": 4373,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.45,
+   "height": 4200
+  },
+  {
+   "segment": 4387,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4389,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4399,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.48,
+   "height": 4200
+  },
+  {
+   "segment": 4412,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.17,
+   "height": 4200
+  },
+  {
+   "segment": 4425,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.64,
+   "height": 4200
+  },
+  {
+   "segment": 4432,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4434,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4438,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.14,
+   "height": 4200
+  },
+  {
+   "segment": 4451,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.22,
+   "height": 4200
+  },
+  {
+   "segment": 4464,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.45,
+   "height": 4200
+  },
+  {
+   "segment": 4477,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 4490,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.87,
+   "height": 4200
+  },
+  {
+   "segment": 4503,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.64,
+   "height": 4200
+  },
+  {
+   "segment": 4516,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.83,
+   "height": 4200
+  },
+  {
+   "segment": 4522,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4524,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4529,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.2,
+   "height": 4200
+  },
+  {
+   "segment": 4537,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 4542,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.41,
+   "height": 4200
+  },
+  {
+   "segment": 4555,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.27,
+   "height": 4200
+  },
+  {
+   "segment": 4567,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4569,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4581,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.72,
+   "height": 4200
+  },
+  {
+   "segment": 4594,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.61,
+   "height": 4200
+  },
+  {
+   "segment": 4607,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.26,
+   "height": 4200
+  },
+  {
+   "segment": 4612,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 4620,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.4,
+   "height": 4200
+  },
+  {
+   "segment": 4633,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.42,
+   "height": 4200
+  },
+  {
+   "segment": 4646,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.65,
+   "height": 4200
+  },
+  {
+   "segment": 4657,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4659,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4672,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.03,
+   "height": 4200
+  },
+  {
+   "segment": 4685,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.49,
+   "height": 4200
+  },
+  {
+   "segment": 4702,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4704,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4711,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.56,
+   "height": 4200
+  },
+  {
+   "segment": 4717,
+   "asset": "lf_prop_fishing_nets",
+   "offset": -1.9,
+   "height": 1800
+  },
+  {
+   "segment": 4724,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.03,
+   "height": 4200
+  },
+  {
+   "segment": 4737,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.45,
+   "height": 4200
+  },
+  {
+   "segment": 4747,
+   "asset": "lf_prop_boathouse",
+   "offset": 2.4,
+   "height": 3000
+  },
+  {
+   "segment": 4763,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 2.46,
+   "height": 4200
+  },
+  {
+   "segment": 4776,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.64,
+   "height": 4200
+  },
+  {
+   "segment": 4792,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4794,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4802,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.14,
+   "height": 4200
+  },
+  {
+   "segment": 4815,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.73,
+   "height": 4200
+  },
+  {
+   "segment": 4828,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.16,
+   "height": 4200
+  },
+  {
+   "segment": 4837,
+   "asset": "lf_prop_pontoon",
+   "offset": 1.6,
+   "height": 700
+  },
+  {
+   "segment": 4839,
+   "asset": "lf_prop_gozzo",
+   "offset": 1.9,
+   "height": 1100
+  },
+  {
+   "segment": 4854,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.47,
+   "height": 4200
+  },
+  {
+   "segment": 4867,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.05,
+   "height": 4200
+  },
+  {
+   "segment": 4880,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -2.92,
+   "height": 4200
+  },
+  {
+   "segment": 4893,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.18,
+   "height": 4200
+  },
+  {
+   "segment": 4950,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.2,
+   "height": 4200
+  },
+  {
+   "segment": 5040,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.2,
+   "height": 4200
   },
   {
    "segment": 5130,
-   "asset": "lf_prop_gozzo",
-   "offset": 2.0,
-   "height": 1100
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.2,
+   "height": 4200
   },
   {
-   "segment": 5135,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.27,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 5220,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.2,
+   "height": 4200
   },
   {
-   "segment": 5144,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.06,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 5310,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.2,
+   "height": 4200
   },
   {
-   "segment": 5153,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.1,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 5400,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.2,
+   "height": 4200
   },
   {
-   "segment": 5162,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.07,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 5490,
+   "asset": "lf_prop_maritime_pine",
+   "offset": 3.2,
+   "height": 4200
   },
   {
-   "segment": 5171,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.97,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 5580,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.2,
+   "height": 4200
   },
   {
-   "segment": 5180,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.31,
-   "height": 1700,
-   "mirrorRight": true
+   "segment": 5670,
+   "asset": "lf_prop_maritime_pine",
+   "offset": -3.2,
+   "height": 4200
   },
   {
-   "segment": 5189,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.31,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5193,
-   "asset": "lf_prop_gozzo",
-   "offset": -2.0,
-   "height": 1100
-  },
-  {
-   "segment": 5198,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.23,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5207,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.91,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5216,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.1,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5225,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.36,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5234,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.19,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5243,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.32,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5252,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.92,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5256,
-   "asset": "lf_prop_gozzo",
-   "offset": 2.0,
-   "height": 1100
-  },
-  {
-   "segment": 5261,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.31,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5270,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.35,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5279,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.98,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5288,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.95,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5297,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.31,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5306,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.07,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5315,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.2,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5319,
-   "asset": "lf_prop_gozzo",
-   "offset": -2.0,
-   "height": 1100
-  },
-  {
-   "segment": 5324,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.4,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5333,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.95,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5342,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.28,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5351,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.16,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5360,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.02,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5369,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.91,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5378,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.12,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5382,
-   "asset": "lf_prop_gozzo",
-   "offset": 2.0,
-   "height": 1100
-  },
-  {
-   "segment": 5387,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.32,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5396,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.31,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5405,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.98,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5414,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.94,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5423,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.93,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5432,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.14,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5441,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.28,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5445,
-   "asset": "lf_prop_gozzo",
-   "offset": -2.0,
-   "height": 1100
-  },
-  {
-   "segment": 5450,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.4,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5459,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.2,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5468,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.91,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5477,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.9,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5486,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.16,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5495,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.25,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5504,
+   "segment": 5727,
    "asset": "lf_prop_beach_umbrellas",
    "offset": -1.9,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5508,
-   "asset": "lf_prop_gozzo",
-   "offset": 2.0,
-   "height": 1100
-  },
-  {
-   "segment": 5513,
+   "segment": 5736,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.11,
+   "offset": 2.16,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5522,
+   "segment": 5745,
    "asset": "lf_prop_beach_umbrellas",
    "offset": -2.25,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5531,
+   "segment": 5754,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.96,
+   "offset": 1.9,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5540,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.15,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5549,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.96,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5558,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.92,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5567,
-   "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.19,
-   "height": 1700,
-   "mirrorRight": true
-  },
-  {
-   "segment": 5571,
+   "segment": 5758,
    "asset": "lf_prop_gozzo",
    "offset": -2.0,
    "height": 1100
   },
   {
-   "segment": 5576,
+   "segment": 5763,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.99,
+   "offset": -2.11,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5585,
+   "segment": 5772,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.06,
+   "offset": 2.25,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5594,
+   "segment": 5781,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.21,
+   "offset": -1.96,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5603,
+   "segment": 5790,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.35,
+   "offset": 2.15,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5612,
+   "segment": 5799,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.9,
+   "offset": -1.96,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5621,
+   "segment": 5808,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.31,
+   "offset": 1.92,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5630,
+   "segment": 5817,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.33,
+   "offset": -2.19,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5634,
+   "segment": 5821,
    "asset": "lf_prop_gozzo",
    "offset": 2.0,
    "height": 1100
   },
   {
-   "segment": 5639,
+   "segment": 5826,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.04,
+   "offset": 1.99,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5648,
+   "segment": 5835,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.18,
+   "offset": -2.06,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5657,
+   "segment": 5844,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.05,
+   "offset": 2.21,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5666,
+   "segment": 5853,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.14,
+   "offset": -2.35,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5675,
+   "segment": 5862,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.05,
+   "offset": 1.9,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5684,
+   "segment": 5871,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.23,
+   "offset": -2.31,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5693,
+   "segment": 5880,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.22,
+   "offset": 2.33,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5697,
+   "segment": 5884,
    "asset": "lf_prop_gozzo",
    "offset": -2.0,
    "height": 1100
   },
   {
-   "segment": 5702,
+   "segment": 5889,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.91,
+   "offset": -2.04,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5711,
+   "segment": 5898,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.0,
+   "offset": 2.18,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5720,
+   "segment": 5907,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.01,
+   "offset": -2.05,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5729,
+   "segment": 5916,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 2.08,
+   "offset": 2.14,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5738,
+   "segment": 5925,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -2.39,
+   "offset": -2.05,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5747,
+   "segment": 5934,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.98,
+   "offset": 2.23,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5756,
+   "segment": 5943,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": -1.93,
+   "offset": -2.22,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5760,
+   "segment": 5947,
    "asset": "lf_prop_gozzo",
    "offset": 2.0,
    "height": 1100
   },
   {
-   "segment": 5765,
+   "segment": 5952,
    "asset": "lf_prop_beach_umbrellas",
-   "offset": 1.93,
+   "offset": 1.91,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5774,
+   "segment": 5961,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.0,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 5970,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.01,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 5979,
    "asset": "lf_prop_beach_umbrellas",
    "offset": -2.08,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5783,
+   "segment": 5988,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.39,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 5997,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.98,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6006,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 1.93,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6010,
+   "asset": "lf_prop_gozzo",
+   "offset": -2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6015,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.93,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6024,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.08,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6033,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.1,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6042,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.28,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6051,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.35,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6060,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 1.96,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6069,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.95,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6073,
+   "asset": "lf_prop_gozzo",
+   "offset": 2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6078,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.21,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6087,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.26,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6096,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.18,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6105,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.97,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6114,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.33,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6123,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.31,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6132,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.11,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6136,
+   "asset": "lf_prop_gozzo",
+   "offset": -2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6141,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.92,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6150,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.32,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6159,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.95,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6168,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.37,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6177,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.1,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6186,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.39,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6195,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.17,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6199,
+   "asset": "lf_prop_gozzo",
+   "offset": 2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6204,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.17,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6213,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.26,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6222,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.39,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6231,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.34,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6240,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.37,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6249,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.29,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6258,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.13,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6262,
+   "asset": "lf_prop_gozzo",
+   "offset": -2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6267,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.22,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6276,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.35,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6285,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.97,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6294,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.27,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6303,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.2,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6312,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.22,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6321,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.24,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6325,
+   "asset": "lf_prop_gozzo",
+   "offset": 2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6330,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.21,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6339,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.97,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6348,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.16,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6357,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.96,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6366,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.06,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6375,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.06,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6384,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 1.91,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6388,
+   "asset": "lf_prop_gozzo",
+   "offset": -2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6393,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.96,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6402,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.02,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6411,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.22,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6420,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.08,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6429,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.32,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6438,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.11,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6447,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.9,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6451,
+   "asset": "lf_prop_gozzo",
+   "offset": 2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6456,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.28,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6465,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.24,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6474,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.29,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6483,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.24,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6492,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.19,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6501,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.91,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6510,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.01,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6514,
+   "asset": "lf_prop_gozzo",
+   "offset": -2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6519,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.08,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6528,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 1.97,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6537,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.27,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6546,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 1.91,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6555,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.95,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6564,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.04,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6573,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.96,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6577,
+   "asset": "lf_prop_gozzo",
+   "offset": 2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6582,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.36,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6591,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.02,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6600,
    "asset": "lf_prop_beach_umbrellas",
    "offset": 2.1,
    "height": 1700,
    "mirrorRight": true
   },
   {
-   "segment": 5804,
+   "segment": 6609,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.17,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6618,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 1.95,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6627,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.21,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6636,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.4,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6640,
+   "asset": "lf_prop_gozzo",
+   "offset": -2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6645,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.32,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6654,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.38,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6663,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.0,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6672,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.21,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6681,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.02,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6690,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.35,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6699,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.04,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6703,
+   "asset": "lf_prop_gozzo",
+   "offset": 2.0,
+   "height": 1100
+  },
+  {
+   "segment": 6708,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.33,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6717,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.35,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6726,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 1.99,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6735,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -2.37,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6744,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": 2.05,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6753,
+   "asset": "lf_prop_beach_umbrellas",
+   "offset": -1.92,
+   "height": 1700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6771,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6773,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6775,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6777,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6779,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6781,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6783,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6785,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6787,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6789,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6791,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6793,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6795,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6797,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6799,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6801,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6803,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6805,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6807,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6809,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6811,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6813,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6815,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6817,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6819,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6821,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6823,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6825,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6827,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6829,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6831,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6833,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6835,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6837,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6839,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6841,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6843,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6845,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6847,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6849,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6851,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6853,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6855,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6857,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6859,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6861,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6863,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6865,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6867,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6869,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6871,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6873,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6875,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6877,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6879,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6881,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6883,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6885,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6887,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6889,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6891,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6893,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6895,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6897,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6899,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6901,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6903,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6905,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6907,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6909,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6911,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6913,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6915,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6917,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6919,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6921,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6923,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6925,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6927,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6929,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6931,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6933,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6935,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6937,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6939,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6941,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6943,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6945,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6947,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6949,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6951,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6953,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6955,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6957,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6959,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6961,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6963,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6965,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6967,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6969,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6971,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6973,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6975,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6977,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6979,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6981,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6983,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6985,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6987,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6989,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6991,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6993,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6995,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 6997,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 6999,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 7001,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 7003,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 7005,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 7007,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 7009,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 7011,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 7013,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 7015,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 7017,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 7019,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 7021,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 7023,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": -1.5,
+   "height": 1000
+  },
+  {
+   "segment": 7025,
+   "asset": "lf_prop_jetty_rocks",
+   "offset": 1.5,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 7027,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5806,
+   "segment": 7029,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5808,
+   "segment": 7031,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5810,
+   "segment": 7033,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5812,
+   "segment": 7035,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5814,
+   "segment": 7037,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5816,
+   "segment": 7039,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5818,
+   "segment": 7041,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5820,
+   "segment": 7043,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5822,
+   "segment": 7045,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5824,
+   "segment": 7047,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5826,
+   "segment": 7049,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5828,
+   "segment": 7051,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5830,
+   "segment": 7053,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5832,
+   "segment": 7055,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5834,
+   "segment": 7057,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5836,
+   "segment": 7059,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5838,
+   "segment": 7061,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5840,
+   "segment": 7063,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5842,
+   "segment": 7065,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5844,
+   "segment": 7067,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5846,
+   "segment": 7069,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5848,
+   "segment": 7071,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5850,
+   "segment": 7073,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5852,
+   "segment": 7075,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5854,
+   "segment": 7077,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5856,
+   "segment": 7079,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5858,
+   "segment": 7081,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5860,
+   "segment": 7083,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5862,
+   "segment": 7085,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5864,
+   "segment": 7087,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5866,
+   "segment": 7089,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5868,
+   "segment": 7091,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5870,
+   "segment": 7093,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5872,
+   "segment": 7095,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5874,
+   "segment": 7097,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5876,
+   "segment": 7099,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5878,
+   "segment": 7101,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5880,
+   "segment": 7103,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5882,
+   "segment": 7105,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5884,
+   "segment": 7107,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5886,
+   "segment": 7109,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5888,
+   "segment": 7111,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5890,
+   "segment": 7113,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5892,
+   "segment": 7115,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5894,
+   "segment": 7117,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5896,
+   "segment": 7119,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5898,
+   "segment": 7121,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5900,
+   "segment": 7123,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5902,
+   "segment": 7125,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5904,
+   "segment": 7127,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5906,
+   "segment": 7129,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5908,
+   "segment": 7131,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5910,
+   "segment": 7133,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5912,
+   "segment": 7135,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5914,
+   "segment": 7137,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5916,
+   "segment": 7139,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5918,
+   "segment": 7141,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5920,
+   "segment": 7143,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5922,
+   "segment": 7145,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5924,
+   "segment": 7147,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5926,
+   "segment": 7149,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5928,
+   "segment": 7151,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5930,
+   "segment": 7153,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5932,
+   "segment": 7155,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5934,
+   "segment": 7157,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5936,
+   "segment": 7159,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5938,
+   "segment": 7161,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5940,
+   "segment": 7163,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5942,
+   "segment": 7165,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5944,
+   "segment": 7167,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5946,
+   "segment": 7169,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5948,
+   "segment": 7171,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5950,
+   "segment": 7173,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5952,
+   "segment": 7175,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5954,
+   "segment": 7177,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5956,
+   "segment": 7179,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5958,
+   "segment": 7181,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5960,
+   "segment": 7183,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5962,
+   "segment": 7185,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5964,
+   "segment": 7187,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5966,
+   "segment": 7189,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5968,
+   "segment": 7191,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5970,
+   "segment": 7193,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5972,
+   "segment": 7195,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5974,
+   "segment": 7197,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5976,
+   "segment": 7199,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5978,
+   "segment": 7201,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5980,
+   "segment": 7203,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5982,
+   "segment": 7205,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5984,
+   "segment": 7207,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5986,
+   "segment": 7209,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5988,
+   "segment": 7211,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5990,
+   "segment": 7213,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5992,
+   "segment": 7215,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5994,
+   "segment": 7217,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 5996,
+   "segment": 7219,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 5998,
+   "segment": 7221,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6000,
+   "segment": 7223,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6002,
+   "segment": 7225,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6004,
+   "segment": 7227,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6006,
+   "segment": 7229,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6008,
+   "segment": 7231,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6010,
+   "segment": 7233,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6012,
+   "segment": 7235,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6014,
+   "segment": 7237,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6016,
+   "segment": 7239,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6018,
+   "segment": 7241,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6020,
+   "segment": 7243,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6022,
+   "segment": 7245,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6024,
+   "segment": 7247,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6026,
+   "segment": 7249,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6028,
+   "segment": 7251,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6030,
+   "segment": 7253,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6032,
+   "segment": 7255,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6034,
+   "segment": 7257,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6036,
+   "segment": 7259,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6038,
+   "segment": 7261,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6040,
+   "segment": 7263,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6042,
+   "segment": 7265,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6044,
+   "segment": 7267,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6046,
+   "segment": 7269,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6048,
+   "segment": 7271,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6050,
+   "segment": 7273,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6052,
+   "segment": 7275,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6054,
+   "segment": 7277,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6056,
+   "segment": 7279,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6058,
+   "segment": 7281,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6060,
+   "segment": 7283,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6062,
+   "segment": 7285,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6064,
+   "segment": 7287,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6066,
+   "segment": 7289,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6068,
+   "segment": 7291,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6070,
+   "segment": 7293,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6072,
+   "segment": 7295,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6074,
+   "segment": 7297,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6076,
+   "segment": 7299,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6078,
+   "segment": 7301,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6080,
+   "segment": 7303,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6082,
+   "segment": 7305,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6084,
+   "segment": 7307,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6086,
+   "segment": 7309,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6088,
+   "segment": 7311,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6090,
+   "segment": 7313,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6092,
+   "segment": 7315,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6094,
+   "segment": 7317,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6096,
+   "segment": 7319,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6098,
+   "segment": 7321,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6100,
+   "segment": 7323,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6102,
+   "segment": 7325,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6104,
+   "segment": 7327,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6106,
+   "segment": 7329,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6108,
+   "segment": 7331,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6110,
+   "segment": 7333,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6112,
+   "segment": 7335,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6114,
+   "segment": 7337,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6116,
+   "segment": 7339,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6118,
+   "segment": 7341,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6120,
+   "segment": 7343,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6122,
+   "segment": 7345,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6124,
+   "segment": 7347,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6126,
+   "segment": 7349,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6128,
+   "segment": 7351,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6130,
+   "segment": 7353,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6132,
+   "segment": 7355,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6134,
+   "segment": 7357,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6136,
+   "segment": 7359,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6138,
+   "segment": 7361,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6140,
+   "segment": 7363,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6142,
+   "segment": 7365,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6144,
+   "segment": 7367,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6146,
+   "segment": 7369,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6148,
+   "segment": 7371,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6150,
+   "segment": 7373,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6152,
+   "segment": 7375,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6154,
+   "segment": 7377,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6156,
+   "segment": 7379,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6158,
+   "segment": 7381,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6160,
+   "segment": 7383,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6162,
+   "segment": 7385,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6164,
+   "segment": 7387,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6166,
+   "segment": 7389,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6168,
+   "segment": 7391,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6170,
+   "segment": 7393,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6172,
+   "segment": 7395,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6174,
+   "segment": 7397,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6176,
+   "segment": 7399,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6178,
+   "segment": 7401,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6180,
+   "segment": 7403,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6182,
+   "segment": 7405,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6184,
+   "segment": 7407,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6186,
+   "segment": 7409,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6188,
+   "segment": 7411,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6190,
+   "segment": 7413,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6192,
+   "segment": 7415,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6194,
+   "segment": 7417,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6196,
+   "segment": 7419,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6198,
+   "segment": 7421,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6200,
+   "segment": 7423,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6202,
+   "segment": 7425,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6204,
+   "segment": 7427,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6206,
+   "segment": 7429,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6208,
+   "segment": 7431,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6210,
+   "segment": 7433,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6212,
+   "segment": 7435,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6214,
+   "segment": 7437,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6216,
+   "segment": 7439,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6218,
+   "segment": 7441,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6220,
+   "segment": 7443,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6222,
+   "segment": 7445,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6224,
+   "segment": 7447,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6226,
+   "segment": 7449,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6228,
+   "segment": 7451,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6230,
+   "segment": 7453,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6232,
+   "segment": 7455,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6234,
+   "segment": 7457,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6236,
+   "segment": 7459,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6238,
+   "segment": 7461,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6240,
+   "segment": 7463,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6242,
+   "segment": 7465,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6244,
+   "segment": 7467,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6246,
+   "segment": 7469,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6248,
+   "segment": 7471,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6250,
+   "segment": 7473,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6252,
+   "segment": 7475,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6254,
+   "segment": 7477,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6256,
+   "segment": 7479,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6258,
+   "segment": 7481,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6260,
+   "segment": 7483,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6262,
+   "segment": 7485,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6264,
+   "segment": 7487,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6266,
+   "segment": 7489,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6268,
+   "segment": 7491,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6270,
+   "segment": 7493,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6272,
+   "segment": 7495,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6274,
+   "segment": 7497,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6276,
+   "segment": 7499,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6278,
+   "segment": 7501,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6280,
+   "segment": 7503,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6282,
+   "segment": 7505,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6284,
+   "segment": 7507,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6286,
+   "segment": 7509,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6288,
+   "segment": 7511,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6290,
+   "segment": 7513,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6292,
+   "segment": 7515,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6294,
+   "segment": 7517,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6296,
+   "segment": 7519,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6298,
+   "segment": 7521,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6300,
+   "segment": 7523,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6302,
+   "segment": 7525,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6304,
+   "segment": 7527,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6306,
+   "segment": 7529,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6308,
+   "segment": 7531,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6310,
+   "segment": 7533,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6312,
+   "segment": 7535,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6314,
+   "segment": 7537,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6316,
+   "segment": 7539,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6318,
+   "segment": 7541,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6320,
+   "segment": 7543,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6322,
+   "segment": 7545,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6324,
+   "segment": 7547,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6326,
+   "segment": 7549,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6328,
+   "segment": 7551,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6330,
+   "segment": 7553,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6332,
+   "segment": 7555,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6334,
+   "segment": 7557,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6336,
+   "segment": 7559,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6338,
+   "segment": 7561,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6340,
+   "segment": 7563,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6342,
+   "segment": 7565,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6344,
+   "segment": 7567,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6346,
+   "segment": 7569,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6348,
+   "segment": 7571,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6350,
+   "segment": 7573,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6352,
+   "segment": 7575,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6354,
+   "segment": 7577,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6356,
+   "segment": 7579,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6358,
+   "segment": 7581,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6360,
+   "segment": 7583,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6362,
+   "segment": 7585,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6364,
+   "segment": 7587,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6366,
+   "segment": 7589,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6368,
+   "segment": 7591,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6370,
+   "segment": 7593,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6372,
+   "segment": 7595,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6374,
+   "segment": 7597,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6376,
+   "segment": 7599,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6378,
+   "segment": 7601,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6380,
+   "segment": 7603,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6382,
+   "segment": 7605,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6384,
+   "segment": 7607,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6386,
+   "segment": 7609,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6388,
+   "segment": 7611,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6390,
+   "segment": 7613,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6392,
+   "segment": 7615,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6394,
+   "segment": 7617,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6396,
+   "segment": 7619,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6398,
+   "segment": 7621,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6400,
+   "segment": 7623,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6402,
+   "segment": 7625,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6404,
+   "segment": 7627,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6406,
+   "segment": 7629,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6408,
+   "segment": 7631,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6410,
+   "segment": 7633,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6412,
+   "segment": 7635,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6414,
+   "segment": 7637,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6416,
+   "segment": 7639,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6418,
+   "segment": 7641,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6420,
+   "segment": 7643,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6422,
+   "segment": 7645,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6424,
+   "segment": 7647,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6426,
+   "segment": 7649,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6428,
+   "segment": 7651,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6430,
+   "segment": 7653,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6432,
+   "segment": 7655,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6434,
+   "segment": 7657,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6436,
+   "segment": 7659,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6438,
+   "segment": 7661,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6440,
+   "segment": 7663,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6442,
+   "segment": 7665,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6444,
+   "segment": 7667,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6446,
+   "segment": 7669,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6448,
+   "segment": 7671,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6450,
+   "segment": 7673,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6452,
+   "segment": 7675,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6454,
+   "segment": 7677,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6456,
+   "segment": 7679,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6458,
+   "segment": 7681,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6460,
+   "segment": 7683,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6462,
+   "segment": 7685,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6464,
+   "segment": 7687,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6466,
+   "segment": 7689,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6468,
+   "segment": 7691,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6470,
+   "segment": 7693,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6472,
+   "segment": 7695,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6474,
+   "segment": 7697,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6476,
+   "segment": 7699,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6478,
+   "segment": 7701,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6480,
+   "segment": 7703,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6482,
+   "segment": 7705,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6484,
+   "segment": 7707,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6486,
+   "segment": 7709,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6488,
+   "segment": 7711,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6490,
+   "segment": 7713,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6492,
+   "segment": 7715,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6494,
+   "segment": 7717,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6496,
+   "segment": 7719,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6498,
+   "segment": 7721,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6500,
+   "segment": 7723,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6502,
+   "segment": 7725,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6504,
+   "segment": 7727,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6506,
+   "segment": 7729,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6508,
+   "segment": 7731,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6510,
+   "segment": 7733,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6512,
+   "segment": 7735,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6514,
+   "segment": 7737,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6516,
+   "segment": 7739,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6518,
+   "segment": 7741,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6520,
+   "segment": 7743,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6522,
+   "segment": 7745,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6524,
+   "segment": 7747,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6526,
+   "segment": 7749,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6528,
+   "segment": 7751,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6530,
+   "segment": 7753,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6532,
+   "segment": 7755,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6534,
+   "segment": 7757,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
    "mirrorRight": true
   },
   {
-   "segment": 6536,
+   "segment": 7759,
    "asset": "lf_prop_jetty_rocks",
    "offset": -1.5,
    "height": 1000
   },
   {
-   "segment": 6538,
+   "segment": 7761,
    "asset": "lf_prop_jetty_rocks",
    "offset": 1.5,
    "height": 1000,
@@ -7077,6 +8645,66 @@
   },
   {
    "segment": 6255,
+   "offset": 0.0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 6360,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 6465,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 6570,
+   "offset": 0.0,
+   "kind": "fuel"
+  },
+  {
+   "segment": 6675,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 6780,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 6885,
+   "offset": 0.0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 6990,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 7095,
+   "offset": 0.4,
+   "kind": "fuel"
+  },
+  {
+   "segment": 7200,
+   "offset": 0.0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 7305,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 7410,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 7515,
    "offset": 0.0,
    "kind": "weapon"
   }

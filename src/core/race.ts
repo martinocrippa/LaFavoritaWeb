@@ -2,7 +2,7 @@
 // laps and positions, then weapons, contacts, obstacles, life, fuel and the parametric AI (M2).
 // Driving model migrated from prototype/js/race.js (updateRacer), parameters from data/physics.json.
 
-import { padsBySegment, placeBoostPads, stepBoostPads } from './boost.ts';
+import { boost, padsBySegment, placeBoostPads, stepBoostPads } from './boost.ts';
 import { Rng } from './rng.ts';
 import { content, type Character, type Difficulty } from './content.ts';
 import type { PlayerInput } from '../input/bindings.ts';
@@ -163,14 +163,19 @@ export function stepRacer(state: RaceState, r: Racer, input: PlayerInput, dt: nu
     const boosted = r.boostT > 0 ? physics.boost.speedShare : 1;
     const max = maxSpeedOf(r, physics) * speedCapShare(state, r) * boosted * (1 - physics.climb.slowShare * climb);
     // Steering needs the vehicle to move, but even slow it turns enough to get back on the road (D255).
-    const steerShare = r.speed > 0 || input.accelerate ? Math.max(pct, physics.steerMinShare) : 0;
+    // Off the road it steers more (author 11/12: getting back on was hard).
+    const minShare = Math.abs(r.x) > 1 ? physics.offroadSteerShare : physics.steerMinShare;
+    const steerShare = r.speed > 0 || input.accelerate ? Math.max(Math.min(pct, 1), minShare) : 0;
     // Road surface (D269, D314): less grip steers less; on a slippery surface the vehicle follows the
     // steering late (it slides), and brakes and slows down later. The push out of the curves stays the same:
     // made stronger too, the sharp curves of T08 could not be held even at full lock.
     const surf = surfaceGrip(physics, surfaceOf(state.track, seg));
     const grip = surf.grip ?? 1;
+    // The push out of the curve stops growing at top speed: with a boost (×1.3) it was 1.7 times stronger
+    // and threw the player off the road right after a pad (author 11/12).
+    const push = Math.min(pct, 1);
     const lateral = input.steer * physics.steerRate * agilityOf(r, physics) * steerShare * grip
-      - physics.steerRate * pct * pct * seg.curve * physics.centrifugal;
+      - physics.steerRate * push * push * seg.curve * physics.centrifugal;
     r.slide = surf.slideSeconds ? (r.slide ?? 0) + (lateral - (r.slide ?? 0)) * Math.min(1, dt / surf.slideSeconds) : lateral;
     r.x += r.slide * dt;
 
@@ -269,12 +274,17 @@ function stepStun(state: RaceState, r: Racer, dt: number): void {
       r.protect = content.rules.life.respawnProtectionSeconds;
       r.x = Math.max(-0.6, Math.min(0.6, r.x));
       emit(state, { type: 'respawn', slot: r.slot });
+      // Back in the race with a push (author 12/12: the comeback must be possible).
+      boost(state, r, PHYSICS.boost.restartSeconds);
     }
     return;
   }
   r.speed = Math.max(0, r.speed - (PHYSICS.maxSpeed / 0.8) * dt);
   if (r.stun === 'flip') {
-    if (r.stunT <= 0) r.stun = null;
+    if (r.stunT <= 0) {
+      r.stun = null;
+      boost(state, r, PHYSICS.boost.restartSeconds);
+    }
     return;
   }
   // Out of fuel: wait for the racers that were just behind to pass, never longer than a cap.

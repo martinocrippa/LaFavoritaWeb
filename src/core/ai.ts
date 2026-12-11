@@ -16,7 +16,9 @@ export function aiSpeedShare(state: RaceState, r: Racer, p: AiParams): number {
   const gap = (lead - r.distance) / (lapLength(state.track) * A.rubberBandGapShareOfLap);
   // D255: the band acts on small gaps too, both ways (slower ahead of the human, faster behind),
   // but never much above the physics max.
-  return Math.min(A.rubberBandMaxShare, p.pace * (1 + Math.max(-1, Math.min(1, gap)) * p.rubberBand));
+  // Ahead of the human it eases off at least by catchUpShare (author 12/12: a comeback must be possible).
+  const band = gap < 0 ? Math.max(p.rubberBand, A.catchUpShare) : p.rubberBand;
+  return Math.min(A.rubberBandMaxShare, p.pace * (1 + Math.max(-1, Math.min(1, gap)) * band));
 }
 
 export function aiInput(state: RaceState, r: Racer, p: AiParams = state.difficulty.ai): PlayerInput {

@@ -142,7 +142,7 @@ function spawnShot(state: RaceState, r: Racer, item: string, dir: 1 | -1, burst:
 export function stepProjectiles(state: RaceState, dt: number): void {
   const hitBy = state.burstHits; // burst id → racers already hit (one damage per volley)
   const L = state.track.def.segmentLength;
-  const reach = L * COMBAT.racerBox.lengthSegments * 0.6;
+  const reach = L * COMBAT.racerBox.projectileReachSegments;
   for (const p of state.projectiles) {
     p.z += p.v * dt;
     p.life -= dt;
@@ -295,6 +295,8 @@ export function obstacleContacts(state: RaceState, r: Racer, before: number): vo
         damage(state, r, o.solid.damage, null);
         if (pct > o.solid.flipAboveSpeedShare) flip(state, r, null);
         r.speed *= o.solid.speedShare;
+        // Stopped dead without rolling over: it sets off again with a push (author 12/12, comeback).
+        if (!r.stun) boost(state, r, PHYSICS.boost.restartSeconds);
       }
       // Bounced back towards the road, clear of the prop: never stuck against it (D255).
       if (p.kind !== 'fragile') {

@@ -94,7 +94,7 @@
   },
   {
    "enter": 20,
-   "hold": 20,
+   "hold": 50,
    "leave": 20,
    "curve": 0,
    "height": "close"
@@ -1446,6 +1446,18 @@
    "segment": 1137,
    "asset": "lf_prop_tree_brianza_2",
    "offset": -3.25,
+   "height": 4600
+  },
+  {
+   "segment": 1152,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.45,
+   "height": 4600
+  },
+  {
+   "segment": 1167,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.96,
    "height": 4600
   }
  ],

@@ -94,7 +94,7 @@
   },
   {
    "enter": 20,
-   "hold": 60,
+   "hold": 90,
    "leave": 20,
    "curve": 0,
    "height": "close"
@@ -971,6 +971,12 @@
    "segment": 1114,
    "asset": "lf_prop_willow",
    "offset": 2.91,
+   "height": 4000
+  },
+  {
+   "segment": 1130,
+   "asset": "lf_prop_willow",
+   "offset": -2.63,
    "height": 4000
   }
  ],
