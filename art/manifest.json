@@ -7296,6 +7296,182 @@
       "contractVersion": 1
     },
     {
+      "id": "lf_prop_place_sign_t02",
+      "path": "art/props/lf_prop_place_sign_t02.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 320,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t02"
+    },
+    {
+      "id": "lf_prop_place_sign_t03",
+      "path": "art/props/lf_prop_place_sign_t03.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 336,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.952
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t03"
+    },
+    {
+      "id": "lf_prop_place_sign_t04",
+      "path": "art/props/lf_prop_place_sign_t04.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 320,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t04"
+    },
+    {
+      "id": "lf_prop_place_sign_t05",
+      "path": "art/props/lf_prop_place_sign_t05.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 352,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.955
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t05"
+    },
+    {
+      "id": "lf_prop_place_sign_t06",
+      "path": "art/props/lf_prop_place_sign_t06.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 320,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t06"
+    },
+    {
+      "id": "lf_prop_place_sign_t07",
+      "path": "art/props/lf_prop_place_sign_t07.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 384,
+      "height": 448,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.955
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t07"
+    },
+    {
+      "id": "lf_prop_place_sign_t08",
+      "path": "art/props/lf_prop_place_sign_t08.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 336,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.946
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t08"
+    },
+    {
+      "id": "lf_prop_place_sign_t09",
+      "path": "art/props/lf_prop_place_sign_t09.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 336,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.946
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t09"
+    },
+    {
+      "id": "lf_prop_place_sign_t10",
+      "path": "art/props/lf_prop_place_sign_t10.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 320,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t10"
+    },
+    {
+      "id": "lf_prop_place_sign_t11",
+      "path": "art/props/lf_prop_place_sign_t11.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 448,
+      "height": 320,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t11"
+    },
+    {
+      "id": "lf_prop_place_sign_t12",
+      "path": "art/props/lf_prop_place_sign_t12.svg",
+      "family": "prop",
+      "subject": "place",
+      "view": "sign",
+      "width": 640,
+      "height": 384,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.958
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "t12"
+    },
+    {
       "id": "lf_prop_ponte_lambro",
       "path": "art/props/lf_prop_ponte_lambro.svg",
       "family": "prop",

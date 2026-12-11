@@ -1,0 +1,8 @@
+<svg data-line-norm="1.400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 320" width="448" height="320" role="img" aria-label="Rustic brown tourist road sign with white border on wooden posts; the board is blank, the game writes the name">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="224" cy="304" rx="180" ry="11" fill="#4E4A2A" opacity="0.3" stroke="none"/>
+<path d="M96 300 l-5 -12 M101 300 l2 -14 M106 300 l6 -10 M168 300 l-5 -12 M173 300 l2 -14 M178 300 l6 -10 M280 300 l-5 -12 M285 300 l2 -14 M290 300 l6 -10 M352 300 l-5 -12 M357 300 l2 -14 M362 300 l6 -10 " fill="none" stroke="#7E9848" stroke-width="5.60"/>
+<path d="M119.0 300 V128 C119.0 118 141.0 118 141.0 128 V300 Z" fill="#7A5A3A" stroke="none"/><path d="M130 300 V126 H141.0 V300 Z" fill="#5A4028" stroke="none"/><path d="M124.0 130 V296" stroke="#A8865E" stroke-width="5.60"/><path d="M119.0 300 V128 C119.0 118 141.0 118 141.0 128 V300 Z" fill="none" stroke-width="8.40"/>
+<path d="M307.0 300 V128 C307.0 118 329.0 118 329.0 128 V300 Z" fill="#7A5A3A" stroke="none"/><path d="M318 300 V126 H329.0 V300 Z" fill="#5A4028" stroke="none"/><path d="M312.0 130 V296" stroke="#A8865E" stroke-width="5.60"/><path d="M307.0 300 V128 C307.0 118 329.0 118 329.0 128 V300 Z" fill="none" stroke-width="8.40"/>
+<g id="sign-board"><rect x="50" y="46" width="348" height="122" rx="10" fill="#F2EAD6" stroke-width="8.40"/><rect x="60" y="56" width="328" height="102" rx="7" fill="#7A4A2A" stroke-width="5.60"/><path d="M60 150 H388 V158 H60 Z" fill="#6A3E22" stroke="none"/><rect x="60" y="56" width="328" height="102" rx="7" fill="none" stroke-width="5.60"/></g>
+</g></svg>

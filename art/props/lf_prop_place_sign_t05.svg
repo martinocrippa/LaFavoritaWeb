@@ -1,0 +1,10 @@
+<svg data-line-norm="1.400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 352" width="448" height="352" role="img" aria-label="Elegant park sign in dark green cast iron with gold finials and a cream panel; the board is blank, the game writes the name">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="224" cy="336" rx="180" ry="11" fill="#3E4630" opacity="0.28" stroke="none"/>
+<path d="M100 332 l-5 -12 M105 332 l2 -14 M110 332 l6 -10 M160 332 l-5 -12 M165 332 l2 -14 M170 332 l6 -10 M290 332 l-5 -12 M295 332 l2 -14 M300 332 l6 -10 M350 332 l-5 -12 M355 332 l2 -14 M360 332 l6 -10 " fill="none" stroke="#8A9A56" stroke-width="5.60"/>
+<path d="M76 332 V96 H100 V332 Z" fill="#2E4436" stroke-width="8.40"/><path d="M90 328 V100" stroke="#1E2E24" stroke-width="8.40"/><path d="M68 332 H108 L102 312 H74 Z" fill="#2E4436" stroke-width="8.40"/><path d="M78 96 C78 76 98 76 98 96 Z" fill="#2E4436" stroke-width="8.40"/><circle cx="88" cy="68" r="9" fill="#C9A44A" stroke-width="7.00"/>
+<path d="M348 332 V96 H372 V332 Z" fill="#2E4436" stroke-width="8.40"/><path d="M362 328 V100" stroke="#1E2E24" stroke-width="8.40"/><path d="M340 332 H380 L374 312 H346 Z" fill="#2E4436" stroke-width="8.40"/><path d="M350 96 C350 76 370 76 370 96 Z" fill="#2E4436" stroke-width="8.40"/><circle cx="360" cy="68" r="9" fill="#C9A44A" stroke-width="7.00"/>
+<path d="M100 92 C160 60 288 60 348 92" fill="none" stroke="#2E4436" stroke-width="14"/><path d="M100 92 C160 60 288 60 348 92" fill="none" stroke-width="5.60"/><path d="M130 96 C170 84 278 84 318 96" fill="none" stroke="#2E4436" stroke-width="11.20"/>
+<g id="sign-board"><rect x="76" y="100" width="296" height="106" rx="6" fill="#2E4436" stroke-width="8.40"/><rect x="86" y="110" width="276" height="86" rx="3" fill="#EFE6CE" stroke-width="5.60"/><path d="M86 188 H362 V196 H86 Z" fill="#DDD2B4" stroke="none"/><rect x="86" y="110" width="276" height="86" rx="3" fill="none" stroke-width="5.60"/></g>
+<path d="M120 206 C150 230 150 250 124 270 M328 206 C298 230 298 250 324 270" fill="none" stroke="#2E4436" stroke-width="11.20"/>
+</g></svg>

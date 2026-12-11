@@ -1,0 +1,9 @@
+<svg data-line-norm="1.400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 320" width="448" height="320" role="img" aria-label="Brianza village sign, white plate with dark border on wooden posts; the board is blank, the game writes the name">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="224" cy="304" rx="180" ry="11" fill="#2E4228" opacity="0.3" stroke="none"/>
+<path d="M90 300 l-5 -12 M95 300 l2 -14 M100 300 l6 -10 M160 300 l-5 -12 M165 300 l2 -14 M170 300 l6 -10 M290 300 l-5 -12 M295 300 l2 -14 M300 300 l6 -10 M360 300 l-5 -12 M365 300 l2 -14 M370 300 l6 -10 " fill="none" stroke="#669244" stroke-width="5.60"/>
+<ellipse cx="300" cy="306" rx="46" ry="7" fill="#8AA6B4" stroke-width="4.20" opacity=".9"/>
+<path d="M106.0 300 V138 C106.0 128 126.0 128 126.0 138 V300 Z" fill="#7A5A3A" stroke="none"/><path d="M116 300 V136 H126.0 V300 Z" fill="#5A4028" stroke="none"/><path d="M111.0 140 V296" stroke="#A8865E" stroke-width="5.60"/><path d="M106.0 300 V138 C106.0 128 126.0 128 126.0 138 V300 Z" fill="none" stroke-width="8.40"/>
+<path d="M322.0 300 V138 C322.0 128 342.0 128 342.0 138 V300 Z" fill="#7A5A3A" stroke="none"/><path d="M332 300 V136 H342.0 V300 Z" fill="#5A4028" stroke="none"/><path d="M327.0 140 V296" stroke="#A8865E" stroke-width="5.60"/><path d="M322.0 300 V138 C322.0 128 342.0 128 342.0 138 V300 Z" fill="none" stroke-width="8.40"/>
+<g id="sign-board"><rect x="54" y="58" width="340" height="114" rx="8" fill="#3C3C44" stroke-width="8.40"/><rect x="63" y="67" width="322" height="96" rx="5" fill="#F0ECE0" stroke-width="5.60"/><path d="M63 155 H385 V163 H63 Z" fill="#DDD8C8" stroke="none"/><rect x="63" y="67" width="322" height="96" rx="5" fill="none" stroke-width="5.60"/></g>
+</g></svg>

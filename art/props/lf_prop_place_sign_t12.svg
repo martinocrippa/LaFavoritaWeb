@@ -1,0 +1,12 @@
+<svg data-line-norm="1.455" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 384" width="640" height="384" role="img" aria-label="Big festive welcome board on scaffolding tubes, red frame; the board is blank, the game writes the name">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="320" cy="368" rx="280" ry="11" fill="#3E5A2E" opacity="0.3" stroke="none"/>
+<path d="M90 364 V60" stroke="#222222" stroke-width="16"/><path d="M90 364 V60" stroke="#9AA2AA" stroke-width="11.64"/>
+<path d="M250 364 V60" stroke="#222222" stroke-width="16"/><path d="M250 364 V60" stroke="#9AA2AA" stroke-width="11.64"/>
+<path d="M390 364 V60" stroke="#222222" stroke-width="16"/><path d="M390 364 V60" stroke="#9AA2AA" stroke-width="11.64"/>
+<path d="M550 364 V60" stroke="#222222" stroke-width="16"/><path d="M550 364 V60" stroke="#9AA2AA" stroke-width="11.64"/>
+<path d="M90 300 L250 220 M250 300 L90 220 M390 300 L550 220 M550 300 L390 220 M70 300 H570 M70 220 H570" stroke="#222222" stroke-width="12"/><path d="M90 300 L250 220 M250 300 L90 220 M390 300 L550 220 M550 300 L390 220 M70 300 H570 M70 220 H570" stroke="#9AA2AA" stroke-width="7.27"/><path d="M76 364 H104 M236 364 H264 M376 364 H404 M536 364 H564" stroke-width="11.64"/>
+<g id="sign-board"><rect x="40" y="52" width="560" height="154" rx="4" fill="#C8322E" stroke-width="8.73"/><rect x="52" y="64" width="536" height="130" rx="1" fill="#F2F0EA" stroke-width="5.82"/><path d="M52 186 H588 V194 H52 Z" fill="#E0DDD4" stroke="none"/><rect x="52" y="64" width="536" height="130" rx="1" fill="none" stroke-width="5.82"/></g>
+<path d="M60 52 V20" stroke-width="7.27"/><path d="M60 20 L88 28 L60 36 Z" fill="#F2C230" stroke-width="5.82"/>
+<path d="M580 52 V20" stroke-width="7.27"/><path d="M580 20 L608 28 L580 36 Z" fill="#F2C230" stroke-width="5.82"/>
+</g></svg>

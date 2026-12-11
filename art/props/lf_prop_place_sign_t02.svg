@@ -1,0 +1,8 @@
+<svg data-line-norm="1.400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 320" width="448" height="320" role="img" aria-label="Tuscan rustic sign: travertine pillars and a light wooden board; the board is blank, the game writes the name">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="224" cy="304" rx="190" ry="11" fill="#5A4630" opacity="0.3" stroke="none"/>
+<path d="M70 300 l-5 -12 M75 300 l2 -14 M80 300 l6 -10 M150 300 l-5 -12 M155 300 l2 -14 M160 300 l6 -10 M300 300 l-5 -12 M305 300 l2 -14 M310 300 l6 -10 M372 300 l-5 -12 M377 300 l2 -14 M382 300 l6 -10 " fill="none" stroke="#8C8A52" stroke-width="5.60"/>
+<path d="M74 300 V130 H118 V300 Z" fill="#D8C7A4" stroke="none"/><path d="M102 300 V130 H118 V300 Z" fill="#B49E78" stroke="none"/><path d="M74 300 V130 H118 V300 Z M74 200 H118 M74 250 H118" fill="none" stroke-width="8.40"/><path d="M68 130 H124 L118 116 H74 Z" fill="#E6D8B8" stroke-width="8.40"/>
+<path d="M330 300 V130 H374 V300 Z" fill="#D8C7A4" stroke="none"/><path d="M358 300 V130 H374 V300 Z" fill="#B49E78" stroke="none"/><path d="M330 300 V130 H374 V300 Z M330 200 H374 M330 250 H374" fill="none" stroke-width="8.40"/><path d="M324 130 H380 L374 116 H330 Z" fill="#E6D8B8" stroke-width="8.40"/>
+<g id="sign-board"><rect x="46" y="40" width="356" height="110" rx="6" fill="#8A6440" stroke-width="8.40"/><rect x="54" y="48" width="340" height="94" rx="3" fill="#EDE0C2" stroke-width="5.60"/><path d="M54 134 H394 V142 H54 Z" fill="#D8C8A2" stroke="none"/><rect x="54" y="48" width="340" height="94" rx="3" fill="none" stroke-width="5.60"/></g>
+</g></svg>

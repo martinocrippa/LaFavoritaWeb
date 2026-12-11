@@ -1,0 +1,9 @@
+<svg data-line-norm="1.400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 336" width="448" height="336" role="img" aria-label="Wooden mountain sign with snow on top, larch posts in snow mounds; the board is blank, the game writes the name">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="224" cy="318" rx="180" ry="11" fill="#7E92B4" opacity="0.35" stroke="none"/>
+<path d="M60 320 C90 296 140 300 160 316 Z M288 316 C310 298 362 296 392 320 Z" fill="#F4F8FC" stroke-width="7.00"/>
+<path d="M98.0 312 V128 C98.0 118 122.0 118 122.0 128 V312 Z" fill="#8A5A34" stroke="none"/><path d="M98.0 312 V126 H110 V312 Z" fill="#6A4226" stroke="none"/><path d="M117.0 130 V308" stroke="#B4865A" stroke-width="5.60"/><path d="M98.0 312 V128 C98.0 118 122.0 118 122.0 128 V312 Z" fill="none" stroke-width="8.40"/>
+<path d="M326.0 312 V128 C326.0 118 350.0 118 350.0 128 V312 Z" fill="#8A5A34" stroke="none"/><path d="M326.0 312 V126 H338 V312 Z" fill="#6A4226" stroke="none"/><path d="M345.0 130 V308" stroke="#B4865A" stroke-width="5.60"/><path d="M326.0 312 V128 C326.0 118 350.0 118 350.0 128 V312 Z" fill="none" stroke-width="8.40"/>
+<g id="sign-board"><rect x="44" y="64" width="360" height="114" rx="6" fill="#6A4226" stroke-width="8.40"/><rect x="53" y="73" width="342" height="96" rx="3" fill="#D7B98C" stroke-width="5.60"/><path d="M53 161 H395 V169 H53 Z" fill="#C2A274" stroke="none"/><rect x="53" y="73" width="342" height="96" rx="3" fill="none" stroke-width="5.60"/></g>
+<path d="M40 68 C60 40 120 46 160 52 C220 40 290 44 340 50 C380 42 412 52 410 70 C380 62 300 64 224 62 C150 64 80 62 40 68 Z" fill="#F4F8FC" stroke-width="8.40"/><path d="M60 64 C140 58 300 56 400 64" fill="none" stroke="#C7D6E8" stroke-width="7.00"/>
+</g></svg>

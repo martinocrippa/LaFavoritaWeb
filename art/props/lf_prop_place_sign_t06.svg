@@ -1,0 +1,9 @@
+<svg data-line-norm="1.400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 320" width="448" height="320" role="img" aria-label="Seaside painted wooden board, blue with white border, on whitewashed posts; the board is blank, the game writes the name">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="224" cy="304" rx="180" ry="11" fill="#7A5A44" opacity="0.28" stroke="none"/>
+<path d="M70 304 C120 296 170 300 200 304 M250 304 C300 298 350 298 380 304" fill="none" stroke="#C9A97E" stroke-width="7.00"/>
+<path d="M99.0 300 V128 C99.0 118 121.0 118 121.0 128 V300 Z" fill="#EDE6D6" stroke="none"/><path d="M99.0 300 V126 H110 V300 Z" fill="#C9BFAE" stroke="none"/><path d="M116.0 130 V296" stroke="#FFF8EC" stroke-width="5.60"/><path d="M99.0 300 V128 C99.0 118 121.0 118 121.0 128 V300 Z" fill="none" stroke-width="8.40"/>
+<path d="M327.0 300 V128 C327.0 118 349.0 118 349.0 128 V300 Z" fill="#EDE6D6" stroke="none"/><path d="M327.0 300 V126 H338 V300 Z" fill="#C9BFAE" stroke="none"/><path d="M344.0 130 V296" stroke="#FFF8EC" stroke-width="5.60"/><path d="M327.0 300 V128 C327.0 118 349.0 118 349.0 128 V300 Z" fill="none" stroke-width="8.40"/>
+<g id="sign-board"><rect x="44" y="50" width="360" height="112" rx="12" fill="#F6EFE0" stroke-width="8.40"/><rect x="54" y="60" width="340" height="92" rx="9" fill="#3D74A8" stroke-width="5.60"/><path d="M54 144 H394 V152 H54 Z" fill="#33628F" stroke="none"/><rect x="54" y="60" width="340" height="92" rx="9" fill="none" stroke-width="5.60"/></g>
+<path d="M380 56 C392 44 404 50 402 62" fill="none" stroke="#E2703A" stroke-width="7.00"/>
+</g></svg>
