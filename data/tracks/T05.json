@@ -1,0 +1,1498 @@
+{
+ "$note": "T05 Parco di Monza, tarda mattina d'autunno con la nebbiolina (D314). Fatto da tools/tracks/make_t05.py: si cambia lo script, non questo file. Giro di Design (INT-104): prato, bosco in curva, cascina, Lambro col ponticello e il mulino, viale della Villa Reale, prati con alberi isolati, secondo bosco, seconda cascina, arrivo.",
+ "id": "T05",
+ "segmentLength": 200,
+ "roadHalfWidth": 2000,
+ "rumbleLength": 3,
+ "laps": 3,
+ "surface": "dirt",
+ "verge": "grass",
+ "sections": [
+  {
+   "enter": 25,
+   "hold": 35,
+   "leave": 25,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 4,
+   "height": 5
+  },
+  {
+   "enter": 20,
+   "hold": 35,
+   "leave": 20,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": -3,
+   "height": -5
+  },
+  {
+   "enter": 20,
+   "hold": 50,
+   "leave": 20,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 25,
+   "leave": 25,
+   "curve": 3,
+   "height": 5
+  },
+  {
+   "enter": 30,
+   "hold": 40,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 25,
+   "leave": 20,
+   "curve": -4,
+   "height": 10
+  },
+  {
+   "enter": 20,
+   "hold": 25,
+   "leave": 20,
+   "curve": 4,
+   "height": -10
+  },
+  {
+   "enter": 30,
+   "hold": 40,
+   "leave": 30,
+   "curve": -3,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 45,
+   "leave": 20,
+   "curve": 0,
+   "height": 5
+  },
+  {
+   "enter": 25,
+   "hold": 35,
+   "leave": 25,
+   "curve": 3,
+   "height": -5
+  },
+  {
+   "enter": 20,
+   "hold": 50,
+   "leave": 20,
+   "curve": 0,
+   "height": "close"
+  }
+ ],
+ "startSegments": [
+  0
+ ],
+ "water": [
+  [
+   383,
+   388
+  ]
+ ],
+ "palette": {
+  "light": {
+   "road": "#D2C6A8",
+   "grass": "#8A9A56",
+   "rumble": "#A4232E",
+   "lane": "#F0E8D4"
+  },
+  "dark": {
+   "road": "#C8BC9E",
+   "grass": "#829250",
+   "rumble": "#E8DFC8",
+   "lane": null
+  },
+  "start": {
+   "road": "#F0E8D4",
+   "grass": "#8A9A56",
+   "rumble": "#222222",
+   "lane": null
+  },
+  "sky": [
+   "#93A6B8",
+   "#BFC6C9",
+   "#EADFC8"
+  ],
+  "ground": "#8A9A56",
+  "water": [
+   "#7F9AA6",
+   "#5E7884"
+  ],
+  "marks": [
+   "#6E7E40",
+   "#9AA862",
+   "#B5763A"
+  ]
+ },
+ "backgrounds": {
+  "far": "lf_trk_t05_bg_far",
+  "mid": "lf_trk_t05_bg_mid",
+  "near": "lf_trk_t05_bg_near",
+  "sky": "lf_trk_t05_sky"
+ },
+ "solidProps": [
+  "lf_prop_park_tree",
+  "lf_prop_avenue_tree",
+  "lf_prop_cascina_parco",
+  "lf_prop_mulino",
+  "lf_prop_ponte_lambro",
+  "lf_prop_park_bench"
+ ],
+ "props": [
+  {
+   "segment": 12,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.69,
+   "height": 4800
+  },
+  {
+   "segment": 27,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.72,
+   "height": 4800
+  },
+  {
+   "segment": 42,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.98,
+   "height": 4800
+  },
+  {
+   "segment": 57,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.91,
+   "height": 4800
+  },
+  {
+   "segment": 72,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.3,
+   "height": 4800
+  },
+  {
+   "segment": 90,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.92,
+   "height": 4800
+  },
+  {
+   "segment": 91,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.48,
+   "height": 4800
+  },
+  {
+   "segment": 93,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.02,
+   "height": 4800
+  },
+  {
+   "segment": 94,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.6,
+   "height": 400
+  },
+  {
+   "segment": 94,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.36,
+   "height": 4800
+  },
+  {
+   "segment": 96,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.04,
+   "height": 4800
+  },
+  {
+   "segment": 97,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.44,
+   "height": 4800
+  },
+  {
+   "segment": 99,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.32,
+   "height": 4800
+  },
+  {
+   "segment": 100,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.85,
+   "height": 4800
+  },
+  {
+   "segment": 102,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.57,
+   "height": 4800
+  },
+  {
+   "segment": 103,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.47,
+   "height": 4800
+  },
+  {
+   "segment": 105,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.12,
+   "height": 4800
+  },
+  {
+   "segment": 105,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.6,
+   "height": 400
+  },
+  {
+   "segment": 106,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.23,
+   "height": 4800
+  },
+  {
+   "segment": 108,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.38,
+   "height": 4800
+  },
+  {
+   "segment": 109,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.4,
+   "height": 4800
+  },
+  {
+   "segment": 111,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.47,
+   "height": 4800
+  },
+  {
+   "segment": 112,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.57,
+   "height": 4800
+  },
+  {
+   "segment": 114,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.55,
+   "height": 4800
+  },
+  {
+   "segment": 115,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.0,
+   "height": 4800
+  },
+  {
+   "segment": 116,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.6,
+   "height": 400
+  },
+  {
+   "segment": 117,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.82,
+   "height": 4800
+  },
+  {
+   "segment": 118,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.02,
+   "height": 4800
+  },
+  {
+   "segment": 120,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.97,
+   "height": 4800
+  },
+  {
+   "segment": 121,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.41,
+   "height": 4800
+  },
+  {
+   "segment": 123,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.42,
+   "height": 4800
+  },
+  {
+   "segment": 124,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.58,
+   "height": 4800
+  },
+  {
+   "segment": 126,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.49,
+   "height": 4800
+  },
+  {
+   "segment": 127,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.6,
+   "height": 400
+  },
+  {
+   "segment": 127,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.42,
+   "height": 4800
+  },
+  {
+   "segment": 129,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.59,
+   "height": 4800
+  },
+  {
+   "segment": 130,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.39,
+   "height": 4800
+  },
+  {
+   "segment": 132,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.11,
+   "height": 4800
+  },
+  {
+   "segment": 133,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.44,
+   "height": 4800
+  },
+  {
+   "segment": 135,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.46,
+   "height": 4800
+  },
+  {
+   "segment": 136,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.05,
+   "height": 4800
+  },
+  {
+   "segment": 138,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.0,
+   "height": 4800
+  },
+  {
+   "segment": 138,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.6,
+   "height": 400
+  },
+  {
+   "segment": 139,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.95,
+   "height": 4800
+  },
+  {
+   "segment": 141,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.86,
+   "height": 4800
+  },
+  {
+   "segment": 142,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.38,
+   "height": 4800
+  },
+  {
+   "segment": 144,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.6,
+   "height": 4800
+  },
+  {
+   "segment": 145,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.44,
+   "height": 4800
+  },
+  {
+   "segment": 147,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.26,
+   "height": 4800
+  },
+  {
+   "segment": 148,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.53,
+   "height": 4800
+  },
+  {
+   "segment": 149,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.6,
+   "height": 400
+  },
+  {
+   "segment": 150,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.12,
+   "height": 4800
+  },
+  {
+   "segment": 151,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.1,
+   "height": 4800
+  },
+  {
+   "segment": 153,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.81,
+   "height": 4800
+  },
+  {
+   "segment": 154,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.94,
+   "height": 4800
+  },
+  {
+   "segment": 156,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.34,
+   "height": 4800
+  },
+  {
+   "segment": 157,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.14,
+   "height": 4800
+  },
+  {
+   "segment": 159,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.57,
+   "height": 4800
+  },
+  {
+   "segment": 160,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.6,
+   "height": 400
+  },
+  {
+   "segment": 160,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.81,
+   "height": 4800
+  },
+  {
+   "segment": 162,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.5,
+   "height": 4800
+  },
+  {
+   "segment": 163,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.45,
+   "height": 4800
+  },
+  {
+   "segment": 165,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.3,
+   "height": 4800
+  },
+  {
+   "segment": 166,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.3,
+   "height": 4800
+  },
+  {
+   "segment": 168,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.31,
+   "height": 4800
+  },
+  {
+   "segment": 169,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.86,
+   "height": 4800
+  },
+  {
+   "segment": 177,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.69,
+   "height": 4800
+  },
+  {
+   "segment": 192,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.79,
+   "height": 4800
+  },
+  {
+   "segment": 210,
+   "asset": "lf_prop_cascina_parco",
+   "offset": -2.8,
+   "height": 3600
+  },
+  {
+   "segment": 215,
+   "asset": "lf_chr_hen_buff_idle",
+   "offset": -1.4,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 218,
+   "asset": "lf_chr_hen_red_idle",
+   "offset": -1.3,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 237,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.63,
+   "height": 4800
+  },
+  {
+   "segment": 252,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.81,
+   "height": 4800
+  },
+  {
+   "segment": 267,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.07,
+   "height": 4800
+  },
+  {
+   "segment": 282,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.12,
+   "height": 4800
+  },
+  {
+   "segment": 297,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.77,
+   "height": 4800
+  },
+  {
+   "segment": 312,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.27,
+   "height": 4800
+  },
+  {
+   "segment": 327,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.76,
+   "height": 4800
+  },
+  {
+   "segment": 342,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.24,
+   "height": 4800
+  },
+  {
+   "segment": 357,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.34,
+   "height": 4800
+  },
+  {
+   "segment": 372,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.37,
+   "height": 4800
+  },
+  {
+   "segment": 383,
+   "asset": "lf_prop_park_railing",
+   "offset": -1.3,
+   "height": 700
+  },
+  {
+   "segment": 383,
+   "asset": "lf_prop_park_railing",
+   "offset": 1.3,
+   "height": 700
+  },
+  {
+   "segment": 384,
+   "asset": "lf_prop_park_railing",
+   "offset": -1.3,
+   "height": 700
+  },
+  {
+   "segment": 384,
+   "asset": "lf_prop_park_railing",
+   "offset": 1.3,
+   "height": 700
+  },
+  {
+   "segment": 385,
+   "asset": "lf_prop_park_railing",
+   "offset": -1.3,
+   "height": 700
+  },
+  {
+   "segment": 385,
+   "asset": "lf_prop_park_railing",
+   "offset": 1.3,
+   "height": 700
+  },
+  {
+   "segment": 385,
+   "asset": "lf_prop_ponte_lambro",
+   "offset": 2.0,
+   "height": 1400
+  },
+  {
+   "segment": 386,
+   "asset": "lf_prop_mulino",
+   "offset": -2.4,
+   "height": 3200
+  },
+  {
+   "segment": 386,
+   "asset": "lf_prop_park_railing",
+   "offset": -1.3,
+   "height": 700
+  },
+  {
+   "segment": 386,
+   "asset": "lf_prop_park_railing",
+   "offset": 1.3,
+   "height": 700
+  },
+  {
+   "segment": 387,
+   "asset": "lf_prop_park_railing",
+   "offset": -1.3,
+   "height": 700
+  },
+  {
+   "segment": 387,
+   "asset": "lf_prop_park_railing",
+   "offset": 1.3,
+   "height": 700
+  },
+  {
+   "segment": 402,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.01,
+   "height": 4800
+  },
+  {
+   "segment": 417,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.72,
+   "height": 4800
+  },
+  {
+   "segment": 432,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.77,
+   "height": 4800
+  },
+  {
+   "segment": 447,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.16,
+   "height": 4800
+  },
+  {
+   "segment": 462,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.9,
+   "height": 4800
+  },
+  {
+   "segment": 477,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.94,
+   "height": 4800
+  },
+  {
+   "segment": 492,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.71,
+   "height": 4800
+  },
+  {
+   "segment": 507,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.88,
+   "height": 4800
+  },
+  {
+   "segment": 522,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.16,
+   "height": 4800
+  },
+  {
+   "segment": 540,
+   "asset": "lf_prop_park_railing",
+   "offset": -1.9,
+   "height": 700
+  },
+  {
+   "segment": 540,
+   "asset": "lf_prop_park_railing",
+   "offset": 1.9,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 543,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 543,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 545,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 545,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 546,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.8,
+   "height": 400
+  },
+  {
+   "segment": 547,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 547,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 549,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 549,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 550,
+   "asset": "lf_prop_park_bench",
+   "offset": 1.8,
+   "height": 500
+  },
+  {
+   "segment": 551,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 551,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 553,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 553,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 554,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.8,
+   "height": 400
+  },
+  {
+   "segment": 555,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 555,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 557,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 557,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 559,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 559,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 560,
+   "asset": "lf_prop_park_bench",
+   "offset": 1.8,
+   "height": 500
+  },
+  {
+   "segment": 561,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 561,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 563,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 563,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 564,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.8,
+   "height": 400
+  },
+  {
+   "segment": 565,
+   "asset": "lf_prop_avenue_tree",
+   "offset": -1.6,
+   "height": 4400
+  },
+  {
+   "segment": 565,
+   "asset": "lf_prop_avenue_tree",
+   "offset": 1.6,
+   "height": 4400
+  },
+  {
+   "segment": 582,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.5,
+   "height": 4800
+  },
+  {
+   "segment": 597,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.87,
+   "height": 4800
+  },
+  {
+   "segment": 611,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.53,
+   "height": 4800
+  },
+  {
+   "segment": 620,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.87,
+   "height": 4800
+  },
+  {
+   "segment": 629,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.79,
+   "height": 4800
+  },
+  {
+   "segment": 638,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.5,
+   "height": 4800
+  },
+  {
+   "segment": 647,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.69,
+   "height": 4800
+  },
+  {
+   "segment": 656,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.64,
+   "height": 4800
+  },
+  {
+   "segment": 665,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.46,
+   "height": 4800
+  },
+  {
+   "segment": 674,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.48,
+   "height": 4800
+  },
+  {
+   "segment": 683,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.86,
+   "height": 4800
+  },
+  {
+   "segment": 692,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.16,
+   "height": 4800
+  },
+  {
+   "segment": 701,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.02,
+   "height": 4800
+  },
+  {
+   "segment": 710,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.69,
+   "height": 4800
+  },
+  {
+   "segment": 719,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.3,
+   "height": 4800
+  },
+  {
+   "segment": 728,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.49,
+   "height": 4800
+  },
+  {
+   "segment": 743,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.25,
+   "height": 4800
+  },
+  {
+   "segment": 745,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.95,
+   "height": 4800
+  },
+  {
+   "segment": 747,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.89,
+   "height": 4800
+  },
+  {
+   "segment": 747,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.6,
+   "height": 400
+  },
+  {
+   "segment": 749,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.95,
+   "height": 4800
+  },
+  {
+   "segment": 751,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.35,
+   "height": 4800
+  },
+  {
+   "segment": 753,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.24,
+   "height": 4800
+  },
+  {
+   "segment": 755,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.06,
+   "height": 4800
+  },
+  {
+   "segment": 757,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.3,
+   "height": 4800
+  },
+  {
+   "segment": 758,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.6,
+   "height": 400
+  },
+  {
+   "segment": 759,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.0,
+   "height": 4800
+  },
+  {
+   "segment": 761,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.85,
+   "height": 4800
+  },
+  {
+   "segment": 763,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.23,
+   "height": 4800
+  },
+  {
+   "segment": 765,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.17,
+   "height": 4800
+  },
+  {
+   "segment": 767,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.82,
+   "height": 4800
+  },
+  {
+   "segment": 769,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.6,
+   "height": 400
+  },
+  {
+   "segment": 769,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.46,
+   "height": 4800
+  },
+  {
+   "segment": 771,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.43,
+   "height": 4800
+  },
+  {
+   "segment": 773,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.56,
+   "height": 4800
+  },
+  {
+   "segment": 775,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.43,
+   "height": 4800
+  },
+  {
+   "segment": 777,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.55,
+   "height": 4800
+  },
+  {
+   "segment": 779,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.11,
+   "height": 4800
+  },
+  {
+   "segment": 780,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.6,
+   "height": 400
+  },
+  {
+   "segment": 781,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.5,
+   "height": 4800
+  },
+  {
+   "segment": 783,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.09,
+   "height": 4800
+  },
+  {
+   "segment": 785,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.23,
+   "height": 4800
+  },
+  {
+   "segment": 787,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.86,
+   "height": 4800
+  },
+  {
+   "segment": 789,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.39,
+   "height": 4800
+  },
+  {
+   "segment": 791,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.93,
+   "height": 4800
+  },
+  {
+   "segment": 791,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.6,
+   "height": 400
+  },
+  {
+   "segment": 793,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.07,
+   "height": 4800
+  },
+  {
+   "segment": 795,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.49,
+   "height": 4800
+  },
+  {
+   "segment": 797,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.99,
+   "height": 4800
+  },
+  {
+   "segment": 799,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.2,
+   "height": 4800
+  },
+  {
+   "segment": 801,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.57,
+   "height": 4800
+  },
+  {
+   "segment": 802,
+   "asset": "lf_prop_leaf_pile",
+   "offset": -1.6,
+   "height": 400
+  },
+  {
+   "segment": 803,
+   "asset": "lf_prop_park_tree",
+   "offset": -1.92,
+   "height": 4800
+  },
+  {
+   "segment": 805,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.13,
+   "height": 4800
+  },
+  {
+   "segment": 807,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.04,
+   "height": 4800
+  },
+  {
+   "segment": 809,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.82,
+   "height": 4800
+  },
+  {
+   "segment": 811,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.34,
+   "height": 4800
+  },
+  {
+   "segment": 813,
+   "asset": "lf_prop_leaf_pile",
+   "offset": 1.6,
+   "height": 400
+  },
+  {
+   "segment": 813,
+   "asset": "lf_prop_park_tree",
+   "offset": 1.9,
+   "height": 4800
+  },
+  {
+   "segment": 815,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.34,
+   "height": 4800
+  },
+  {
+   "segment": 817,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.46,
+   "height": 4800
+  },
+  {
+   "segment": 822,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.59,
+   "height": 4800
+  },
+  {
+   "segment": 837,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.03,
+   "height": 4800
+  },
+  {
+   "segment": 852,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.74,
+   "height": 4800
+  },
+  {
+   "segment": 870,
+   "asset": "lf_prop_cascina_parco",
+   "offset": 2.8,
+   "height": 3600
+  },
+  {
+   "segment": 875,
+   "asset": "lf_chr_hen_black_idle",
+   "offset": 1.4,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 878,
+   "asset": "lf_chr_hen_idle",
+   "offset": 1.3,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 897,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.91,
+   "height": 4800
+  },
+  {
+   "segment": 912,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.68,
+   "height": 4800
+  },
+  {
+   "segment": 927,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.57,
+   "height": 4800
+  },
+  {
+   "segment": 942,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.71,
+   "height": 4800
+  },
+  {
+   "segment": 957,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.01,
+   "height": 4800
+  },
+  {
+   "segment": 972,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.44,
+   "height": 4800
+  },
+  {
+   "segment": 987,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.8,
+   "height": 4800
+  },
+  {
+   "segment": 1002,
+   "asset": "lf_prop_park_tree",
+   "offset": 2.86,
+   "height": 4800
+  },
+  {
+   "segment": 1017,
+   "asset": "lf_prop_park_tree",
+   "offset": -2.7,
+   "height": 4800
+  },
+  {
+   "segment": 1032,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.56,
+   "height": 4800
+  },
+  {
+   "segment": 1047,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.29,
+   "height": 4800
+  },
+  {
+   "segment": 1062,
+   "asset": "lf_prop_park_tree",
+   "offset": 3.49,
+   "height": 4800
+  },
+  {
+   "segment": 1077,
+   "asset": "lf_prop_park_tree",
+   "offset": -3.29,
+   "height": 4800
+  }
+ ],
+ "pickups": [
+  {
+   "segment": 80,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 230,
+   "offset": 0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 330,
+   "offset": 0.0,
+   "kind": "fuel"
+  },
+  {
+   "segment": 470,
+   "offset": -0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 590,
+   "offset": 0.4,
+   "kind": "repair"
+  },
+  {
+   "segment": 680,
+   "offset": -0.3,
+   "kind": "weapon"
+  },
+  {
+   "segment": 760,
+   "offset": -0.5,
+   "kind": "fuel"
+  },
+  {
+   "segment": 830,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 900,
+   "offset": 0.0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 960,
+   "offset": -0.4,
+   "kind": "repair"
+  }
+ ]
+}

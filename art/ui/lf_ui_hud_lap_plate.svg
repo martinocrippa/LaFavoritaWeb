@@ -1,0 +1,5 @@
+<svg data-line-norm="1.337" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 122" width="312" height="122" role="img" aria-label="HUD lap and time plate with flag and stopwatch symbols; values drawn by the game">
+<g stroke="#222222" stroke-width="5.35" stroke-linejoin="round" stroke-linecap="round">
+<rect x="9" y="9" width="300" height="110" rx="6" fill="#222222" stroke="none"/><rect x="4" y="4" width="300" height="110" rx="6" fill="#EFEBEA"/><path d="M4 58 H304" stroke-width="5.35"/><rect x="14" y="12" width="70" height="38" rx="4" fill="#A4232E"/><rect x="14" y="66" width="70" height="38" rx="4" fill="#3A3330"/><g fill="#F4EEE2" stroke="none"><circle cx="49" cy="85" r="13"/></g><path d="M49 85 V76 M49 85 L56 89" stroke-width="4.01"/><circle cx="49" cy="85" r="13" fill="none" stroke-width="4.01"/><path d="M28 22 V42 M28 22 H70 L64 30 L70 38 H28" fill="#F4EEE2" stroke-width="4.01"/><circle cx="296" cy="14" r="3" fill="#9AA3A8" stroke-width="2.67"/><path d="M294.2 14 h3.5999999999999996" stroke-width="2.01"/><circle cx="296" cy="102" r="3" fill="#9AA3A8" stroke-width="2.67"/><path d="M294.2 102 h3.5999999999999996" stroke-width="2.01"/>
+</g>
+</svg>

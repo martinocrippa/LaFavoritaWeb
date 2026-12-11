@@ -1,0 +1,54 @@
+{
+  "asset": "lf_ui_results_board",
+  "viewBox": [
+    640,
+    520
+  ],
+  "note": "Coordinate nel sistema del disegno (640x520). Testo centrato in verticale nella riga (baseline \"middle\" a rowTop + rowHeight/2); allineamento orizzontale per colonna. Tempo del primo in winnerTime, distacchi (+x) in gap, punti combattimento in combat.",
+  "header": {
+    "top": 40,
+    "height": 40
+  },
+  "rows": {
+    "top": 80,
+    "height": 33,
+    "count": 12
+  },
+  "columns": {
+    "pos": {
+      "x0": 44,
+      "x1": 90,
+      "align": "center"
+    },
+    "name": {
+      "x0": 96,
+      "x1": 330,
+      "align": "left"
+    },
+    "time": {
+      "x0": 336,
+      "x1": 470,
+      "align": "right"
+    },
+    "combat": {
+      "x0": 476,
+      "x1": 588,
+      "align": "right"
+    }
+  },
+  "font": {
+    "family": "Barlow Condensed",
+    "weight": 700,
+    "size": 24,
+    "headerSize": 18,
+    "italic": true
+  },
+  "colors": {
+    "chalk": "#F4EEE2",
+    "header": "#AFC2B3",
+    "winnerTime": "#F2D27A",
+    "gap": "#9FD3E8",
+    "combat": "#E8508A",
+    "dnf": "#8A9A8E"
+  }
+}

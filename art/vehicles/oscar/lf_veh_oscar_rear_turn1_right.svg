@@ -1,0 +1,14 @@
+<svg data-line-norm="1.219" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Oscar's massive yellow tractor from behind: huge rear wheels, three exhaust pipes">
+<g id="veh-oscar-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="494" rx="236" ry="14" fill="#2A1E1A" opacity=".2" stroke="none"/>
+<g id="body-wrap" data-layer="body" transform="translate(0 0) rotate(3 256 488)">
+<g id="exhaust" data-layer="exhaust"><path d="M336 300 V132" stroke="#2A1E1A" stroke-width="24"/><path d="M336 300 V132" stroke="#C9D1D5" stroke-width="14"/><ellipse cx="336" cy="132" rx="12" ry="5" fill="#2E2B2A" stroke-width="4.88"/><path d="M356 300 V112" stroke="#2A1E1A" stroke-width="24"/><path d="M356 300 V112" stroke="#C9D1D5" stroke-width="14"/><ellipse cx="356" cy="112" rx="12" ry="5" fill="#2E2B2A" stroke-width="4.88"/><path d="M376 300 V132" stroke="#2A1E1A" stroke-width="24"/><path d="M376 300 V132" stroke="#C9D1D5" stroke-width="14"/><ellipse cx="376" cy="132" rx="12" ry="5" fill="#2E2B2A" stroke-width="4.88"/></g>
+<rect x="150" y="256" width="212" height="150" rx="12" fill="#F0B81E" stroke-width="7.31"/><path d="M160 262 L126 277 L126 404 L160 412 Z" fill="#C08A10" stroke-width="7.31"/>
+<path d="M160 270 H352" stroke="#F8D868" stroke-width="7.31"/>
+<rect x="190" y="226" width="132" height="40" rx="10" fill="#2A2A2A" stroke-width="7.31"/><path d="M200 238 H312" stroke="#4A4A4A" stroke-width="6.10"/>
+<rect x="214" y="300" width="84" height="56" rx="6" fill="#C08A10" stroke-width="6.10"/><circle cx="256" cy="328" r="13" fill="#6E7378" stroke-width="4.88"/>
+<rect x="166" y="380" width="22" height="16" fill="#E8503A" stroke-width="4.88"/><rect x="324" y="380" width="22" height="16" fill="#E8503A" stroke-width="4.88"/>
+<rect x="232" y="404" width="48" height="24" fill="#8E979C" stroke-width="6.10"/>
+<g id="wheel-rear-left" data-layer="wheel"><rect x="33" y="260" width="117" height="224" rx="39" fill="#3A3330" stroke-width="7.31"/><path d="M33 288 h117 M33 316 h117 M33 344 h117 M33 372 h117 M33 400 h117 M33 428 h117 M33 456 h117 " stroke="#222222" stroke-width="4.88"/></g><g id="wheel-rear-right" data-layer="wheel"><rect x="361" y="260" width="117" height="224" rx="39" fill="#3A3330" stroke-width="7.31"/><path d="M361 288 h117 M361 316 h117 M361 344 h117 M361 372 h117 M361 400 h117 M361 428 h117 M361 456 h117 " stroke="#222222" stroke-width="4.88"/></g>
+<path d="M24 268 C28 190 156 190 160 268 L142 268 C138 214 46 214 42 268 Z" fill="#F0B81E" stroke-width="7.31"/><path d="M488 268 C484 190 356 190 352 268 L370 268 C374 214 466 214 470 268 Z" fill="#F0B81E" stroke-width="7.31"/>
+</g></g></svg>

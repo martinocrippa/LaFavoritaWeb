@@ -1,0 +1,5 @@
+<svg data-line-norm="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Control prompt: A button (confirm)">
+<g stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="34" cy="34" r="27" fill="#222222" stroke="none"/><circle cx="30" cy="30" r="27" fill="#4A7A2F"/><path d="M14 22 A18 18 0 0 1 30 12" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="4"/><path d="M19 42 L30 16 L41 42 M23 33 H37" fill="none" stroke="#EFEBEA" stroke-width="6"/>
+</g>
+</svg>

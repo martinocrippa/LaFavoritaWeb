@@ -1,0 +1,1403 @@
+{
+ "$note": "T03 Regnano Castello, mattina d'autunno in Lunigiana (D268). Fatto da tools/tracks/make_t03.py: si cambia lo script, non questo file. Velocità ×0,92 (D265): curve dolci, senza si finiva troppo presto. Giro di Design (INT-102): terrazze in salita, prima frazione, castagneto in curva, rettilineo del castello coi muretti, seconda frazione, discesa nel castagneto col metato, arrivo.",
+ "id": "T03",
+ "speedScale": 0.92,
+ "segmentLength": 200,
+ "roadHalfWidth": 2000,
+ "rumbleLength": 3,
+ "laps": 3,
+ "surface": "dirt",
+ "verge": "grass",
+ "sections": [
+  {
+   "enter": 25,
+   "hold": 20,
+   "leave": 25,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 40,
+   "leave": 25,
+   "curve": 2,
+   "height": 45
+  },
+  {
+   "enter": 20,
+   "hold": 55,
+   "leave": 20,
+   "curve": 0,
+   "height": 10
+  },
+  {
+   "enter": 25,
+   "hold": 65,
+   "leave": 25,
+   "curve": -4,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 100,
+   "leave": 25,
+   "curve": 0,
+   "height": 15
+  },
+  {
+   "enter": 20,
+   "hold": 30,
+   "leave": 20,
+   "curve": 4,
+   "height": -10
+  },
+  {
+   "enter": 20,
+   "hold": 50,
+   "leave": 20,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 40,
+   "leave": 25,
+   "curve": -3,
+   "height": -45
+  },
+  {
+   "enter": 20,
+   "hold": 55,
+   "leave": 20,
+   "curve": 3,
+   "height": -10
+  },
+  {
+   "enter": 25,
+   "hold": 60,
+   "leave": 25,
+   "curve": 0,
+   "height": "close"
+  }
+ ],
+ "startSegments": [
+  0
+ ],
+ "palette": {
+  "light": {
+   "road": "#C9B894",
+   "grass": "#A4A65A",
+   "rumble": "#A4232E",
+   "lane": "#E4DAC2"
+  },
+  "dark": {
+   "road": "#BFAE88",
+   "grass": "#9A9C50",
+   "rumble": "#E4DAC2",
+   "lane": null
+  },
+  "start": {
+   "road": "#E4DAC2",
+   "grass": "#A4A65A",
+   "rumble": "#222222",
+   "lane": null
+  },
+  "sky": [
+   "#86A9CC",
+   "#C8D0CE",
+   "#F4D9A4"
+  ],
+  "ground": "#A4A65A",
+  "marks": [
+   "#7E803E",
+   "#B8B46A",
+   "#8A6A3A"
+  ]
+ },
+ "backgrounds": {
+  "far": "lf_trk_t03_bg_far",
+  "mid": "lf_trk_t03_bg_mid",
+  "near": "lf_trk_t03_bg_near",
+  "sky": "lf_trk_t03_sky"
+ },
+ "solidProps": [
+  "lf_prop_chestnut",
+  "lf_prop_casa_pietra",
+  "lf_prop_metato",
+  "lf_prop_maesta",
+  "lf_prop_terrace",
+  "lf_prop_stone_wall"
+ ],
+ "props": [
+  {
+   "segment": 12,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.19,
+   "height": 3800
+  },
+  {
+   "segment": 23,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.06,
+   "height": 3800
+  },
+  {
+   "segment": 30,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 32,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 34,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.44,
+   "height": 3800
+  },
+  {
+   "segment": 45,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.22,
+   "height": 3800
+  },
+  {
+   "segment": 56,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.69,
+   "height": 3800
+  },
+  {
+   "segment": 67,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.01,
+   "height": 3800
+  },
+  {
+   "segment": 78,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.29,
+   "height": 3800
+  },
+  {
+   "segment": 85,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 87,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 89,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 91,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 93,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 95,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 97,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 99,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 101,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 103,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 105,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 107,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 109,
+   "asset": "lf_prop_terrace",
+   "offset": -1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 120,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 122,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 124,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 126,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 128,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 130,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 132,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 134,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 136,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 138,
+   "asset": "lf_prop_terrace",
+   "offset": 1.9,
+   "height": 1000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 144,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.84,
+   "height": 3800
+  },
+  {
+   "segment": 150,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 152,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 155,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.6,
+   "height": 3800
+  },
+  {
+   "segment": 166,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.91,
+   "height": 3800
+  },
+  {
+   "segment": 179,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 181,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 183,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 185,
+   "asset": "lf_prop_casa_pietra",
+   "offset": 2.2,
+   "height": 3400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 187,
+   "asset": "lf_chr_hen_idle",
+   "offset": 1.35,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 189,
+   "asset": "lf_prop_casa_pietra",
+   "offset": 2.4,
+   "height": 3400
+  },
+  {
+   "segment": 193,
+   "asset": "lf_prop_casa_pietra",
+   "offset": 2.2,
+   "height": 3400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 197,
+   "asset": "lf_prop_casa_pietra",
+   "offset": 2.4,
+   "height": 3400
+  },
+  {
+   "segment": 202,
+   "asset": "lf_prop_maesta",
+   "offset": 1.8,
+   "height": 1400
+  },
+  {
+   "segment": 210,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 210,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.26,
+   "height": 3800
+  },
+  {
+   "segment": 212,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 221,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.22,
+   "height": 3800
+  },
+  {
+   "segment": 232,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.39,
+   "height": 3800
+  },
+  {
+   "segment": 243,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.3,
+   "height": 3800
+  },
+  {
+   "segment": 254,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.19,
+   "height": 3800
+  },
+  {
+   "segment": 265,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.85,
+   "height": 3800
+  },
+  {
+   "segment": 265,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.95,
+   "height": 3800
+  },
+  {
+   "segment": 268,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.82,
+   "height": 3800
+  },
+  {
+   "segment": 268,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.91,
+   "height": 3800
+  },
+  {
+   "segment": 271,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.92,
+   "height": 3800
+  },
+  {
+   "segment": 271,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.91,
+   "height": 3800
+  },
+  {
+   "segment": 274,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.0,
+   "height": 3800
+  },
+  {
+   "segment": 274,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.83,
+   "height": 3800
+  },
+  {
+   "segment": 277,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.89,
+   "height": 3800
+  },
+  {
+   "segment": 277,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.92,
+   "height": 3800
+  },
+  {
+   "segment": 280,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.82,
+   "height": 3800
+  },
+  {
+   "segment": 280,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.91,
+   "height": 3800
+  },
+  {
+   "segment": 283,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.95,
+   "height": 3800
+  },
+  {
+   "segment": 283,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.81,
+   "height": 3800
+  },
+  {
+   "segment": 286,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.96,
+   "height": 3800
+  },
+  {
+   "segment": 286,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.94,
+   "height": 3800
+  },
+  {
+   "segment": 289,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.83,
+   "height": 3800
+  },
+  {
+   "segment": 289,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.86,
+   "height": 3800
+  },
+  {
+   "segment": 292,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.8,
+   "height": 3800
+  },
+  {
+   "segment": 292,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.92,
+   "height": 3800
+  },
+  {
+   "segment": 298,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.83,
+   "height": 3800
+  },
+  {
+   "segment": 309,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.5,
+   "height": 3800
+  },
+  {
+   "segment": 320,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.33,
+   "height": 3800
+  },
+  {
+   "segment": 330,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 331,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.34,
+   "height": 3800
+  },
+  {
+   "segment": 332,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 342,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.34,
+   "height": 3800
+  },
+  {
+   "segment": 353,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.0,
+   "height": 3800
+  },
+  {
+   "segment": 364,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.56,
+   "height": 3800
+  },
+  {
+   "segment": 375,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.48,
+   "height": 3800
+  },
+  {
+   "segment": 387,
+   "asset": "lf_prop_maesta",
+   "offset": -1.8,
+   "height": 1400
+  },
+  {
+   "segment": 390,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 390,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 392,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 392,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 394,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 394,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 396,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 396,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 398,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 398,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 400,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 400,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 402,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 402,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 404,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 404,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 406,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700
+  },
+  {
+   "segment": 406,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 419,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.09,
+   "height": 3800
+  },
+  {
+   "segment": 430,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.38,
+   "height": 3800
+  },
+  {
+   "segment": 441,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.77,
+   "height": 3800
+  },
+  {
+   "segment": 450,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 452,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 452,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.42,
+   "height": 3800
+  },
+  {
+   "segment": 463,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.45,
+   "height": 3800
+  },
+  {
+   "segment": 474,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.58,
+   "height": 3800
+  },
+  {
+   "segment": 485,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.02,
+   "height": 3800
+  },
+  {
+   "segment": 496,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.33,
+   "height": 3800
+  },
+  {
+   "segment": 507,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.24,
+   "height": 3800
+  },
+  {
+   "segment": 510,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 512,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 518,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.99,
+   "height": 3800
+  },
+  {
+   "segment": 529,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.58,
+   "height": 3800
+  },
+  {
+   "segment": 540,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.09,
+   "height": 3800
+  },
+  {
+   "segment": 551,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.37,
+   "height": 3800
+  },
+  {
+   "segment": 562,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.58,
+   "height": 3800
+  },
+  {
+   "segment": 570,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 572,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 573,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.85,
+   "height": 3800
+  },
+  {
+   "segment": 584,
+   "asset": "lf_prop_chestnut",
+   "offset": 3.24,
+   "height": 3800
+  },
+  {
+   "segment": 595,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.04,
+   "height": 3800
+  },
+  {
+   "segment": 604,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 606,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 608,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 610,
+   "asset": "lf_prop_casa_pietra",
+   "offset": -2.2,
+   "height": 3400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 612,
+   "asset": "lf_chr_hen_buff_idle",
+   "offset": -1.35,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 614,
+   "asset": "lf_prop_casa_pietra",
+   "offset": -2.4,
+   "height": 3400
+  },
+  {
+   "segment": 618,
+   "asset": "lf_prop_casa_pietra",
+   "offset": -2.2,
+   "height": 3400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 623,
+   "asset": "lf_prop_maesta",
+   "offset": -1.8,
+   "height": 1400
+  },
+  {
+   "segment": 628,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.34,
+   "height": 3800
+  },
+  {
+   "segment": 630,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 632,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 639,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.35,
+   "height": 3800
+  },
+  {
+   "segment": 650,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.47,
+   "height": 3800
+  },
+  {
+   "segment": 661,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.5,
+   "height": 3800
+  },
+  {
+   "segment": 672,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.94,
+   "height": 3800
+  },
+  {
+   "segment": 683,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.38,
+   "height": 3800
+  },
+  {
+   "segment": 690,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 692,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 695,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.86,
+   "height": 3800
+  },
+  {
+   "segment": 695,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.99,
+   "height": 3800
+  },
+  {
+   "segment": 698,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.85,
+   "height": 3800
+  },
+  {
+   "segment": 698,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.87,
+   "height": 3800
+  },
+  {
+   "segment": 701,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.83,
+   "height": 3800
+  },
+  {
+   "segment": 701,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.92,
+   "height": 3800
+  },
+  {
+   "segment": 704,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.96,
+   "height": 3800
+  },
+  {
+   "segment": 704,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.94,
+   "height": 3800
+  },
+  {
+   "segment": 707,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.97,
+   "height": 3800
+  },
+  {
+   "segment": 707,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.94,
+   "height": 3800
+  },
+  {
+   "segment": 710,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.93,
+   "height": 3800
+  },
+  {
+   "segment": 710,
+   "asset": "lf_prop_metato",
+   "offset": 2.0,
+   "height": 2600
+  },
+  {
+   "segment": 713,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.85,
+   "height": 3800
+  },
+  {
+   "segment": 713,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.99,
+   "height": 3800
+  },
+  {
+   "segment": 716,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.0,
+   "height": 3800
+  },
+  {
+   "segment": 716,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.95,
+   "height": 3800
+  },
+  {
+   "segment": 719,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.0,
+   "height": 3800
+  },
+  {
+   "segment": 719,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.98,
+   "height": 3800
+  },
+  {
+   "segment": 722,
+   "asset": "lf_prop_chestnut",
+   "offset": -1.98,
+   "height": 3800
+  },
+  {
+   "segment": 722,
+   "asset": "lf_prop_chestnut",
+   "offset": 1.95,
+   "height": 3800
+  },
+  {
+   "segment": 727,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.75,
+   "height": 3800
+  },
+  {
+   "segment": 738,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.53,
+   "height": 3800
+  },
+  {
+   "segment": 749,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.8,
+   "height": 3800
+  },
+  {
+   "segment": 750,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 752,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 760,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.68,
+   "height": 3800
+  },
+  {
+   "segment": 771,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.76,
+   "height": 3800
+  },
+  {
+   "segment": 782,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.67,
+   "height": 3800
+  },
+  {
+   "segment": 793,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.83,
+   "height": 3800
+  },
+  {
+   "segment": 804,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.02,
+   "height": 3800
+  },
+  {
+   "segment": 810,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 812,
+   "asset": "lf_prop_stone_wall",
+   "offset": -1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 815,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.76,
+   "height": 3800
+  },
+  {
+   "segment": 826,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.88,
+   "height": 3800
+  },
+  {
+   "segment": 837,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.63,
+   "height": 3800
+  },
+  {
+   "segment": 848,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.74,
+   "height": 3800
+  },
+  {
+   "segment": 859,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.39,
+   "height": 3800
+  },
+  {
+   "segment": 870,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.8,
+   "height": 3800
+  },
+  {
+   "segment": 870,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 872,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 881,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.85,
+   "height": 3800
+  },
+  {
+   "segment": 892,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.48,
+   "height": 3800
+  },
+  {
+   "segment": 903,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.65,
+   "height": 3800
+  },
+  {
+   "segment": 914,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.91,
+   "height": 3800
+  },
+  {
+   "segment": 925,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.83,
+   "height": 3800
+  },
+  {
+   "segment": 930,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 932,
+   "asset": "lf_prop_stone_wall",
+   "offset": 1.7,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 936,
+   "asset": "lf_prop_chestnut",
+   "offset": -2.99,
+   "height": 3800
+  },
+  {
+   "segment": 947,
+   "asset": "lf_prop_chestnut",
+   "offset": 2.58,
+   "height": 3800
+  },
+  {
+   "segment": 958,
+   "asset": "lf_prop_chestnut",
+   "offset": -3.2,
+   "height": 3800
+  }
+ ],
+ "pickups": [
+  {
+   "segment": 90,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 220,
+   "offset": 0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 320,
+   "offset": 0.0,
+   "kind": "fuel"
+  },
+  {
+   "segment": 460,
+   "offset": -0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 560,
+   "offset": 0.4,
+   "kind": "repair"
+  },
+  {
+   "segment": 650,
+   "offset": -0.3,
+   "kind": "weapon"
+  },
+  {
+   "segment": 750,
+   "offset": -0.5,
+   "kind": "fuel"
+  },
+  {
+   "segment": 830,
+   "offset": 0.4,
+   "kind": "weapon"
+  }
+ ]
+}

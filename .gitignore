@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.vite/
+*.log
+.npm-cache/
+# Private material of the source project: never here (the export copies only the public part)
+docs/
+canvas/
+CLAUDE.md
+**/_superseded*/
+**/__pycache__/
+*.pyc
+*.tgz
+*.zip
+# Assistant settings and secrets: excluded here too, so a fresh clone or a CI checkout is covered.
+.claude/
+.env
+.env.*

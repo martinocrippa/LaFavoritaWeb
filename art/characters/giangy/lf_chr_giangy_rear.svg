@@ -1,0 +1,14 @@
+<svg data-line-norm="1.374" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Giangy seen from behind, driver seat view">
+<g id="chr-giangy-rear" stroke="#2A1E1A" stroke-width="8.24" stroke-linejoin="round" stroke-linecap="round">
+<g id="body" data-layer="body"><path d="M6 512 C10 400 70 330 186 316 L326 316 C442 330 502 400 506 512 Z" fill="#CFCBC0"/>
+<path d="M420 350 C470 384 496 440 506 512 L446 512 C440 456 426 410 400 372 Z" fill="#A9A498" stroke="none"/>
+<g id="drive-cloth"><path d="M150 512 L176 322 L216 318 L196 512 Z M362 512 L336 322 L296 318 L316 512 Z" fill="#C2913C" stroke-width="6.87"/></g>
+<path d="M150 470 C200 460 312 460 362 470 L362 512 L150 512 Z" fill="#C2913C" stroke-width="6.87"/><path d="M234 474 h44 v38" fill="none" stroke="#946A26" stroke-width="5.49"/></g>
+<g id="head" data-layer="head">
+<path d="M220 270 L292 270 L300 322 L212 322 Z" fill="#E6B48C" stroke-width="6.87"/><path d="M226 300 C246 308 266 308 286 300" fill="none" stroke="#CC9670" stroke-width="5.49"/>
+<path d="M210 218 C202 212 196 230 200 244 C204 256 214 256 216 248 Z M302 218 C310 212 316 230 312 244 C308 256 298 256 296 248 Z" fill="#E6B48C" stroke-width="6.87"/>
+<path d="M208 220 C206 180 226 160 256 160 C286 160 306 180 304 220 C302 256 284 278 256 280 C228 278 210 256 208 220 Z" fill="#4A3324"/>
+<path d="M226 200 C232 230 234 250 236 270 M256 196 V276 M286 200 C280 230 278 250 276 270" fill="none" stroke="#33231A" stroke-width="5.49"/>
+<path d="M226 266 C240 276 272 276 286 266 L284 282 C270 290 242 290 228 282 Z" fill="#E6B48C" stroke-width="5.49"/>
+<g id="drive-hat"><g transform="translate(0 70)"><g id="hat" data-layer="signature" transform="rotate(-6 262 100)"><path d="M214 112 C222 104 302 104 310 112 C314 118 306 122 298 120 C278 116 246 116 226 120 C218 122 210 118 214 112 Z" fill="#EED38A" stroke-width="6.18"/><path d="M232 112 L234 84 C246 80 278 80 290 84 L292 112 C276 109 248 109 232 112 Z" fill="#EED38A" stroke-width="6.18"/><path d="M233 100 C248 97 276 97 291 100 L292 111 C276 108 248 108 232 111 Z" fill="#24365E" stroke-width="4.81"/><path d="M238 88 l6 4 M256 84 l2 6 M276 86 l-2 6 M220 116 l8 -3 M300 116 l-8 -3" stroke="#C9A859" stroke-width="3.44"/></g></g></g>
+</g></g></svg>

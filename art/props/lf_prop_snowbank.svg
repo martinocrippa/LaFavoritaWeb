@@ -1,0 +1,5 @@
+<svg data-line-norm="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 188" width="512" height="188" role="img" aria-label="T08 snow bank of plowed snow as one organic heap with soft humps, shaded on the left, standalone">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="174" rx="230" ry="12" fill="#4A5A7A" opacity=".30" stroke="none"/><path d="M24 172 C14 132 60 102 110 106 C140 62 230 52 270 80 C320 54 420 72 430 110 C478 112 504 142 490 172 Z" fill="#F2F6FA" stroke-width="5"/><path d="M24 172 C14 132 60 102 110 106 C90 132 92 156 100 172 Z M270 80 C246 102 240 142 250 172 H300 C286 142 284 108 270 80 Z" fill="#C9D6E8" stroke="none"/><path d="M290 64 C360 56 420 76 430 110 C470 114 496 138 488 164" fill="none" stroke="#FFFFFF" stroke-width="5"/><path d="M30 172 H486" stroke="#AFC0DA" stroke-width="5"/>
+</g>
+</svg>

@@ -1,0 +1,69 @@
+<svg data-line-norm="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Brawl face: duccio pops out of the dust (signature)">
+<g id="rissa-face" stroke-linejoin="round" stroke-linecap="round">
+<g id="dust-back"><path d="M-10 420 L-10.0 232.4 A30.5 30.5 0 0 1 42.5 240.1 A30.4 30.4 0 0 1 95.0 245.6 A30.2 30.2 0 0 1 147.5 248.9 A30.2 30.2 0 0 1 200.0 250.0 A30.2 30.2 0 0 1 252.5 248.9 A30.2 30.2 0 0 1 305.0 245.6 A30.4 30.4 0 0 1 357.5 240.1 A30.5 30.5 0 0 1 410.0 232.4 L410 420 Z" fill="#D2C3A0" stroke="#222222" stroke-width="7"/></g>
+<g id="face"><svg x="30" y="34" width="340" height="340" viewBox="146 108 220 220">
+<defs>
+<pattern id="ducciosignature-dflor" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+<rect width="64" height="64" fill="#A4232E"/>
+<g fill="#F4E1B8" stroke="none"><circle cx="16" cy="16" r="5"/><circle cx="16" cy="6" r="4"/><circle cx="25" cy="16" r="4"/><circle cx="16" cy="26" r="4"/><circle cx="7" cy="16" r="4"/></g><circle cx="16" cy="16" r="3" fill="#F2C230" stroke="none"/>
+<g fill="#F4E1B8" stroke="none" transform="translate(32 32)"><circle cx="16" cy="16" r="4"/><circle cx="16" cy="8" r="3.4"/><circle cx="24" cy="16" r="3.4"/><circle cx="16" cy="24" r="3.4"/><circle cx="8" cy="16" r="3.4"/></g>
+</pattern>
+<pattern id="ducciosignature-dflor-s" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+<rect width="64" height="64" fill="#7A1822"/>
+<g fill="#C9AE84" stroke="none"><circle cx="16" cy="16" r="5"/><circle cx="16" cy="6" r="4"/><circle cx="25" cy="16" r="4"/><circle cx="16" cy="26" r="4"/><circle cx="7" cy="16" r="4"/></g>
+</pattern>
+</defs>
+<g id="ducciosignature-chr-duccio-stand" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="ducciosignature-shadow" data-layer="shadow" cx="256" cy="878" rx="150" ry="13" fill="#222222" opacity=".2" stroke="none"/>
+<g id="ducciosignature-tail" data-layer="tail">
+<path d="M318 470 C372 430 404 350 388 270 C414 330 418 420 348 500 Z" fill="#2F6B3A" stroke-width="5.42"/>
+<path d="M320 500 C392 480 440 410 444 330 C462 400 444 490 352 530 Z" fill="#2E4F8A" stroke-width="5.42"/>
+<path d="M316 520 C376 520 430 486 456 430 C456 500 404 548 340 552 Z" fill="#1E2A3A" stroke-width="5.42"/>
+<path d="M362 360 C380 380 386 410 380 440 M392 420 C412 430 420 460 410 480" fill="none" stroke="#5E9A6A" stroke-width="3.25"/>
+</g>
+<g id="ducciosignature-legs" data-layer="legs">
+<path d="M200 548 L254 552 L246 790 C236 806 214 826 170 832 C176 790 186 660 200 548 Z" fill="#4F7BA8" stroke-width="5.42"/>
+<path d="M258 552 L312 548 C326 660 336 790 342 832 C298 826 276 806 266 790 Z" fill="#4F7BA8" stroke-width="5.42"/>
+<path d="M306 552 C316 660 326 780 336 826 C324 826 314 822 306 818 C302 760 296 660 292 556 Z" fill="#35587E" stroke="none"/>
+<path d="M206 560 L204 770 M290 560 L292 770" stroke="#35587E" stroke-width="4.33"/>
+<path d="M174 824 C200 830 228 818 246 796 M338 824 C312 830 284 818 266 796" fill="none" stroke="#7FA2C6" stroke-width="5.42"/>
+<path d="M200 832 L196 852 M312 832 L316 852" stroke="#F2C230" stroke-width="10"/><path d="M200 832 L196 852 M312 832 L316 852" fill="none" stroke-width="3.25" />
+<path d="M198 850 L166 874 L172 880 L196 864 L190 880 L204 880 L203 864 L224 880 L228 872 L204 850 Z" fill="#F2C230" stroke-width="4.33"/>
+<path d="M314 850 L346 874 L340 880 L316 864 L322 880 L308 880 L309 864 L288 880 L284 872 L308 850 Z" fill="#F2C230" stroke-width="4.33"/>
+</g>
+<g id="ducciosignature-torso" data-layer="body">
+<path d="M168 318 C150 360 160 420 196 470 C204 500 204 530 200 556 L312 556 C308 530 308 500 316 470 C352 420 362 360 344 318 C312 298 200 298 168 318 Z" fill="url(#ducciosignature-dflor)" stroke-width="5.42"/>
+<path d="M310 312 C336 322 352 340 350 370 C346 410 330 446 312 474 C304 500 306 530 312 556 L288 556 C290 500 300 440 318 400 C326 370 322 336 310 312 Z" fill="url(#ducciosignature-dflor-s)" stroke="none"/>
+<path d="M168 318 C150 360 160 420 196 470 C204 500 204 530 200 556 M312 556 C308 530 308 500 316 470 C352 420 362 360 344 318" fill="none" stroke-width="5.42"/>
+<path d="M214 304 L256 420 L298 304 Z" fill="#F4ECD8" stroke-width="4.88"/>
+<path d="M226 330 C236 348 252 350 256 338 C260 350 276 348 286 330" fill="none" stroke="#D9CDB4" stroke-width="4.33"/><path d="M246 372 q5 5 10 0 M252 394 q4 4 8 0" fill="none" stroke="#D9CDB4" stroke-width="3.25"/>
+<path d="M214 304 L184 316 L204 370 L236 352 Z" fill="#A4232E" stroke-width="4.88"/><path d="M298 304 L328 316 L308 370 L276 352 Z" fill="#7A1822" stroke-width="4.88"/>
+<g id="ducciosignature-chain"><path d="M232 320 C238 352 274 352 280 320" fill="none" stroke="#C9962E" stroke-width="5.42"/><path d="M232 320 C238 352 274 352 280 320" fill="none" stroke="#F2D27A" stroke-width="2.17" stroke-dasharray="3 3"/>
+<path d="M254 344 C248 358 250 370 258 376 C262 366 262 354 258 344 Z" fill="#D8282E" stroke-width="3.25"/></g>
+<path d="M198 540 H314 V556 H198 Z" fill="#6B4226" stroke-width="4.33"/><path d="M248 538 h16 v20 h-16 Z" fill="#D4A017" stroke-width="3.25"/>
+</g>
+<g id="ducciosignature-ruff"><path d="M206 300 L216 278 L228 292 L240 272 L256 290 L272 272 L284 292 L296 278 L306 300 C286 310 226 310 206 300 Z" fill="#F4ECD8" stroke-width="4.88"/></g>
+<g id="ducciosignature-head-rig" data-layer="head"><g id="ducciosignature-head">
+<path d="M212 212 C206 168 226 132 256 128 C286 132 306 168 300 212 C298 240 280 262 256 264 C232 262 214 240 212 212 Z" fill="#F4ECD8" stroke-width="5.42"/>
+<path d="M286 150 C300 176 302 214 290 240 C282 252 272 260 262 262 C282 238 290 196 286 150 Z" fill="#D9CDB4" stroke="none"/>
+<g id="ducciosignature-comb"><path d="M224 146 C210 120 220 96 236 106 C230 74 252 62 262 86 C268 56 294 56 294 86 C308 70 324 84 314 108 C326 112 324 132 310 136 C286 146 246 148 224 146 Z" fill="#D8282E" stroke-width="5.42"/>
+<path d="M294 86 C308 70 324 84 314 108 C326 112 324 132 310 136 C298 140 288 142 278 142 C300 126 304 104 294 86 Z" fill="#A41C22" stroke="none"/></g>
+<g id="ducciosignature-sunglasses"><path d="M226 130 C246 122 270 120 296 124 L294 136 C274 132 250 134 230 140 Z" fill="#2E2A27" stroke-width="4.33"/><path d="M238 130 l12 -3 M272 126 l12 -1" stroke="#9FB6C8" stroke-width="3.25"/></g>
+<ellipse cx="234" cy="206" rx="22" ry="17" fill="#D8282E" stroke-width="3.79"/><ellipse cx="278" cy="206" rx="22" ry="17" fill="#D8282E" stroke-width="3.79"/>
+<g id="ducciosignature-eyes-sly"><g transform="translate(234 206) scale(1 1)"><path d="M-17 2 C-11 -10 9 -12 18 -2 C11 8 -7 10 -17 2 Z" fill="#FFFFFF" stroke-width="4.33"/><circle cx="6" cy="0" r="5.6" fill="#F28A16" stroke="none"/><circle cx="6" cy="0" r="2.9" fill="#2A1E1A" stroke="none"/><circle cx="4.5" cy="-1.6" r="1.2" fill="#FFFFFF" stroke="none"/><path d="M-18 2 C-12 -13 11 -15 20 -2 C10 -2 -6 -1 -18 2 Z" fill="#D8282E" stroke-width="4.33"/></g><g transform="translate(278 206) scale(-1 1)"><path d="M-17 2 C-11 -10 9 -12 18 -2 C11 8 -7 10 -17 2 Z" fill="#FFFFFF" stroke-width="4.33"/><circle cx="6" cy="0" r="5.6" fill="#F28A16" stroke="none"/><circle cx="6" cy="0" r="2.9" fill="#2A1E1A" stroke="none"/><circle cx="4.5" cy="-1.6" r="1.2" fill="#FFFFFF" stroke="none"/><path d="M-18 2 C-12 -13 11 -15 20 -2 C10 -7 -6 -6 -18 2 Z" fill="#D8282E" stroke-width="4.33"/></g><path d="M214 190 C222 186 234 186 244 190 M268 178 C278 170 290 170 300 176" fill="none" stroke-width="5.42"/></g>
+<g id="ducciosignature-wattles"><path d="M244 258 C234 276 236 300 248 304 C256 296 254 276 250 260 Z" fill="#D8282E" stroke-width="3.79"/><path d="M262 258 C268 276 272 298 262 306 C252 300 254 278 258 260 Z" fill="#D8282E" stroke-width="3.79"/></g>
+<g id="ducciosignature-beak-smirk"><path d="M242 232 L270 232 L258 262 Z" fill="#F2C230" stroke-width="4.33"/><path d="M246 242 L270 236" stroke-width="2.71"/><path d="M268 236 q8 -2 10 -8" fill="none" stroke-width="3.25"/></g>
+
+</g><g id="ducciosignature-blink" data-layer="blink" opacity="0"><path d="M212 206 C222 200 246 200 254 206 C246 214 222 214 212 206 Z M258 206 C266 200 290 200 300 206 C290 214 266 214 258 206 Z" fill="#D8282E" stroke-width="4.33"/></g></g>
+<g id="ducciosignature-arm-left" data-layer="arm">
+<path d="M172 320 C138 334 128 380 140 420 C142 440 146 456 152 470 L184 466 C182 446 186 424 194 404 C204 380 206 352 196 330 Z" fill="url(#ducciosignature-dflor)" stroke-width="5.42"/><path d="M146 392 C150 376 160 366 172 362" fill="none" stroke="#7A1822" stroke-width="4.33"/>
+<path d="M150 464 C144 488 156 512 182 514 L196 500 L180 492 L194 484 L184 468 Z" fill="#F4ECD8" stroke-width="4.88"/>
+</g>
+<g id="ducciosignature-arm-right" data-layer="arm">
+<path d="M340 320 C374 334 384 376 372 410 C362 440 334 462 306 476 L292 452 C314 440 334 422 340 400 C344 380 336 356 322 340 Z" fill="url(#ducciosignature-dflor-s)" stroke-width="5.42"/><path d="M366 380 C362 366 352 356 342 352" fill="none" stroke="#5E1018" stroke-width="4.33"/>
+<path d="M308 472 C296 488 280 494 268 490 L272 478 L262 472 L276 464 L294 456 Z" fill="#F4ECD8" stroke-width="4.88"/>
+</g>
+</g></svg></g>
+<g id="dust-collar"><path d="M-10 420 L-10.0 281.4 A31.3 31.3 0 0 1 36.7 309.3 A29.4 29.4 0 0 1 83.3 330.2 A28.0 28.0 0 0 1 130.0 344.2 A27.1 27.1 0 0 1 176.7 351.1 A26.8 26.8 0 0 1 223.3 351.1 A27.1 27.1 0 0 1 270.0 344.2 A28.0 28.0 0 0 1 316.7 330.2 A29.4 29.4 0 0 1 363.3 309.3 A31.3 31.3 0 0 1 410.0 281.4 L410 420 Z" fill="#EDE4CF" stroke="#222222" stroke-width="7"/><path d="M34 330 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M174 372 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M314 330 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M99 380 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M249 380 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/></g>
+<g id="dust-specks"><circle cx="370" cy="185" r="16" fill="#EDE4CF" stroke="#222222" stroke-width="5.6"/><circle cx="30" cy="196" r="14" fill="#EDE4CF" stroke="#222222" stroke-width="5.6"/><circle cx="60" cy="188" r="11" fill="#EDE4CF" stroke="#222222" stroke-width="5.6"/></g>
+</g></svg>

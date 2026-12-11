@@ -1,0 +1,93 @@
+{
+  "$note": "Audio spec (COD-009). Suoni sintetizzati provvisori: ogni ricetta è una lista di strati (onda, frequenza da f0 a f1, durata, volume, ritardo, filtro). Si sostituiscono con file veri senza toccare il codice quando arriveranno. Famiglie dei motori proposte da Code, da confermare: classico, pesante, elaborato, piccolo. Gli eventi delle sole AI si sentono solo se forti (esplosioni) e attenuati; al massimo maxVoices suoni insieme, prima quelli dei giocatori umani.",
+  "maxVoices": 10,
+  "$variation": "D256: suoni meno ripetitivi (prova dell'autore 11/12: \"se no si smatta\"). Ogni effetto cambia di tono e volume a caso; il motore borbotta (putt: quota di volume che pulsa col contagiri), ondeggia di tono (wander) e cala quando si molla il gas (offThrottle).",
+  "variation": { "pitch": 0.12, "gain": 0.15, "engineWander": 0.03, "enginePutt": 0.35, "offThrottle": 0.55 },
+  "aiEventGain": 0.3,
+  "engines": {
+    "classic": { "base": 55, "range": 2.2, "wave": "sawtooth", "filter": 700, "gain": 0.09 },
+    "heavy":   { "base": 38, "range": 1.8, "wave": "sawtooth", "filter": 500, "gain": 0.11 },
+    "tuned":   { "base": 70, "range": 2.8, "wave": "square",   "filter": 1100, "gain": 0.07 },
+    "small":   { "base": 95, "range": 2.6, "wave": "square",   "filter": 1400, "gain": 0.06 }
+  },
+  "engineOf": {
+    "P01": "heavy", "P02": "classic", "P03": "tuned", "P04": "heavy", "P05": "small", "P06": "classic",
+    "P07": "tuned", "P08": "small", "P09": "classic", "P10": "classic", "P11": "small", "P12": "heavy"
+  },
+  "opponentEngine": { "range": 2500, "gain": 0.4 },
+  "sounds": {
+    "pickup":    { "priority": 2, "layers": [
+      { "wave": "square", "f0": 660, "f1": 660, "dur": 0.06, "gain": 0.12 },
+      { "wave": "square", "f0": 990, "f1": 990, "dur": 0.09, "gain": 0.12, "delay": 0.06 } ] },
+    "fire":      { "priority": 2, "layers": [
+      { "wave": "noise", "dur": 0.12, "gain": 0.25, "filter": { "type": "lowpass", "freq": 1800 } },
+      { "wave": "triangle", "f0": 220, "f1": 90, "dur": 0.15, "gain": 0.25 } ] },
+    "fire:corn": { "priority": 1, "layers": [
+      { "wave": "noise", "dur": 0.05, "gain": 0.2, "filter": { "type": "bandpass", "freq": 2500 } } ] },
+    "fire:hen":  { "priority": 2, "layers": [
+      { "wave": "square", "f0": 900, "f1": 1500, "dur": 0.08, "gain": 0.1 },
+      { "wave": "square", "f0": 1300, "f1": 800, "dur": 0.12, "gain": 0.1, "delay": 0.08 } ] },
+    "hit":       { "priority": 3, "layers": [
+      { "wave": "noise", "dur": 0.18, "gain": 0.35, "filter": { "type": "lowpass", "freq": 1200 } },
+      { "wave": "square", "f0": 300, "f1": 110, "dur": 0.2, "gain": 0.12 } ] },
+    "boom":      { "priority": 4, "layers": [
+      { "wave": "noise", "dur": 0.7, "gain": 0.5, "filter": { "type": "lowpass", "freq": 600 } },
+      { "wave": "sine", "f0": 90, "f1": 35, "dur": 0.6, "gain": 0.5 } ] },
+    "explosion": { "priority": 4, "layers": [
+      { "wave": "noise", "dur": 0.6, "gain": 0.45, "filter": { "type": "lowpass", "freq": 700 } },
+      { "wave": "sine", "f0": 80, "f1": 35, "dur": 0.5, "gain": 0.45 } ] },
+    "flip":      { "priority": 3, "layers": [
+      { "wave": "square", "f0": 500, "f1": 140, "dur": 0.4, "gain": 0.12 },
+      { "wave": "noise", "dur": 0.25, "gain": 0.2, "delay": 0.3, "filter": { "type": "lowpass", "freq": 900 } } ] },
+    "bump":      { "priority": 1, "layers": [
+      { "wave": "triangle", "f0": 130, "f1": 70, "dur": 0.1, "gain": 0.3 },
+      { "wave": "noise", "dur": 0.06, "gain": 0.15, "filter": { "type": "lowpass", "freq": 900 } } ] },
+    "obstacle":  { "priority": 2, "layers": [
+      { "wave": "noise", "dur": 0.15, "gain": 0.3, "filter": { "type": "lowpass", "freq": 800 } },
+      { "wave": "triangle", "f0": 160, "f1": 60, "dur": 0.15, "gain": 0.25 } ] },
+    "break":     { "priority": 2, "layers": [
+      { "wave": "noise", "dur": 0.25, "gain": 0.3, "filter": { "type": "highpass", "freq": 2000 } } ] },
+    "flee":      { "priority": 1, "layers": [
+      { "wave": "triangle", "f0": 700, "f1": 1200, "dur": 0.12, "gain": 0.12 } ] },
+    "fuelOut":   { "priority": 3, "layers": [
+      { "wave": "square", "f0": 400, "f1": 90, "dur": 0.7, "gain": 0.12 } ] },
+    "refuel":    { "priority": 2, "layers": [
+      { "wave": "triangle", "f0": 440, "f1": 440, "dur": 0.07, "gain": 0.2 },
+      { "wave": "triangle", "f0": 554, "f1": 554, "dur": 0.07, "gain": 0.2, "delay": 0.07 },
+      { "wave": "triangle", "f0": 659, "f1": 659, "dur": 0.1, "gain": 0.2, "delay": 0.14 } ] },
+    "repair":    { "priority": 2, "layers": [
+      { "wave": "triangle", "f0": 523, "f1": 523, "dur": 0.07, "gain": 0.2 },
+      { "wave": "triangle", "f0": 659, "f1": 659, "dur": 0.07, "gain": 0.2, "delay": 0.07 },
+      { "wave": "triangle", "f0": 784, "f1": 784, "dur": 0.12, "gain": 0.2, "delay": 0.14 } ] },
+    "overtake":  { "priority": 1, "layers": [
+      { "wave": "square", "f0": 660, "f1": 990, "dur": 0.1, "gain": 0.07 } ] },
+    "overtaken": { "priority": 1, "layers": [
+      { "wave": "square", "f0": 500, "f1": 330, "dur": 0.12, "gain": 0.07 } ] },
+    "finish":    { "priority": 4, "layers": [
+      { "wave": "square", "f0": 523, "f1": 523, "dur": 0.12, "gain": 0.12 },
+      { "wave": "square", "f0": 659, "f1": 659, "dur": 0.12, "gain": 0.12, "delay": 0.12 },
+      { "wave": "square", "f0": 784, "f1": 784, "dur": 0.12, "gain": 0.12, "delay": 0.24 },
+      { "wave": "square", "f0": 1047, "f1": 1047, "dur": 0.35, "gain": 0.12, "delay": 0.36 } ] },
+    "cloud":     { "priority": 2, "layers": [
+      { "wave": "sine", "f0": 320, "f1": 180, "dur": 0.5, "gain": 0.2 } ] },
+    "jet":       { "priority": 3, "layers": [
+      { "wave": "sawtooth", "f0": 150, "f1": 1200, "dur": 0.8, "gain": 0.1 },
+      { "wave": "noise", "dur": 0.8, "gain": 0.15, "filter": { "type": "bandpass", "freq": 1500 } } ] },
+    "boost":     { "priority": 3, "layers": [
+      { "wave": "sawtooth", "f0": 220, "f1": 880, "dur": 0.35, "gain": 0.09 },
+      { "wave": "noise", "dur": 0.4, "gain": 0.1, "filter": { "type": "bandpass", "freq": 2400 } } ] },
+    "respawn":   { "priority": 1, "layers": [
+      { "wave": "triangle", "f0": 400, "f1": 800, "dur": 0.2, "gain": 0.15 } ] },
+    "countdown": { "priority": 5, "layers": [
+      { "wave": "square", "f0": 440, "f1": 440, "dur": 0.18, "gain": 0.12 } ] },
+    "go":        { "priority": 5, "layers": [
+      { "wave": "square", "f0": 880, "f1": 880, "dur": 0.45, "gain": 0.12 } ] },
+    "ui:move":   { "priority": 5, "layers": [
+      { "wave": "square", "f0": 520, "f1": 520, "dur": 0.03, "gain": 0.06 } ] },
+    "ui:confirm":{ "priority": 5, "layers": [
+      { "wave": "square", "f0": 660, "f1": 660, "dur": 0.05, "gain": 0.08 },
+      { "wave": "square", "f0": 990, "f1": 990, "dur": 0.08, "gain": 0.08, "delay": 0.05 } ] },
+    "ui:back":   { "priority": 5, "layers": [
+      { "wave": "square", "f0": 500, "f1": 300, "dur": 0.1, "gain": 0.07 } ] }
+  }
+}

@@ -1,0 +1,26 @@
+<svg data-line-norm="1.498" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Oscar the giant seen from behind, driver seat view">
+<defs><pattern id="nerazzurro" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#2F6DB5"/><rect width="28" height="56" fill="#1E2433"/></pattern>
+<pattern id="nerazzurro-s" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#24548C"/><rect width="28" height="56" fill="#141822"/></pattern></defs>
+<g id="chr-oscar-rear" stroke="#2A1E1A" stroke-width="8.99" stroke-linejoin="round" stroke-linecap="round">
+<g id="body" data-layer="body">
+<path d="M40 290 C40 252 90 228 180 218 L332 218 C422 228 472 252 472 290 C468 332 420 400 364 446 L362 512 L150 512 L148 446 C92 400 44 332 40 290 Z" fill="url(#nerazzurro)"/>
+<path d="M472 290 C468 332 420 400 364 446 L362 506 L342 506 L344 446 C396 404 438 336 440 290 Z" fill="url(#nerazzurro-s)" stroke="none"/>
+<path d="M88 300 C102 332 120 358 142 380 M424 300 C410 332 392 358 370 380" fill="none" stroke="#141822" stroke-width="7.49"/>
+<path d="M148 484 C200 494 312 494 364 484 L362 512 L150 512 Z" fill="#4A3020" stroke-width="7.49"/>
+<path d="M222 184 L290 184 L298 226 L214 226 Z" fill="#E8A47E" stroke-width="7.49"/>
+<path d="M194 214 C226 234 286 234 318 214 L322 238 C290 256 222 256 190 238 Z" fill="#C8302C" stroke-width="8.99"/>
+<g id="drive-cloth"><path d="M328 226 C352 210 380 216 402 200 C418 190 432 190 446 180 C442 200 426 214 406 222 C382 232 356 234 332 242 Z" fill="#C8302C" stroke-width="8.24"/>
+<path d="M330 240 C354 238 378 246 402 238 C420 232 434 234 448 226 C442 244 424 256 402 258 C378 260 352 256 332 254 Z" fill="#962220" stroke-width="8.24"/></g>
+<path d="M300 220 C314 212 332 218 332 234 C330 246 314 250 302 242 Z" fill="#C8302C" stroke-width="7.49"/></g>
+<g id="head" data-layer="head"><g transform="translate(256 22) scale(.76) translate(-256 -98)">
+<g id="ears"><path d="M186 226 C170 216 158 232 162 250 C166 266 182 268 190 256 Z" fill="#E8A47E" stroke-width="9.86"/><path d="M326 226 C342 216 354 232 350 250 C346 266 330 268 322 256 Z" fill="#E8A47E" stroke-width="9.86"/></g>
+<path d="M184 238 C180 176 210 146 256 146 C302 146 332 176 328 238 C326 282 300 312 256 314 C212 312 186 282 184 238 Z" fill="#5A3A24" stroke-width="11.82"/>
+<g id="drive-hair"><path d="M184 236 C164 236 156 220 166 206 C152 196 158 176 176 176 L196 200 Z M328 236 C348 236 356 220 346 206 C360 196 354 176 336 176 L316 200 Z" fill="#5A3A24" stroke-width="11.82"/></g>
+<path d="M190 280 C186 300 200 316 218 312 C228 326 248 328 256 318 C264 328 284 326 294 312 C312 316 326 300 322 280" fill="#5A3A24" stroke-width="11.82"/>
+<path d="M222 206 C228 236 230 266 226 292 M256 190 C258 226 258 262 256 296 M290 206 C284 236 282 266 286 292" fill="none" stroke="#7A5236" stroke-width="11.82"/>
+<g id="drive-hat"><g id="hat"><path d="M144 178 C144 160 196 150 256 150 C316 150 368 160 368 178 C368 194 316 200 256 200 C196 200 144 194 144 178 Z" fill="#E3C77A" stroke-width="11.82"/>
+<path d="M196 172 C192 138 200 112 220 98 C236 108 276 108 292 98 C312 112 320 138 316 172 C284 182 228 182 196 172 Z" fill="#E3C77A" stroke-width="11.82"/>
+<path d="M196 150 C228 160 284 160 316 150 L316 172 C284 182 228 182 196 172 Z" fill="#1E2433" stroke-width="9.86"/>
+<path d="M160 184 C200 194 312 194 352 184" fill="none" stroke="#C4A456" stroke-width="11.82"/></g></g>
+</g></g>
+</g></svg>

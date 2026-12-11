@@ -1,0 +1,16 @@
+<svg data-line-norm="1.219" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Giangy's racing Ape from behind">
+<g id="veh-giangy-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="492" rx="210" ry="14" fill="#2A1E1A" opacity=".2" stroke="none"/>
+<g id="body-wrap" data-layer="body" transform="translate(0 0) rotate(-1.5 256 488)">
+<g id="wheel-rear-left" data-layer="wheel"><rect x="65" y="356" width="77" height="128" rx="22" fill="#3A3330" stroke-width="7.31"/><path d="M65 372 h77 M65 388 h77 M65 404 h77 M65 420 h77 M65 436 h77 M65 452 h77 M65 468 h77 " stroke="#222222" stroke-width="4.88"/></g><g id="wheel-rear-right" data-layer="wheel"><rect x="369" y="356" width="77" height="128" rx="22" fill="#3A3330" stroke-width="7.31"/><path d="M369 372 h77 M369 388 h77 M369 404 h77 M369 420 h77 M369 436 h77 M369 452 h77 M369 468 h77 " stroke="#222222" stroke-width="4.88"/></g>
+<g id="rollbar"><path d="M150 300 L150 178 L362 178 L362 300" fill="none" stroke="#2A1E1A" stroke-width="18"/><path d="M150 300 L150 178 L362 178 L362 300" fill="none" stroke="#C9D1D5" stroke-width="10.97"/></g>
+<rect x="140" y="250" width="232" height="60" rx="8" fill="#1F6E63" stroke-width="7.31"/>
+<g id="exhaust" data-layer="exhaust"><path d="M420 420 L438 420 L438 286" fill="none" stroke="#2A1E1A" stroke-width="20"/><path d="M420 420 L438 420 L438 286" fill="none" stroke="#C9D1D5" stroke-width="10"/><path d="M426 286 L450 286 L454 266 L422 266 Z" fill="#8E979C" stroke-width="6.10"/></g>
+<rect x="70" y="300" width="372" height="140" rx="8" fill="#2F9C8C" stroke-width="7.31"/><path d="M442 300 L457.0 306 L457.0 432 L442 440 Z" fill="#1F6E63" stroke-width="7.31"/>
+<path d="M76 368 H436" stroke="#EFE6D0" stroke-width="12"/><path d="M76 382 H436" stroke="#A4232E" stroke-width="7.31"/><path d="M80 312 H432" stroke="#5CC2B1" stroke-width="7.31"/>
+<rect x="84" y="200" width="160" height="112" rx="10" fill="#3C3E44" stroke-width="7.31"/><circle cx="164" cy="256" r="42" fill="#26282C" stroke-width="6.10"/><circle cx="164" cy="256" r="26" fill="#3C3E44" stroke-width="4.88"/><circle cx="164" cy="256" r="10" fill="#8E949C" stroke-width="3.66"/><path d="M143 233 C156 222 172 222 183 231" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="4.88"/>
+<rect x="268" y="214" width="160" height="98" rx="10" fill="#3C3E44" stroke-width="7.31"/><circle cx="348" cy="263" r="36" fill="#26282C" stroke-width="6.10"/><circle cx="348" cy="263" r="22" fill="#3C3E44" stroke-width="4.88"/><circle cx="348" cy="263" r="9" fill="#8E949C" stroke-width="3.66"/><path d="M330 243 C341 234 355 234 364 241" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="4.88"/>
+<rect x="232" y="222" width="48" height="90" rx="6" fill="#26282C" stroke-width="6.10"/><circle cx="256" cy="246" r="7" fill="#E8508A" stroke-width="3.66"/><path d="M244 270 h24 M244 282 h24 M244 294 h24" stroke="#8E949C" stroke-width="3.66"/>
+<rect x="84" y="404" width="22" height="16" fill="#E8508A" stroke-width="4.88"/><rect x="406" y="404" width="22" height="16" fill="#E8508A" stroke-width="4.88"/>
+<rect x="226" y="400" width="60" height="26" fill="#8E979C" stroke-width="6.10"/>
+</g></g></svg>

@@ -1,0 +1,2128 @@
+{
+ "$note": "T12 Gran Premio della Favorita, la finale: pomeriggio d'estate su un circuito d'asfalto con la sopraelevata storica (D318). Fatto da tools/tracks/make_t12.py: si cambia lo script, non questo file. Giro di Design (INT-112): rettilineo con tribune e box e la bandiera a scacchi sulla linea, chicane di balle con le gomme, curvone coi cartelloni, sopraelevata col muro all'esterno, rettilineo di ritorno coi commissari, seconda chicane, ultima curva con le gomme, arrivo. Asfalto con più aderenza, ghiaia oltre i cordoli. Nessun nome, logo o sponsor reale.",
+ "id": "T12",
+ "segmentLength": 200,
+ "roadHalfWidth": 2000,
+ "rumbleLength": 3,
+ "laps": 3,
+ "surface": "asphalt",
+ "verge": "gravel",
+ "sections": [
+  {
+   "enter": 10,
+   "hold": 90,
+   "leave": 10,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 12,
+   "hold": 14,
+   "leave": 12,
+   "curve": 5,
+   "height": 0
+  },
+  {
+   "enter": 12,
+   "hold": 14,
+   "leave": 12,
+   "curve": -5,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 50,
+   "leave": 25,
+   "curve": 0,
+   "height": 5
+  },
+  {
+   "enter": 30,
+   "hold": 45,
+   "leave": 30,
+   "curve": -3,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 45,
+   "leave": 20,
+   "curve": 0,
+   "height": -5
+  },
+  {
+   "enter": 25,
+   "hold": 40,
+   "leave": 25,
+   "curve": 4,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 40,
+   "leave": 20,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 40,
+   "leave": 20,
+   "curve": -4,
+   "height": 15
+  },
+  {
+   "enter": 20,
+   "hold": 30,
+   "leave": 20,
+   "curve": -3,
+   "height": -15
+  },
+  {
+   "enter": 15,
+   "hold": 110,
+   "leave": 15,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 12,
+   "hold": 14,
+   "leave": 12,
+   "curve": -5,
+   "height": 0
+  },
+  {
+   "enter": 12,
+   "hold": 14,
+   "leave": 12,
+   "curve": 5,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 45,
+   "leave": 25,
+   "curve": 3,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 15,
+   "leave": 20,
+   "curve": 0,
+   "height": "close"
+  }
+ ],
+ "startSegments": [
+  0
+ ],
+ "palette": {
+  "light": {
+   "road": "#6A6A70",
+   "grass": "#7AB052",
+   "rumble": "#C8322E",
+   "lane": "#F2F0EA"
+  },
+  "dark": {
+   "road": "#626268",
+   "grass": "#6FA24A",
+   "rumble": "#F2F0EA",
+   "lane": null
+  },
+  "start": {
+   "road": "#F2F0EA",
+   "grass": "#7AB052",
+   "rumble": "#222222",
+   "lane": null
+  },
+  "sky": [
+   "#3F8FD6",
+   "#84BFE6",
+   "#D4E6EE"
+  ],
+  "ground": "#7AB052",
+  "marks": [
+   "#BFAE80",
+   "#A89868",
+   "#D9C89A"
+  ]
+ },
+ "backgrounds": {
+  "far": "lf_trk_t12_bg_far",
+  "mid": "lf_trk_t12_bg_mid",
+  "near": "lf_trk_t12_bg_near",
+  "sky": "lf_trk_t12_sky"
+ },
+ "solidProps": [
+  "lf_prop_grandstand",
+  "lf_prop_pit_garage",
+  "lf_prop_marshal_post",
+  "lf_prop_flag_pole",
+  "lf_prop_banking_wall",
+  "lf_prop_flag_checkered"
+ ],
+ "props": [
+  {
+   "segment": 8,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 10,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 12,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 14,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 15,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 20,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 20,
+   "asset": "lf_prop_flag_pole",
+   "offset": -1.9,
+   "height": 3400
+  },
+  {
+   "segment": 20,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 25,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 26,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 30,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 32,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 32,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 35,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 38,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 40,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 44,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 45,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 50,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 50,
+   "asset": "lf_prop_flag_pole",
+   "offset": -1.9,
+   "height": 3400
+  },
+  {
+   "segment": 50,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 52,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 55,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 56,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 60,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 62,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 65,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 68,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 70,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 72,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 74,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 75,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 80,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 80,
+   "asset": "lf_prop_flag_pole",
+   "offset": -1.9,
+   "height": 3400
+  },
+  {
+   "segment": 80,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 85,
+   "asset": "lf_prop_pit_garage",
+   "offset": 2.2,
+   "height": 3000,
+   "mirrorRight": true
+  },
+  {
+   "segment": 86,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 92,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 92,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 98,
+   "asset": "lf_prop_grandstand",
+   "offset": -2.4,
+   "height": 3800
+  },
+  {
+   "segment": 112,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 114,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 114,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 116,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 117,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 118,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 120,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 120,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 122,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 123,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 124,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 126,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 126,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 128,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 129,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 130,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 132,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 132,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 134,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 135,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 136,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 138,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 138,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 140,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 141,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 142,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 144,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 150,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 152,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 152,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 154,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 155,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 156,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 158,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 158,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 160,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 161,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 162,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 164,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 164,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 166,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 167,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 168,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 170,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 170,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 172,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 173,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 174,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 176,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 176,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 178,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 179,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 180,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 182,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 192,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 212,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 232,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 252,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 272,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 296,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 300,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 304,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 308,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 312,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 316,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 320,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 324,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 328,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 332,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 336,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 340,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 344,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 348,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 352,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 356,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 360,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 364,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 368,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 372,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 376,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 380,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.5,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 412,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 432,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 452,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 472,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 492,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 512,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 532,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 552,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 572,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 592,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 612,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 632,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 650,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 653,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 656,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 659,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 662,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 665,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 668,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 670,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 672,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 674,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 676,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 678,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 680,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 682,
+   "asset": "lf_prop_banking_wall",
+   "offset": 1.8,
+   "height": 5200,
+   "mirrorRight": true
+  },
+  {
+   "segment": 686,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 689,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 692,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 695,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 698,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 701,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 704,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 707,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 710,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 713,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 716,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 719,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 722,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 725,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 728,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 731,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 734,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 737,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 740,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 743,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 746,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 749,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 752,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 755,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 758,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 761,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 764,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 767,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 770,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 773,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 776,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 779,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 782,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 785,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 788,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 791,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 811,
+   "asset": "lf_prop_marshal_post",
+   "offset": 2.0,
+   "height": 2600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 826,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.5,
+   "height": 900
+  },
+  {
+   "segment": 841,
+   "asset": "lf_prop_marshal_post",
+   "offset": -2.0,
+   "height": 2600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 871,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.5,
+   "height": 900
+  },
+  {
+   "segment": 871,
+   "asset": "lf_prop_marshal_post",
+   "offset": 2.0,
+   "height": 2600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 901,
+   "asset": "lf_prop_marshal_post",
+   "offset": -2.0,
+   "height": 2600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 938,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 940,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 940,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 942,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 943,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 944,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 946,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 946,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 948,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 949,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 950,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 952,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 952,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 954,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 955,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 956,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 958,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 958,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 960,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 961,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 962,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 964,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 964,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 966,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 967,
+   "asset": "lf_prop_bale_chicane",
+   "offset": 1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 968,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 970,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 976,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 978,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 978,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 980,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 981,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 982,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 984,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 984,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 986,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 987,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 988,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 990,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 990,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 992,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 993,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 994,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 996,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 996,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 998,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 999,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1000,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1002,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1002,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1004,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1005,
+   "asset": "lf_prop_bale_chicane",
+   "offset": -1.5,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1006,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1008,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": 1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1016,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1019,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1022,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1025,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1028,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1031,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1034,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1037,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1040,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1043,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1046,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1049,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1052,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1055,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1058,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1061,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1064,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1067,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1070,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1073,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1076,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1079,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1082,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1085,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1088,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1091,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1094,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1097,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1100,
+   "asset": "lf_prop_tyre_barrier",
+   "offset": -1.6,
+   "height": 700,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1112,
+   "asset": "lf_prop_ad_boards",
+   "offset": 1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1132,
+   "asset": "lf_prop_ad_boards",
+   "offset": -1.6,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 1161,
+   "asset": "lf_prop_flag_checkered",
+   "offset": 1.6,
+   "height": 3400,
+   "mirrorRight": true
+  }
+ ],
+ "pickups": [
+  {
+   "segment": 80,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 230,
+   "offset": 0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 330,
+   "offset": 0.0,
+   "kind": "fuel"
+  },
+  {
+   "segment": 470,
+   "offset": -0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 590,
+   "offset": 0.4,
+   "kind": "repair"
+  },
+  {
+   "segment": 680,
+   "offset": -0.3,
+   "kind": "weapon"
+  },
+  {
+   "segment": 760,
+   "offset": -0.5,
+   "kind": "fuel"
+  },
+  {
+   "segment": 830,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 900,
+   "offset": 0.0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 1000,
+   "offset": -0.4,
+   "kind": "repair"
+  },
+  {
+   "segment": 1080,
+   "offset": 0.3,
+   "kind": "weapon"
+  }
+ ]
+}

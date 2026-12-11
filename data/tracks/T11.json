@@ -1,0 +1,1504 @@
+{
+ "$note": "T11 Sirtori, Crippa, Casatenovo, pomeriggio di primavera dopo la pioggia con l'arcobaleno (D318). Fatto da tools/tracks/make_t11.py: si cambia lo script, non questo file. Giro di Design (INT-111): Sirtori con la chiesa e la fontana, bosco in curva, Crippa con le rastrelliere e la cascina, rettilineo del recinto dei cervi, prati, Casatenovo con la chiesa e la fontana, secondo bosco, arrivo.",
+ "id": "T11",
+ "segmentLength": 200,
+ "roadHalfWidth": 2000,
+ "rumbleLength": 3,
+ "laps": 3,
+ "surface": "dirt",
+ "verge": "grass",
+ "sections": [
+  {
+   "enter": 25,
+   "hold": 50,
+   "leave": 25,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 35,
+   "leave": 30,
+   "curve": 4,
+   "height": 10
+  },
+  {
+   "enter": 20,
+   "hold": 50,
+   "leave": 20,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 35,
+   "leave": 30,
+   "curve": -3,
+   "height": -10
+  },
+  {
+   "enter": 20,
+   "hold": 50,
+   "leave": 20,
+   "curve": 0,
+   "height": 5
+  },
+  {
+   "enter": 25,
+   "hold": 30,
+   "leave": 25,
+   "curve": 3,
+   "height": -5
+  },
+  {
+   "enter": 30,
+   "hold": 50,
+   "leave": 30,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 30,
+   "leave": 20,
+   "curve": -4,
+   "height": 10
+  },
+  {
+   "enter": 20,
+   "hold": 30,
+   "leave": 20,
+   "curve": 4,
+   "height": -10
+  },
+  {
+   "enter": 30,
+   "hold": 45,
+   "leave": 30,
+   "curve": -3,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 55,
+   "leave": 20,
+   "curve": 0,
+   "height": 5
+  },
+  {
+   "enter": 25,
+   "hold": 45,
+   "leave": 25,
+   "curve": 3,
+   "height": -5
+  },
+  {
+   "enter": 20,
+   "hold": 20,
+   "leave": 20,
+   "curve": 0,
+   "height": "close"
+  }
+ ],
+ "startSegments": [
+  0
+ ],
+ "palette": {
+  "light": {
+   "road": "#C9BE9E",
+   "grass": "#6E9A48",
+   "rumble": "#A4232E",
+   "lane": "#F0E8D4"
+  },
+  "dark": {
+   "road": "#BFB494",
+   "grass": "#669244",
+   "rumble": "#F0E8D4",
+   "lane": null
+  },
+  "start": {
+   "road": "#F0E8D4",
+   "grass": "#6E9A48",
+   "rumble": "#222222",
+   "lane": null
+  },
+  "sky": [
+   "#46597E",
+   "#8E96A4",
+   "#EDCB96"
+  ],
+  "ground": "#6E9A48"
+ },
+ "backgrounds": {
+  "far": "lf_trk_t11_bg_far",
+  "mid": "lf_trk_t11_bg_mid",
+  "near": "lf_trk_t11_bg_near",
+  "sky": "lf_trk_t11_sky"
+ },
+ "solidProps": [
+  "lf_prop_chiesa_brianza",
+  "lf_prop_tree_brianza_1",
+  "lf_prop_tree_brianza_2",
+  "lf_prop_cascina_brianza",
+  "lf_prop_deer_fence",
+  "lf_prop_stone_fountain"
+ ],
+ "props": [
+  {
+   "segment": 12,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.15,
+   "height": 4600
+  },
+  {
+   "segment": 27,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.71,
+   "height": 4600
+  },
+  {
+   "segment": 42,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.85,
+   "height": 4600
+  },
+  {
+   "segment": 50,
+   "asset": "lf_prop_chiesa_brianza",
+   "offset": -2.4,
+   "height": 6000
+  },
+  {
+   "segment": 56,
+   "asset": "lf_prop_stone_fountain",
+   "offset": 1.8,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 59,
+   "asset": "lf_chr_hen_red_idle",
+   "offset": 1.4,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 72,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -3.31,
+   "height": 4600
+  },
+  {
+   "segment": 87,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.12,
+   "height": 4600
+  },
+  {
+   "segment": 105,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.01,
+   "height": 4600
+  },
+  {
+   "segment": 106,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.02,
+   "height": 4600
+  },
+  {
+   "segment": 108,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.24,
+   "height": 4600
+  },
+  {
+   "segment": 109,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.86,
+   "height": 4600
+  },
+  {
+   "segment": 111,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.2,
+   "height": 4600
+  },
+  {
+   "segment": 112,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.06,
+   "height": 4600
+  },
+  {
+   "segment": 114,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.37,
+   "height": 4600
+  },
+  {
+   "segment": 115,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.02,
+   "height": 4600
+  },
+  {
+   "segment": 117,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.01,
+   "height": 4600
+  },
+  {
+   "segment": 118,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.93,
+   "height": 4600
+  },
+  {
+   "segment": 120,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.38,
+   "height": 4600
+  },
+  {
+   "segment": 121,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.87,
+   "height": 4600
+  },
+  {
+   "segment": 123,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -1.81,
+   "height": 4600
+  },
+  {
+   "segment": 124,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.93,
+   "height": 4600
+  },
+  {
+   "segment": 126,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.39,
+   "height": 4600
+  },
+  {
+   "segment": 127,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.12,
+   "height": 4600
+  },
+  {
+   "segment": 129,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.37,
+   "height": 4600
+  },
+  {
+   "segment": 130,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.39,
+   "height": 4600
+  },
+  {
+   "segment": 132,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -1.9,
+   "height": 4600
+  },
+  {
+   "segment": 133,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.19,
+   "height": 4600
+  },
+  {
+   "segment": 135,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -1.89,
+   "height": 4600
+  },
+  {
+   "segment": 136,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.08,
+   "height": 4600
+  },
+  {
+   "segment": 138,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.16,
+   "height": 4600
+  },
+  {
+   "segment": 139,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.96,
+   "height": 4600
+  },
+  {
+   "segment": 141,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.22,
+   "height": 4600
+  },
+  {
+   "segment": 142,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.94,
+   "height": 4600
+  },
+  {
+   "segment": 144,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -1.98,
+   "height": 4600
+  },
+  {
+   "segment": 145,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.95,
+   "height": 4600
+  },
+  {
+   "segment": 147,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.39,
+   "height": 4600
+  },
+  {
+   "segment": 148,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.16,
+   "height": 4600
+  },
+  {
+   "segment": 150,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.16,
+   "height": 4600
+  },
+  {
+   "segment": 151,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.11,
+   "height": 4600
+  },
+  {
+   "segment": 153,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.33,
+   "height": 4600
+  },
+  {
+   "segment": 154,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.33,
+   "height": 4600
+  },
+  {
+   "segment": 156,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.2,
+   "height": 4600
+  },
+  {
+   "segment": 157,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.83,
+   "height": 4600
+  },
+  {
+   "segment": 159,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -1.97,
+   "height": 4600
+  },
+  {
+   "segment": 160,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.93,
+   "height": 4600
+  },
+  {
+   "segment": 162,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.22,
+   "height": 4600
+  },
+  {
+   "segment": 163,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.23,
+   "height": 4600
+  },
+  {
+   "segment": 165,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -1.94,
+   "height": 4600
+  },
+  {
+   "segment": 166,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.31,
+   "height": 4600
+  },
+  {
+   "segment": 168,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.06,
+   "height": 4600
+  },
+  {
+   "segment": 169,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.94,
+   "height": 4600
+  },
+  {
+   "segment": 171,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -1.88,
+   "height": 4600
+  },
+  {
+   "segment": 172,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.18,
+   "height": 4600
+  },
+  {
+   "segment": 174,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.02,
+   "height": 4600
+  },
+  {
+   "segment": 175,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.96,
+   "height": 4600
+  },
+  {
+   "segment": 177,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.15,
+   "height": 4600
+  },
+  {
+   "segment": 178,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.29,
+   "height": 4600
+  },
+  {
+   "segment": 180,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.12,
+   "height": 4600
+  },
+  {
+   "segment": 181,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.98,
+   "height": 4600
+  },
+  {
+   "segment": 183,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -1.89,
+   "height": 4600
+  },
+  {
+   "segment": 184,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.36,
+   "height": 4600
+  },
+  {
+   "segment": 192,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.56,
+   "height": 4600
+  },
+  {
+   "segment": 207,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.31,
+   "height": 4600
+  },
+  {
+   "segment": 216,
+   "asset": "lf_prop_hay_rack",
+   "offset": -2.0,
+   "height": 1600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 224,
+   "asset": "lf_prop_hay_rack",
+   "offset": -2.0,
+   "height": 1600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 230,
+   "asset": "lf_prop_cascina_brianza",
+   "offset": 2.8,
+   "height": 3600
+  },
+  {
+   "segment": 236,
+   "asset": "lf_prop_hay_rack",
+   "offset": -2.0,
+   "height": 1600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 238,
+   "asset": "lf_chr_hen_idle",
+   "offset": 1.4,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 244,
+   "asset": "lf_prop_hay_rack",
+   "offset": -2.0,
+   "height": 1600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 252,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.71,
+   "height": 4600
+  },
+  {
+   "segment": 267,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.93,
+   "height": 4600
+  },
+  {
+   "segment": 282,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.69,
+   "height": 4600
+  },
+  {
+   "segment": 297,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.48,
+   "height": 4600
+  },
+  {
+   "segment": 312,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.66,
+   "height": 4600
+  },
+  {
+   "segment": 327,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.99,
+   "height": 4600
+  },
+  {
+   "segment": 342,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.39,
+   "height": 4600
+  },
+  {
+   "segment": 357,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.39,
+   "height": 4600
+  },
+  {
+   "segment": 372,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.9,
+   "height": 4600
+  },
+  {
+   "segment": 386,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 388,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 390,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 392,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 394,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 396,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 398,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 398,
+   "asset": "lf_prop_deer_idle",
+   "offset": 2.22,
+   "height": 1400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 400,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 402,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 404,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 406,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 408,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 410,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 412,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 414,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 416,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 416,
+   "asset": "lf_prop_deer_idle",
+   "offset": 2.38,
+   "height": 1400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 418,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 420,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 422,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 424,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 426,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 428,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 430,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 432,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 434,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 434,
+   "asset": "lf_prop_deer_idle",
+   "offset": 2.29,
+   "height": 1400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 436,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 438,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 440,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 442,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 444,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 446,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 448,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 448,
+   "asset": "lf_prop_deer_idle",
+   "offset": 2.03,
+   "height": 1400,
+   "mirrorRight": true
+  },
+  {
+   "segment": 450,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 452,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 454,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 456,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 458,
+   "asset": "lf_prop_deer_fence",
+   "offset": 1.7,
+   "height": 1800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 477,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.58,
+   "height": 4600
+  },
+  {
+   "segment": 492,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.0,
+   "height": 4600
+  },
+  {
+   "segment": 507,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.26,
+   "height": 4600
+  },
+  {
+   "segment": 522,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.77,
+   "height": 4600
+  },
+  {
+   "segment": 537,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.21,
+   "height": 4600
+  },
+  {
+   "segment": 558,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.57,
+   "height": 4600
+  },
+  {
+   "segment": 568,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.24,
+   "height": 4600
+  },
+  {
+   "segment": 578,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.02,
+   "height": 4600
+  },
+  {
+   "segment": 588,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -3.23,
+   "height": 4600
+  },
+  {
+   "segment": 598,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -3.18,
+   "height": 4600
+  },
+  {
+   "segment": 608,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.79,
+   "height": 4600
+  },
+  {
+   "segment": 618,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.54,
+   "height": 4600
+  },
+  {
+   "segment": 628,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.23,
+   "height": 4600
+  },
+  {
+   "segment": 638,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.96,
+   "height": 4600
+  },
+  {
+   "segment": 648,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.69,
+   "height": 4600
+  },
+  {
+   "segment": 658,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.99,
+   "height": 4600
+  },
+  {
+   "segment": 668,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.42,
+   "height": 4600
+  },
+  {
+   "segment": 678,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -3.42,
+   "height": 4600
+  },
+  {
+   "segment": 688,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -3.14,
+   "height": 4600
+  },
+  {
+   "segment": 698,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.26,
+   "height": 4600
+  },
+  {
+   "segment": 708,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.71,
+   "height": 4600
+  },
+  {
+   "segment": 718,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.1,
+   "height": 4600
+  },
+  {
+   "segment": 728,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.06,
+   "height": 4600
+  },
+  {
+   "segment": 738,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.78,
+   "height": 4600
+  },
+  {
+   "segment": 748,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.5,
+   "height": 4600
+  },
+  {
+   "segment": 758,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.58,
+   "height": 4600
+  },
+  {
+   "segment": 768,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.68,
+   "height": 4600
+  },
+  {
+   "segment": 778,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.54,
+   "height": 4600
+  },
+  {
+   "segment": 788,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.89,
+   "height": 4600
+  },
+  {
+   "segment": 808,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.29,
+   "height": 4600
+  },
+  {
+   "segment": 810,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.86,
+   "height": 4600
+  },
+  {
+   "segment": 812,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.28,
+   "height": 4600
+  },
+  {
+   "segment": 814,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.05,
+   "height": 4600
+  },
+  {
+   "segment": 816,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.12,
+   "height": 4600
+  },
+  {
+   "segment": 818,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.38,
+   "height": 4600
+  },
+  {
+   "segment": 820,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.2,
+   "height": 4600
+  },
+  {
+   "segment": 822,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.83,
+   "height": 4600
+  },
+  {
+   "segment": 824,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.02,
+   "height": 4600
+  },
+  {
+   "segment": 826,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.89,
+   "height": 4600
+  },
+  {
+   "segment": 828,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.17,
+   "height": 4600
+  },
+  {
+   "segment": 830,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.31,
+   "height": 4600
+  },
+  {
+   "segment": 832,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.13,
+   "height": 4600
+  },
+  {
+   "segment": 834,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.15,
+   "height": 4600
+  },
+  {
+   "segment": 836,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.29,
+   "height": 4600
+  },
+  {
+   "segment": 838,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.15,
+   "height": 4600
+  },
+  {
+   "segment": 840,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.02,
+   "height": 4600
+  },
+  {
+   "segment": 842,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.19,
+   "height": 4600
+  },
+  {
+   "segment": 844,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -1.89,
+   "height": 4600
+  },
+  {
+   "segment": 846,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.89,
+   "height": 4600
+  },
+  {
+   "segment": 848,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.28,
+   "height": 4600
+  },
+  {
+   "segment": 850,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.14,
+   "height": 4600
+  },
+  {
+   "segment": 852,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.21,
+   "height": 4600
+  },
+  {
+   "segment": 854,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.35,
+   "height": 4600
+  },
+  {
+   "segment": 856,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.3,
+   "height": 4600
+  },
+  {
+   "segment": 858,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.18,
+   "height": 4600
+  },
+  {
+   "segment": 860,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.24,
+   "height": 4600
+  },
+  {
+   "segment": 862,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.24,
+   "height": 4600
+  },
+  {
+   "segment": 864,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.05,
+   "height": 4600
+  },
+  {
+   "segment": 866,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.22,
+   "height": 4600
+  },
+  {
+   "segment": 868,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.31,
+   "height": 4600
+  },
+  {
+   "segment": 870,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.17,
+   "height": 4600
+  },
+  {
+   "segment": 872,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.06,
+   "height": 4600
+  },
+  {
+   "segment": 874,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.33,
+   "height": 4600
+  },
+  {
+   "segment": 876,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -1.9,
+   "height": 4600
+  },
+  {
+   "segment": 878,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 1.8,
+   "height": 4600
+  },
+  {
+   "segment": 880,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.31,
+   "height": 4600
+  },
+  {
+   "segment": 882,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.93,
+   "height": 4600
+  },
+  {
+   "segment": 884,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -1.97,
+   "height": 4600
+  },
+  {
+   "segment": 886,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 1.8,
+   "height": 4600
+  },
+  {
+   "segment": 888,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -2.16,
+   "height": 4600
+  },
+  {
+   "segment": 890,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.19,
+   "height": 4600
+  },
+  {
+   "segment": 897,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -2.89,
+   "height": 4600
+  },
+  {
+   "segment": 912,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 2.67,
+   "height": 4600
+  },
+  {
+   "segment": 927,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.33,
+   "height": 4600
+  },
+  {
+   "segment": 945,
+   "asset": "lf_prop_chiesa_brianza",
+   "offset": 2.4,
+   "height": 6000
+  },
+  {
+   "segment": 951,
+   "asset": "lf_prop_stone_fountain",
+   "offset": -1.8,
+   "height": 900,
+   "mirrorRight": true
+  },
+  {
+   "segment": 954,
+   "asset": "lf_chr_hen_buff_idle",
+   "offset": -1.4,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 972,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.55,
+   "height": 4600
+  },
+  {
+   "segment": 987,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -3.35,
+   "height": 4600
+  },
+  {
+   "segment": 1002,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.1,
+   "height": 4600
+  },
+  {
+   "segment": 1017,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": -3.37,
+   "height": 4600
+  },
+  {
+   "segment": 1032,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 2.86,
+   "height": 4600
+  },
+  {
+   "segment": 1047,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.33,
+   "height": 4600
+  },
+  {
+   "segment": 1062,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.24,
+   "height": 4600
+  },
+  {
+   "segment": 1077,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.28,
+   "height": 4600
+  },
+  {
+   "segment": 1092,
+   "asset": "lf_prop_tree_brianza_1",
+   "offset": 3.31,
+   "height": 4600
+  },
+  {
+   "segment": 1107,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.4,
+   "height": 4600
+  },
+  {
+   "segment": 1122,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": 3.5,
+   "height": 4600
+  },
+  {
+   "segment": 1137,
+   "asset": "lf_prop_tree_brianza_2",
+   "offset": -3.25,
+   "height": 4600
+  }
+ ],
+ "pickups": [
+  {
+   "segment": 80,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 230,
+   "offset": 0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 330,
+   "offset": 0.0,
+   "kind": "fuel"
+  },
+  {
+   "segment": 470,
+   "offset": -0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 590,
+   "offset": 0.4,
+   "kind": "repair"
+  },
+  {
+   "segment": 680,
+   "offset": -0.3,
+   "kind": "weapon"
+  },
+  {
+   "segment": 760,
+   "offset": -0.5,
+   "kind": "fuel"
+  },
+  {
+   "segment": 830,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 900,
+   "offset": 0.0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 990,
+   "offset": -0.4,
+   "kind": "repair"
+  }
+ ]
+}

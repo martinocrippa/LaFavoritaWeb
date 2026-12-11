@@ -1,0 +1,15 @@
+<svg data-line-norm="1.219" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Peppino's anthracite sports tractor from behind">
+<g id="veh-peppino-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="494" rx="246" ry="14" fill="#2A1E1A" opacity=".2" stroke="none"/>
+<g id="body-wrap" data-layer="body" transform="rotate(0 256 490)">
+<path d="M160 250 L170 150 L342 150 L352 250" fill="none" stroke="#2A1E1A" stroke-width="18"/><path d="M160 250 L170 150 L342 150 L352 250" fill="none" stroke="#8E979C" stroke-width="10.97"/>
+<g id="wheel-rear-left" data-layer="wheel"><rect x="3" y="294" width="162" height="196" rx="29" fill="#2E2926" stroke-width="7.31"/><path d="M3 316 h162 M3 338 h162 M3 359 h162 M3 381 h162 M3 403 h162 M3 425 h162 M3 446 h162 M3 468 h162 " stroke="#1E1A18" stroke-width="6.10"/><path d="M60 302 v180" stroke="#55504C" stroke-width="4.88"/></g><g id="wheel-rear-right" data-layer="wheel"><rect x="347" y="294" width="162" height="196" rx="29" fill="#2E2926" stroke-width="7.31"/><path d="M347 316 h162 M347 338 h162 M347 359 h162 M347 381 h162 M347 403 h162 M347 425 h162 M347 446 h162 M347 468 h162 " stroke="#1E1A18" stroke-width="6.10"/><path d="M404 302 v180" stroke="#55504C" stroke-width="4.88"/></g>
+<path d="M30 320 C30 250 90 226 150 226 L150 320 Z" fill="#3B3F44" stroke-width="7.31"/><path d="M482 320 C482 250 422 226 362 226 L362 320 Z" fill="#3B3F44" stroke-width="7.31"/>
+<path d="M44 300 C50 266 90 246 140 242 M468 300 C462 266 422 246 372 242" fill="none" stroke="#A8C83A" stroke-width="7.31"/>
+<rect x="146" y="236" width="220" height="206" rx="10" fill="#3B3F44" stroke-width="7.31"/>
+<path d="M156 250 H356" stroke="#5A6068" stroke-width="7.31"/><path d="M146 330 H366" stroke="#A8C83A" stroke-width="12"/>
+<rect x="160" y="262" width="50" height="22" rx="4" fill="#E8303A" stroke-width="6.10"/><rect x="302" y="262" width="50" height="22" rx="4" fill="#E8303A" stroke-width="6.10"/>
+<rect x="200" y="356" width="112" height="56" rx="6" fill="#26292D" stroke-width="6.10"/>
+<g id="exhaust" data-layer="exhaust"><circle cx="224" cy="430" r="15" fill="#C9D1D5" stroke-width="6.10"/><circle cx="224" cy="430" r="8" fill="#1E1A18" stroke="none"/><circle cx="288" cy="430" r="15" fill="#C9D1D5" stroke-width="6.10"/><circle cx="288" cy="430" r="8" fill="#1E1A18" stroke="none"/></g>
+<g id="wing" data-layer="signature"><path d="M150 238 L140 220 H372 L362 238 Z" fill="#3B3F44" stroke-width="7.31"/><path d="M143 222 H369" stroke="#A8C83A" stroke-width="4.88"/></g>
+</g></g></svg>

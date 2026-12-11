@@ -1,0 +1,15 @@
+<svg data-line-norm="1.433" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pietro seen from behind, driver seat view">
+<g id="chr-pietro-rear" stroke="#2A1E1A" stroke-width="8.60" stroke-linejoin="round" stroke-linecap="round">
+<g id="body" data-layer="body"><path d="M50 512 C54 424 116 378 200 368 L312 368 C396 378 458 424 462 512 Z" fill="#1F5A3A"/>
+<path d="M396 396 C436 422 454 468 462 512 L412 512 C408 468 400 430 380 400 Z" fill="#163F28" stroke="none"/>
+<g id="drive-cloth"><path d="M176 372 C170 410 200 440 256 442 C312 440 342 410 336 372 C310 384 202 384 176 372 Z" fill="#163F28" stroke-width="7.17"/></g>
+<g id="newspaper-back" data-layer="signature"><path d="M366 430 L420 402 L432 424 L378 452 Z" fill="#ECE6D8" stroke-width="7.17"/></g></g>
+<g id="head" data-layer="head">
+<path d="M160 254 C150 250 144 272 150 288 C156 302 170 302 172 292 Z M352 254 C362 250 368 272 362 288 C356 302 342 302 340 292 Z" fill="#EBC3A0" stroke-width="7.17"/>
+<path d="M218 326 L218 378 L294 378 L294 326 Z" fill="#EBC3A0" stroke-width="7.17"/>
+<path d="M164 244 C162 172 206 136 256 136 C306 136 350 172 348 244 C346 298 310 336 256 338 C202 336 166 298 164 244 Z" fill="#3A2418"/>
+<g id="drive-hair"><path d="M168 240 C170 216 176 200 184 192 L188 258 Z M344 240 C342 216 336 200 328 192 L324 258 Z" fill="#A8A29A" stroke-width="5.73"/></g>
+<path d="M314 170 C338 198 344 244 334 280 C326 306 308 326 290 334 C318 300 328 234 314 170 Z" fill="#28180E" stroke="none"/>
+<path d="M200 312 C220 330 292 330 312 312" fill="none" stroke="#4A2E1F" stroke-width="10"/>
+<g id="drive-hat"><g id="beanie" data-layer="signature"><path d="M212 150 C212 104 300 104 300 150 C276 144 236 144 212 150 Z" fill="#222222"/><path d="M208 150 C236 140 276 140 304 150 L302 164 C276 154 236 154 210 164 Z" fill="#3A3A3A" stroke-width="7.17"/></g></g>
+</g></g></svg>

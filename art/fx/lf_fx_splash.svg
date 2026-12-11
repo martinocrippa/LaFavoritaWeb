@@ -1,0 +1,5 @@
+<svg data-line-norm="0.731" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Water splash">
+<g stroke="#222222" stroke-width="5.12" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 220 C40 160 70 120 90 70 C104 120 112 150 128 30 C144 150 152 120 166 70 C186 120 216 160 226 220 Z" fill="#7FB3E0"/><path d="M128 30 C144 150 152 120 166 70 C186 120 216 160 226 220 L150 220 C160 170 150 100 128 30 Z" fill="#5E8FCF" stroke="none"/><path d="M30 220 C40 160 70 120 90 70 C104 120 112 150 128 30 C144 150 152 120 166 70 C186 120 216 160 226 220 Z" fill="none"/><circle cx="40" cy="80" r="12" fill="#7FB3E0" stroke-width="3.66"/><circle cx="214" cy="60" r="10" fill="#7FB3E0" stroke-width="3.66"/><circle cx="196" cy="24" r="7" fill="#7FB3E0" stroke-width="2.93"/><path d="M84 150 C90 124 100 104 104 96" fill="none" stroke="#DDF0FF" stroke-width="5.12"/>
+</g>
+</svg>

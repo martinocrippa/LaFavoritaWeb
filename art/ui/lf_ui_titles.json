@@ -1,0 +1,395 @@
+{
+  "note": "Scritte grandi SOLO TESTO (D209, revisione autore: gli sfondi sembravano adesivi staccati dalla scena). Nessuno sfondo: il gioco scrive la parola in Leckerli One, riempimento crema, contorno d'inchiostro #222222 (strokeWidth) sopra un secondo contorno colorato più largo (outer/outerWidth) e un'ombra leggera; così ha lo stesso tratto di HUD e personaggi. 3-2-1 insieme al semaforo appeso al portale, poi il grido. Il nastro del podio resta un oggetto disegnato nella scena. Animazione: comparsa a scatto (scala 0 → 1,15 → 1 in 0,35 s), resta, esce in 0,25 s. D218: tutte le scritte grandi (logo, 3-2-1, grido, arrivo, vittoria, sconfitta, podio, pausa, fine partita) usano Leckerli One con contorno d'inchiostro e contorno colorato; i testi funzionali Barlow Condensed 700 corsivo; fumetti e suoni Permanent Marker. — D317 (INT-049): numeri 3-2-1, grido e SCHISCIA START passano allo stile «stampato» giallo-arancio (campi misregister e style); le altre scritte restano come prima.",
+  "titles": {
+    "lf_ui_title_countdown": {
+      "background": null,
+      "fill": "#FFB21C",
+      "stroke": "#222222",
+      "outer": null,
+      "outerWidth": 0,
+      "shadow": {
+        "dx": 7,
+        "dy": 8,
+        "color": "#222222",
+        "alpha": 1.0
+      },
+      "misregister": {
+        "dx": -5,
+        "dy": -4,
+        "color": "#E0502A",
+        "alpha": 1.0
+      },
+      "use": "partenza: numeri 3-2-1 col semaforo (INT-049, D317). Se il gioco non distingue ancora i numeri dal grido, usa lf_ui_title_go anche per loro.",
+      "text": [
+        "3",
+        "2",
+        "1"
+      ],
+      "font": "Leckerli One",
+      "size": 132,
+      "strokeWidth": 11,
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 190,
+        "maxWidth": 300,
+        "note": "numeri alti circa 100 px (Leckerli One: cifre 0,76 dell'em)"
+      },
+      "style": "Stile «stampato» giallo-arancio (INT-049, proposta dell'autore; D317): riempimento #FFB21C, contorno d'inchiostro spesso, una seconda passata arancio-rossa (#E0502A) spostata in alto a sinistra come un registro di stampa sbagliato, ombra d'inchiostro piena in basso a destra. Ordine di disegno: ombra (shadow, alpha 1), passata fuori registro (misregister: stesso testo, riempimento e contorno del suo colore, spessore strokeWidth), poi il testo col contorno d'inchiostro. Niente contorno colorato largo (outer null): così non si confonde col logo La Favorita (rosso, contorno crema). Misure FINALI sullo schermo 960×540: queste voci non vanno ridotte da RACE_TITLE_SCALE."
+    },
+    "lf_ui_title_go": {
+      "background": null,
+      "fill": "#FFB21C",
+      "stroke": "#222222",
+      "outer": null,
+      "outerWidth": 0,
+      "shadow": {
+        "dx": 6,
+        "dy": 7,
+        "color": "#222222",
+        "alpha": 1.0
+      },
+      "misregister": {
+        "dx": -4,
+        "dy": -3,
+        "color": "#E0502A",
+        "alpha": 1.0
+      },
+      "use": "grido di partenza dopo 3-2-1: \"FORSA!\" su una riga (D224, INT-049, D317)",
+      "text": [
+        "FORSA!"
+      ],
+      "font": "Leckerli One",
+      "size": 100,
+      "strokeWidth": 9,
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 190,
+        "maxWidth": 520,
+        "note": "grido alto circa 75 px; più piccolo dei numeri, come chiesto dall'autore"
+      },
+      "style": "Stile «stampato» giallo-arancio (INT-049, proposta dell'autore; D317): riempimento #FFB21C, contorno d'inchiostro spesso, una seconda passata arancio-rossa (#E0502A) spostata in alto a sinistra come un registro di stampa sbagliato, ombra d'inchiostro piena in basso a destra. Ordine di disegno: ombra (shadow, alpha 1), passata fuori registro (misregister: stesso testo, riempimento e contorno del suo colore, spessore strokeWidth), poi il testo col contorno d'inchiostro. Niente contorno colorato largo (outer null): così non si confonde col logo La Favorita (rosso, contorno crema). Misure FINALI sullo schermo 960×540: queste voci non vanno ridotte da RACE_TITLE_SCALE."
+    },
+    "lf_ui_title_press_start": {
+      "background": null,
+      "fill": "#FFB21C",
+      "stroke": "#222222",
+      "outer": null,
+      "outerWidth": 0,
+      "shadow": {
+        "dx": 4,
+        "dy": 5,
+        "color": "#222222",
+        "alpha": 1.0
+      },
+      "misregister": {
+        "dx": -3,
+        "dy": -2,
+        "color": "#E0502A",
+        "alpha": 1.0
+      },
+      "use": "pagina principale: \"SCHISCIA START\" (data/texts.json → pressStart), INT-049, D317",
+      "text": [
+        "SCHISCIA START"
+      ],
+      "font": "Barlow Condensed",
+      "weight": 700,
+      "italic": true,
+      "size": 54,
+      "strokeWidth": 7,
+      "box": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 476,
+        "maxWidth": 560,
+        "note": "maiuscole alte circa 38 px (Barlow Condensed 700 corsivo: 0,70 dell'em)"
+      },
+      "pulse": {
+        "scale": [
+          1.0,
+          1.08,
+          1.0
+        ],
+        "period": 0.9,
+        "note": "pulsa di dimensione, non sparisce mai"
+      },
+      "style": "Testo funzionale (D218: Barlow Condensed 700 corsivo) nello stesso stile stampato del grido, perché si legga sopra la rissa."
+    },
+    "lf_ui_title_finish": {
+      "use": "arrivo del giocatore (D204, da verificare)",
+      "text": [
+        "L’È FINIDA!"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 96,
+      "fill": "#F4EEE2",
+      "stroke": "#222222",
+      "strokeWidth": 10,
+      "outer": "#222222",
+      "outerWidth": 22,
+      "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "color": "#222222",
+        "alpha": 0.35
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 200,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
+    "lf_ui_title_win": {
+      "use": "vittoria (D204, da verificare)",
+      "text": [
+        "T’HEE VINCIÜ!"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 96,
+      "fill": "#F4EEE2",
+      "stroke": "#222222",
+      "strokeWidth": 10,
+      "outer": "#E0A21E",
+      "outerWidth": 22,
+      "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "color": "#222222",
+        "alpha": 0.35
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 200,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
+    "lf_ui_title_lose": {
+      "use": "sconfitta (D204, da verificare)",
+      "text": [
+        "T’HEE PERDÜ!"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 96,
+      "fill": "#F4EEE2",
+      "stroke": "#222222",
+      "strokeWidth": 10,
+      "outer": "#7E6850",
+      "outerWidth": 22,
+      "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "color": "#222222",
+        "alpha": 0.35
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 200,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
+    "lf_ui_ribbon_podium": {
+      "use": "podio (D204, da verificare)",
+      "text": [
+        "BRAVO BAGAI!"
+      ],
+      "box": [
+        0.5,
+        0.43,
+        0.62
+      ],
+      "font": "Leckerli One",
+      "size": 72,
+      "fill": "#F4EEE2",
+      "stroke": "#5E1018",
+      "strokeWidth": 6
+    },
+    "lf_ui_title_pause": {
+      "use": "pausa (data/texts.json → pause), D218",
+      "text": [
+        "FERMES UN MOMENT"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 80,
+      "fill": "#F4EEE2",
+      "stroke": "#222222",
+      "strokeWidth": 10,
+      "outer": "#3F5F86",
+      "outerWidth": 22,
+      "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "color": "#222222",
+        "alpha": 0.35
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 270,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
+    "lf_ui_title_gameover": {
+      "use": "fine partita (data/texts.json → gameOver), D218",
+      "text": [
+        "L’È ANDADA MAL"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 88,
+      "fill": "#F4EEE2",
+      "stroke": "#222222",
+      "strokeWidth": 10,
+      "outer": "#5E1018",
+      "outerWidth": 22,
+      "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "color": "#222222",
+        "alpha": 0.35
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 250,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
+    "lf_ui_title_logo": {
+      "use": "logo nella pagina principale: \"La Favorita\" (nome del gioco, non va in dialetto). Stile originale del logo (canvas/Main.dc.html, Design System): rosso #A4232E, contorno crema, ombra d'inchiostro piena in basso a destra. D218",
+      "text": [
+        "La Favorita"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 76,
+      "fill": "#A4232E",
+      "stroke": "#EFEBEA",
+      "strokeWidth": 10,
+      "outer": null,
+      "outerWidth": 0,
+      "shadow": {
+        "dx": 4,
+        "dy": 7,
+        "color": "#222222",
+        "alpha": 1.0
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 70,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
+    "lf_ui_title_menu": {
+      "use": "titoli delle schermate dei menu (D321, autore: \"usa il font della Favorita iniziale, non il cartello\"): giocatori, modalità, difficoltà, pista, classifica. Stesso stile del logo (lf_ui_title_logo), senza targa. Testo da data/texts.json (menuTitles, proposta).",
+      "text": [
+        "QUANTI GIUGADÓR?",
+        "CUSA FÈM?",
+        "QUANT DÜR?",
+        "INDUÈ SE CUR?",
+        "CLASSIFEGA"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 44,
+      "fill": "#A4232E",
+      "stroke": "#EFEBEA",
+      "strokeWidth": 7,
+      "outer": null,
+      "outerWidth": 0,
+      "shadow": {
+        "dx": 3,
+        "dy": 5,
+        "color": "#222222",
+        "alpha": 1.0
+      },
+      "box": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "screen": {
+        "cy": 40,
+        "maxWidth": 300,
+        "positions": {
+          "players": {
+            "cx": 680,
+            "cy": 40,
+            "maxWidth": 370
+          },
+          "mode": {
+            "cx": 680,
+            "cy": 40,
+            "maxWidth": 290
+          },
+          "difficulty": {
+            "cx": 680,
+            "cy": 40,
+            "maxWidth": 290
+          },
+          "track": {
+            "cx": 480,
+            "cy": 34,
+            "maxWidth": 280
+          },
+          "standings": {
+            "cx": 480,
+            "cy": 28,
+            "maxWidth": 260
+          }
+        },
+        "note": "centri e larghezze massime sullo schermo logico 960×540: stessi punti della targa di D319; alto circa 42 px (Leckerli 44)"
+      }
+    }
+  }
+}

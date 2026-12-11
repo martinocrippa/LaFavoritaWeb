@@ -1,0 +1,9 @@
+/* Patrick Hand 400 (SIL OFL 1.1, D322): the bubbles' hand lettering, with lower case and accents.
+   Design's copy in art/fonts, bundled by Vite: no request to Google at runtime. */
+@font-face {
+  font-family: 'Patrick Hand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../art/fonts/patrick-hand-latin-400-normal.woff2') format('woff2');
+}

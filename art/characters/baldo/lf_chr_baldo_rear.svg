@@ -1,0 +1,26 @@
+<svg data-line-norm="1.694" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Donkey seen from behind, driver seat view">
+<defs>
+<!-- gingham kept for alt outfit -->
+<pattern id="ging" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+<rect width="28" height="28" fill="#EFE3C8"/>
+<rect width="14" height="28" fill="#D7868B"/><rect width="28" height="14" fill="#D7868B"/>
+<rect width="14" height="14" fill="#A4232E"/>
+</pattern>
+</defs>
+<g id="chr-donkey-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<g id="body"><path id="shirt" d="M84 512 C88 440 132 400 196 388 L316 388 C380 400 424 440 428 512 Z" fill="url(#ging)" stroke-width="10.16"/>
+<path id="strap-left" d="M168 404 L292 512 L266 512 L150 416 Z" fill="#4F7BA8" stroke-width="8.47"/>
+<g id="drive-cloth"><path id="strap-right-broken" d="M344 404 C352 440 356 470 344 500 L330 496 C338 468 336 440 328 412 Z" fill="#4F7BA8" stroke-width="8.47"/></g>
+<path id="overalls-back" d="M150 512 L170 470 L342 470 L362 512 Z" fill="#4F7BA8" stroke-width="10.16"/>
+<path d="M200 490 h112" stroke="#35587E" stroke-width="6.77"/>
+<path d="M120 460 l10 -14 M130 470 l10 -14 M380 450 l10 -14" fill="none" stroke-width="4.23"/></g>
+<path id="neck" d="M204 250 C200 320 182 360 164 396 L348 396 C330 360 312 320 308 250 Z" fill="#8E8A86" stroke-width="10.16"/>
+<g id="ear-back-right"><path d="M296 150 C310 96 330 52 356 34 C368 70 352 120 326 160 Z" fill="#8E8A86" stroke-width="10.16"/><path d="M342 42 C352 36 356 34 356 34 C362 50 362 62 358 72 C350 62 346 52 342 42 Z" fill="#4A4542" stroke-width="6.77"/></g>
+<g id="ear-flopped-left"><path d="M214 160 C196 124 178 104 160 94 C140 98 116 116 100 146 C122 138 146 132 164 136 C180 150 190 166 196 180 Z" fill="#8E8A86" stroke-width="10.16"/><path d="M100 146 C106 130 114 120 122 114 C126 124 120 134 112 140 Z" fill="#4A4542" stroke-width="6.77"/><g transform="rotate(-28 156 116)"><rect x="136" y="108" width="40" height="14" rx="4" fill="#EFE3C8" stroke-width="6.77"/><rect x="148" y="104" width="14" height="22" rx="3" fill="#EFE3C8" stroke-width="6.77"/></g></g>
+<path id="head-back" d="M190 210 C186 160 214 130 256 130 C298 130 326 160 322 210 C320 240 330 262 322 284 C312 304 290 310 256 302 C222 310 200 304 190 284 C182 262 192 240 190 210 Z" fill="#8E8A86" stroke-width="10.16"/><path d="M200 262 C206 280 214 290 226 294 M312 262 C306 280 298 290 286 294" fill="none" stroke="#6F6A66" stroke-width="10.16"/>
+
+<g id="drive-hair"><path id="mane" d="M246 132 L236 104 L254 120 L258 92 L266 120 L282 104 L270 134 L276 160 L266 170 L274 200 L262 208 L270 240 L258 250 L266 290 L254 300 L262 340 L250 396 L244 340 L238 300 L246 260 L240 220 L248 180 L240 150 Z" fill="#4A4542" stroke-width="6.77"/></g>
+<path id="goggle-strap" d="M190 186 C214 198 298 198 322 186" fill="none" stroke-width="14"/><path d="M190 186 C214 198 298 198 322 186" fill="none" stroke="#6B3F1E" stroke-width="13.55"/>
+<rect x="244" y="186" width="24" height="16" rx="3" fill="#E9B83C" stroke-width="6.77"/>
+<path d="M300 240 l9 -13 M306 260 l9 -13" fill="none" stroke-width="4.23"/>
+</g></svg>

@@ -1,0 +1,5 @@
+<svg data-line-norm="0.800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 560" width="160" height="560" role="img" aria-label="Tall flag pole with a festive red and white flag">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="80" cy="546" rx="60" ry="5" fill="#2A3A20" opacity=".32" stroke="none"/><path d="M40 546 l-4 -13 M44 546 l2 -15 M48 546 l6 -10 M112 546 l-4 -10 M116 546 l2 -11 M120 546 l6 -8 M65 546 l-4 -14 M69 546 l2 -16 M73 546 l6 -11 " fill="none" stroke="#5A8A3A" stroke-width="3.20" stroke-linecap="round"/><path d="M66 548 V530 H94 V548 Z" fill="#A8A298" stroke-width="4.00"/><path d="M80 534 V60" stroke="#222222" stroke-width="12"/><path d="M80 534 V60" stroke="#C6CCD0" stroke-width="4.00"/><circle cx="80" cy="56" r="8" fill="#F2C230" stroke-width="3.20"/><g id="flag"><path d="M84 70 q34 -6 66 6 v84 q-32 -12 -66 -6 Z" fill="#C8322E" stroke-width="3.20"/><path d="M84 98 q34 -6 66 6 v28 q-32 -12 -66 -6 Z" fill="#F2F0EA" stroke="none"/><path d="M84 70 q34 -6 66 6 v84 q-32 -12 -66 -6 Z" fill="none" stroke-width="3.20"/></g>
+</g>
+</svg>

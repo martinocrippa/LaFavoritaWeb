@@ -1,0 +1,5 @@
+<svg data-line-norm="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Wooden splinters burst, used when a fragile obstacle breaks">
+<g stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<g id="debris" data-layer="body"><path d="M110 120 L60 70 L72 60 L122 110 Z" fill="#C48A4F" stroke-width="5"/><path d="M140 116 L200 80 L206 94 L146 128 Z" fill="#9A6A3A" stroke-width="5"/><path d="M120 150 L80 210 L68 202 L108 142 Z" fill="#C48A4F" stroke-width="5"/><path d="M150 146 L210 190 L200 202 L140 158 Z" fill="#C48A4F" stroke-width="5"/><path d="M126 100 L130 40 L142 42 L138 102 Z" fill="#9A6A3A" stroke-width="4"/><path d="M96 134 L30 140 L30 128 L96 122 Z" fill="#9A6A3A" stroke-width="4"/><g fill="#F4EEE2" stroke-width="3"><path d="M128 128 l8 -18 l6 18 l18 6 l-18 6 l-6 18 l-8 -18 l-18 -6 Z"/></g></g>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "$note": "Master spec §3, §5, §7, §8. I valori marcati come bilanciamento sono iniziali e configurabili (spec §0).",
+  "difficulties": [
+    { "id": "newbie", "laps": 3, "speedScale": 0.9, "raceSeconds": [80, 110], "label": "Newbie", "racers": 8,  "autoAccelerate": true,  "fuel": false, "ai": { "pace": 0.86, "aggression": 0.15, "mistakeRate": 0.30, "weaponRate": 0.35, "rubberBand": 0.18 } },
+    { "id": "normal", "laps": 4, "speedScale": 1.0, "raceSeconds": [105, 145], "label": "Normal", "racers": 8,  "autoAccelerate": false, "fuel": false, "ai": { "pace": 0.92, "aggression": 0.40, "mistakeRate": 0.15, "weaponRate": 0.55, "rubberBand": 0.14 } },
+    { "id": "hard", "laps": 5, "speedScale": 1.1, "raceSeconds": [115, 170],   "label": "Hard",   "racers": 10, "autoAccelerate": false, "fuel": true,  "ai": { "pace": 0.97, "aggression": 0.70, "mistakeRate": 0.06, "weaponRate": 0.75, "rubberBand": 0.1 } },
+    { "id": "crazy", "laps": 6, "speedScale": 1.2, "raceSeconds": [150, 210],  "label": "Crazy",  "racers": 12, "autoAccelerate": false, "fuel": true,  "ai": { "pace": 1.0,  "aggression": 0.90, "mistakeRate": 0.03, "weaponRate": 0.90, "rubberBand": 0.07 } }
+  ],
+  "race": {
+    "laps": 3,
+    "finishGraceSeconds": 30
+  },
+  "life": {
+    "max": 100,
+    "flipStopSeconds": 2,
+    "explosionStopSeconds": 2,
+    "respawnProtectionSeconds": 2,
+    "repairAmount": 50
+  },
+  "fuel": {
+    "autonomyShareOfRace": 0.6,
+    "outOfFuelStopSeconds": 2.5,
+    "positionsLost": 2
+  },
+  "championships": [
+    { "id": "mini",   "races": 3,  "tracks": "random",  "unlockedBy": null },
+    { "id": "medium", "races": 5,  "tracks": "random",  "unlockedBy": "mini" },
+    { "id": "full",   "races": 12, "tracks": "all",     "unlockedBy": null, "lastTrack": "T12" }
+  ],
+  "progress": {
+    "$note": "Master spec §4. Parole segrete di sei lettere A–Z (lf_ui_menu.json): la prima sblocca il secondo gruppo di piste, la seconda tutte. Scelte da Code, l'autore può cambiarle qui.",
+    "passwords": { "group2": "TRATUR", "all": "SIRTOR" }
+  },
+  "points": {
+    "$note": "Da 25 al primo a 1 all'ultimo per ogni numero di concorrenti; tabelle intermedie di bilanciamento. Punti combattimento: uno ogni combatHitsPerPoint colpi d'arma andati a segno, al massimo combatMaxPerRace per gara (bilanciamento).",
+    "byRacers": {
+      "8":  [25, 18, 14, 11, 8, 5, 3, 1],
+      "10": [25, 20, 16, 13, 10, 8, 6, 4, 2, 1],
+      "12": [25, 20, 16, 13, 11, 9, 7, 5, 4, 3, 2, 1]
+    },
+    "combatMaxPerRace": 3,
+    "combatHitsPerPoint": 3,
+    "tieBreak": ["wins", "secondPlaces", "totalTime"]
+  }
+}

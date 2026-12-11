@@ -1,0 +1,5 @@
+<svg data-line-norm="1.200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Fuel can bonus icon: red jerrycan">
+<g stroke="#222222" stroke-width="9.60" stroke-linejoin="round" stroke-linecap="round">
+<path d="M64 60 L176 60 L206 92 L206 228 L64 228 Z" fill="#A4232E"/><path d="M176 60 L206 92 L206 228 L170 228 L170 70 Z" fill="#7A1822" stroke="none"/><path d="M76 72 L164 72" stroke="#C4434C" stroke-width="9.60"/><path d="M84 104 L150 196 M150 104 L84 196" stroke="#7A1822" stroke-width="12"/><path d="M64 60 L176 60 L206 92 L206 228 L64 228 Z" fill="none"/><path d="M80 60 V36 H140 V60 M96 36 V56 M124 36 V56" fill="#9AA3A8" stroke-width="8.40"/><path d="M176 60 L196 32 L218 44 L204 66" fill="#9AA3A8" stroke-width="8.40"/><path d="M90 120 C100 106 116 104 130 112" fill="none" stroke="#E2737B" stroke-width="8.40"/><path d="M198 200 C214 220 222 236 212 246 C200 252 190 240 198 200 Z" fill="#F2C94C" stroke-width="6.00"/>
+</g>
+</svg>

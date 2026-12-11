@@ -1,0 +1,111 @@
+{
+ "menu_item": {
+  "assets": [
+   "lf_ui_menu_item_default",
+   "lf_ui_menu_item_focus",
+   "lf_ui_menu_item_selected",
+   "lf_ui_menu_item_disabled"
+  ],
+  "viewBox": [
+   -50,
+   -6,
+   476,
+   124
+  ],
+  "label": {
+   "cx": 210,
+   "cy": 56,
+   "maxWidth": 270,
+   "font": "Barlow Condensed",
+   "weight": 700,
+   "italic": true,
+   "size": 44,
+   "color": "#222222",
+   "disabledColor": "#8A8076"
+  },
+  "note": "Voci in dialetto (D204, proposte da verificare): vedi docs/01-character-book/DIALETTI.md. Il focus ha bordo rosa, freccia a sinistra e va mosso dal gioco (oscillazione ±4 px, 0,6 s): non dipende dal solo colore. Il fumo del trattore introduce le voci una alla volta."
+ },
+ "password": {
+  "asset": "lf_ui_password_card",
+  "viewBox": [
+   0,
+   0,
+   560,
+   260
+  ],
+  "title": {
+   "cx": 280,
+   "cy": 84,
+   "text": "PAROLA SEGRÈTA",
+   "font": "Barlow Condensed",
+   "size": 30,
+   "color": "#222222",
+   "weight": 700,
+   "italic": true
+  },
+  "slots": [
+   [
+    74,
+    112,
+    56,
+    72
+   ],
+   [
+    146,
+    112,
+    56,
+    72
+   ],
+   [
+    218,
+    112,
+    56,
+    72
+   ],
+   [
+    290,
+    112,
+    56,
+    72
+   ],
+   [
+    362,
+    112,
+    56,
+    72
+   ],
+   [
+    434,
+    112,
+    56,
+    72
+   ]
+  ],
+  "letter": {
+   "font": "Barlow Condensed",
+   "size": 52,
+   "color": "#222222",
+   "dy": 2,
+   "weight": 700,
+   "italic": true,
+   "baseline": 168,
+   "note": "D319: lettere sedute sulla riga della casella (riga a y 174 del disegno): centro delle maiuscole a y 150 (slot y 112 + 72/2 + dy 2), linea di base a y 168. Prima dy −6 le faceva galleggiare 14 px sopra la riga."
+  },
+  "focus": {
+   "asset": "lf_ui_password_slot_focus",
+   "offset": [
+    -6,
+    -6
+   ]
+  },
+  "note": "Sei caselle; lettere A–Z scelte con su/giù, conferma con A. Le due password segrete le decide il gioco (dati).",
+  "slotCentersX": [
+   102,
+   174,
+   246,
+   318,
+   390,
+   462
+  ]
+ }
+}

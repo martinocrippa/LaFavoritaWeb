@@ -1,0 +1,17 @@
+<svg data-line-norm="1.219" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Gianni's backwards tractor from behind: tiny wheels close, giant front wheels sticking out on the sides">
+<g id="veh-gianni-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="494" rx="236" ry="14" fill="#2A1E1A" opacity=".2" stroke="none"/>
+<g id="body-wrap" data-layer="body" transform="translate(0 -8) rotate(6 256 488)">
+<rect x="112" y="250" width="288" height="104" rx="10" fill="#B8941E" stroke-width="7.31"/><g id="wheel-front-left" data-layer="wheel"><rect x="49" y="166" width="89" height="300" rx="52" fill="#3A3330" stroke-width="7.31"/><path d="M49 204 h89 M49 241 h89 M49 278 h89 M49 316 h89 M49 354 h89 M49 391 h89 M49 428 h89 " stroke="#222222" stroke-width="4.88"/></g><g id="wheel-front-right" data-layer="wheel"><rect x="373" y="166" width="89" height="300" rx="52" fill="#3A3330" stroke-width="7.31"/><path d="M373 204 h89 M373 241 h89 M373 278 h89 M373 316 h89 M373 354 h89 M373 391 h89 M373 428 h89 " stroke="#222222" stroke-width="4.88"/></g>
+<path d="M36 206 C40 132 148 132 152 206 L136 206 C132 154 56 154 52 206 Z" fill="#9DB08A" stroke-width="7.31"/><path d="M476 206 C472 132 364 132 360 206 L376 206 C380 154 456 154 460 206 Z" fill="#9DB08A" stroke-width="7.31"/>
+<g id="exhaust" data-layer="exhaust"><path d="M322 278 V104" stroke="#2A1E1A" stroke-width="22"/><path d="M322 278 V104" stroke="#C9D1D5" stroke-width="12"/></g>
+<rect x="146" y="262" width="220" height="80" rx="12" fill="#E8C33A" stroke-width="7.31"/><path d="M156 276 H356" stroke="#F6DE7A" stroke-width="7.31"/>
+<rect x="176" y="270" width="160" height="164" fill="#9DB08A" stroke-width="7.31"/><path d="M176 278 L116 305 L116 420 L176 428 Z" fill="#B8941E" stroke-width="7.31"/>
+<path d="M186 282 H326" stroke="#C2D1B0" stroke-width="7.31"/><path d="M322 290 V424" stroke="#73876A" stroke-width="12"/>
+<rect x="196" y="236" width="120" height="38" rx="10" fill="#6B4226" stroke-width="7.31"/><path d="M206 248 H306" stroke="#8A5A34" stroke-width="6.10"/>
+<rect x="216" y="310" width="80" height="50" rx="6" fill="#73876A" stroke-width="6.10"/><circle cx="256" cy="335" r="12" fill="#E8C33A" stroke-width="4.88"/>
+<rect x="180" y="396" width="20" height="16" fill="#E8503A" stroke-width="4.88"/><rect x="312" y="396" width="20" height="16" fill="#E8503A" stroke-width="4.88"/>
+<g id="wheel-rear-left" data-layer="wheel"><rect x="147" y="424" width="50" height="68" rx="12" fill="#3A3330" stroke-width="7.31"/><path d="M147 432 h50 M147 441 h50 M147 450 h50 M147 458 h50 M147 466 h50 M147 475 h50 M147 484 h50 " stroke="#222222" stroke-width="4.88"/></g><g id="wheel-rear-right" data-layer="wheel"><rect x="315" y="424" width="50" height="68" rx="12" fill="#3A3330" stroke-width="7.31"/><path d="M315 432 h50 M315 441 h50 M315 450 h50 M315 458 h50 M315 466 h50 M315 475 h50 M315 484 h50 " stroke="#222222" stroke-width="4.88"/></g>
+<rect x="236" y="424" width="40" height="22" fill="#8E979C" stroke-width="6.10"/>
+<path d="M196 386 C204 378 220 382 218 394 C210 404 198 400 196 386 Z" fill="#8A5A34" stroke="none"/>
+</g></g></svg>

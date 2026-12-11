@@ -1,0 +1,62 @@
+<svg data-line-norm="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Brawl face: alfonso pops out of the dust (hit)">
+<g id="rissa-face" stroke-linejoin="round" stroke-linecap="round">
+<g id="dust-back"><path d="M-10 420 L-10.0 232.4 A30.5 30.5 0 0 1 42.5 240.1 A30.4 30.4 0 0 1 95.0 245.6 A30.2 30.2 0 0 1 147.5 248.9 A30.2 30.2 0 0 1 200.0 250.0 A30.2 30.2 0 0 1 252.5 248.9 A30.2 30.2 0 0 1 305.0 245.6 A30.4 30.4 0 0 1 357.5 240.1 A30.5 30.5 0 0 1 410.0 232.4 L410 420 Z" fill="#D2C3A0" stroke="#222222" stroke-width="7"/></g>
+<g id="face"><svg x="30" y="34" width="340" height="340" viewBox="96 16 368 368">
+<g id="alfonsohit-chr-horse" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+
+<g id="alfonsohit-body">
+<path id="alfonsohit-jacket" d="M92 512 C96 452 128 410 186 396 L334 396 C390 410 424 452 430 512 Z" fill="#5E6B3A" stroke-width="9.20"/>
+<path id="alfonsohit-lapel-l" d="M186 396 L224 512 L150 512 C150 470 160 430 186 396 Z" fill="#4A552D" stroke-width="7.67"/>
+<path id="alfonsohit-lapel-r" d="M334 396 L296 512 L370 512 C370 470 360 430 334 396 Z" fill="#4A552D" stroke-width="7.67"/>
+<path id="alfonsohit-shirt" d="M206 410 L224 512 L296 512 L314 410 Z" fill="#EFE3C8" stroke-width="7.67"/>
+<path d="M240 430 V512 M280 430 V512" stroke="#C9B994" stroke-width="6.13"/>
+<g id="alfonsohit-bandana"><path d="M190 392 C220 420 300 420 330 392 L322 414 C296 436 224 436 198 414 Z" fill="#A4232E" stroke-width="7.67"/><path d="M236 424 L260 476 L284 424 Z" fill="#A4232E" stroke-width="7.67"/><g fill="#EFE3C8" stroke="none"><circle cx="220" cy="414" r="3"/><circle cx="246" cy="424" r="3"/><circle cx="276" cy="424" r="3"/><circle cx="302" cy="414" r="3"/><circle cx="260" cy="452" r="3"/></g></g>
+<rect id="alfonsohit-pocket-patch" x="340" y="452" width="40" height="34" fill="#C9A36B" stroke-width="6.13" transform="rotate(7 360 468)"/>
+<path d="M344 460 h30 M344 476 h30" stroke="#2A1E1A" stroke-width="3.07" stroke-dasharray="3 3" transform="rotate(7 360 468)"/>
+<g id="alfonsohit-patch" transform="rotate(-8 170 470)"><rect x="150" y="452" width="42" height="30" rx="3" fill="#E8508A" stroke-width="6.13"/><path d="M158 460 l26 14 M184 460 l-26 14" stroke="#2A1E1A" stroke-width="7.67"/></g>
+<path d="M120 470 l10 -14 M128 480 l10 -14 M392 448 l10 -14" fill="none" stroke-width="3.83"/>
+</g>
+
+<path id="alfonsohit-neck" d="M212 280 C206 334 196 370 184 398 L340 398 C330 366 330 330 336 300 Z" fill="#4A2E1F" stroke-width="9.20"/>
+<path id="alfonsohit-neck-mane" d="M214 196 C194 256 188 330 184 398 L210 398 C210 336 218 272 232 224 Z" fill="#1C1412" stroke-width="7.67"/>
+<path d="M300 330 l9 -13 M306 350 l9 -13 M310 372 l9 -13" fill="none" stroke="#7A5038" stroke-width="3.83"/>
+
+<g id="alfonsohit-ear-back"><path d="M300 112 C310 84 322 60 336 46 C344 70 344 98 332 122 Z" fill="#4A2E1F" stroke-width="9.20"/><path d="M312 104 C318 86 326 70 334 60" fill="none" stroke="#2B1A12" stroke-width="9.20"/></g>
+<g id="alfonsohit-ear-front"><path d="M232 118 C222 96 214 72 214 50 C234 60 250 84 258 108 Z" fill="#4A2E1F" stroke-width="9.20"/><path d="M228 104 C224 88 222 74 222 64" fill="none" stroke="#2B1A12" stroke-width="9.20"/></g>
+
+<g id="alfonsohit-head">
+<path d="M204 150 C204 112 242 94 280 100 C318 106 336 140 334 180 C332 210 330 236 336 262 C352 280 374 300 376 326 C378 356 352 376 318 374 C290 372 262 360 248 340 C236 322 226 300 220 276 C212 246 206 210 204 150 Z" fill="#4A2E1F" stroke-width="9.20"/>
+<path d="M214 150 C226 124 252 112 280 112" fill="none" stroke="#6E4630" stroke-width="12.27"/>
+<path d="M212 240 C218 270 228 296 240 318" fill="none" stroke="#33201A" stroke-width="10"/>
+<path d="M216 250 l10 -14 M220 270 l10 -14 M226 290 l10 -14" fill="none" stroke="#7A5038" stroke-width="3.83"/>
+</g>
+
+<g id="alfonsohit-muzzle-crooked" transform="translate(8 -4) rotate(-10 300 320)">
+<path d="M240 304 C252 280 294 272 334 282 C366 290 384 314 376 340 C368 364 336 378 306 374 C272 370 236 342 240 304 Z" fill="#8A6248" stroke-width="9.20"/>
+<path d="M256 340 C272 360 300 368 330 364" fill="none" stroke="#6E4630" stroke-width="12.27"/>
+
+<ellipse cx="322" cy="306" rx="6" ry="10" transform="rotate(-35 322 306)" fill="#1C1412" stroke="none"/>
+<ellipse cx="360" cy="300" rx="4" ry="7" transform="rotate(30 360 300)" fill="#1C1412" stroke="none"/>
+</g>
+
+<g id="alfonsohit-mouth-hit" transform="translate(8 -4) rotate(-10 300 320)"><path d="M262 344 C292 346 336 338 368 322 C364 346 340 362 310 364 C288 366 268 358 262 344 Z" fill="#7A1822" stroke-width="7.67"/><path d="M300 352 C302 372 312 386 326 384 C338 380 336 364 330 352 Z" fill="#E8508A" stroke-width="6.13"/><path d="M314 356 V372" stroke-width="3.83"/><path d="M276 346 L284 352 L292 348 L300 352" fill="none" stroke="#FFFFFF" stroke-width="6.13"/></g>
+
+<path id="alfonsohit-blaze" d="M262 116 C276 114 290 124 288 142 C284 184 292 232 316 270 C330 282 320 294 306 288 C276 248 262 200 258 152 C256 136 256 124 262 118 Z" fill="#F4ECD8" stroke-width="6.13"/>
+<g id="alfonsohit-eyes-hit"><g data-eye="near" transform="translate(240.0 206.0) scale(1.22) translate(-240.0 -206.0)"><path d="M218 206 C220 192 238 186 252 194 C262 202 258 218 246 222 C232 226 218 218 218 206 Z" fill="#FFFFFF" stroke-width="6.29"/><circle cx="252" cy="206" r="6" fill="#1C1412" stroke="none"/><path d="M214 186 C228 178 246 178 262 186" fill="none" stroke-width="8.80"/></g><path transform="translate(230 70)" d="M0 -14L3.5 -3.5L14 0L3.5 3.5L0 14L-3.5 3.5L-14 0L-3.5 -3.5Z" fill="#E9B83C" stroke-width="3.83"/><g data-eye="far" transform="translate(315.0 192.0) scale(0.82) translate(-315.0 -192.0)"><path d="M294 190 C296 174 316 168 328 180 C338 192 332 210 318 214 C304 216 292 206 294 190 Z" fill="#FFFFFF" stroke-width="9.35"/><circle cx="300" cy="196" r="6.5" fill="#1C1412" stroke="none"/><path d="M290 172 C304 166 320 166 336 172" fill="none" stroke-width="13.09"/></g><path transform="translate(290 58)" d="M0 -14L3.5 -3.5L14 0L3.5 3.5L0 14L-3.5 3.5L-14 0L-3.5 -3.5Z" fill="#E9B83C" stroke-width="3.83"/><path transform="translate(350 80)" d="M0 -14L3.5 -3.5L14 0L3.5 3.5L0 14L-3.5 3.5L-14 0L-3.5 -3.5Z" fill="#E9B83C" stroke-width="3.83"/></g>
+
+<g id="alfonsohit-mane-fringe">
+<path d="M262 104 C238 104 216 120 208 146 C204 166 210 186 222 198 C222 176 230 160 244 150 C244 170 250 180 262 186 C258 166 262 148 276 136 C276 152 284 160 296 164 C292 136 284 116 262 104 Z" fill="#1C1412" stroke-width="7.67"/>
+<path d="M232 130 C226 144 224 160 226 176 M262 128 C254 140 252 154 254 168" fill="none" stroke="#4A3A33" stroke-width="4.60"/>
+</g>
+
+<g id="alfonsohit-cap-coppola">
+<path d="M218 120 C222 88 270 74 316 86 C340 94 344 110 334 118 C300 108 252 110 222 128 Z" fill="#6B5B4B" stroke-width="7.67"/>
+<path d="M218 120 C206 124 200 134 206 140 C220 140 236 132 250 122" fill="#4A3F34" stroke-width="7.67"/>
+<path d="M240 96 l6 14 M262 88 l6 14 M286 86 l6 14 M308 90 l6 12" stroke="#4A3F34" stroke-width="4.60"/>
+<circle cx="276" cy="84" r="4" fill="#4A3F34" stroke-width="3.83"/>
+</g>
+</g>
+</svg></g>
+<g id="dust-collar"><path d="M-10 420 L-10.0 281.4 A31.3 31.3 0 0 1 36.7 309.3 A29.4 29.4 0 0 1 83.3 330.2 A28.0 28.0 0 0 1 130.0 344.2 A27.1 27.1 0 0 1 176.7 351.1 A26.8 26.8 0 0 1 223.3 351.1 A27.1 27.1 0 0 1 270.0 344.2 A28.0 28.0 0 0 1 316.7 330.2 A29.4 29.4 0 0 1 363.3 309.3 A31.3 31.3 0 0 1 410.0 281.4 L410 420 Z" fill="#EDE4CF" stroke="#222222" stroke-width="7"/><path d="M34 330 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M174 372 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M314 330 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M99 380 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/><path d="M249 380 q26 -16 52 0" fill="none" stroke="#D2C3A0" stroke-width="9"/></g>
+<g id="dust-specks"><circle cx="370" cy="241" r="17" fill="#EDE4CF" stroke="#222222" stroke-width="5.6"/><circle cx="370" cy="235" r="13" fill="#EDE4CF" stroke="#222222" stroke-width="5.6"/><circle cx="60" cy="235" r="17" fill="#EDE4CF" stroke="#222222" stroke-width="5.6"/></g>
+</g></svg>

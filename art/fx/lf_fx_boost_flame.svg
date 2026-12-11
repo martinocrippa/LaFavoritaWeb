@@ -1,0 +1,8 @@
+<svg data-line-norm="1.463" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Boost exhaust flame, phase 1">
+<g id="flame" stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<path d="M128 238 C88 230 78 196 96 166 C100 186 110 190 112 176 C104 140 120 116 136 110 C142 112 162 132 158 160 C170 150 172 136 168 124 C188 150 192 196 164 226 C154 234 142 238 128 238 Z" fill="#E8542A" stroke-width="10.24"/>
+<path d="M128 232 C102 226 98 200 110 182 C116 194 124 194 124 182 C122 160 130 146 140 150 C146 150 154 164 150 184 C160 178 164 170 164 160 C174 184 168 214 150 226 C144 230 136 232 128 232 Z" fill="#F7A21C" stroke="none"/>
+<path d="M128 228 C114 224 112 208 120 196 C126 206 132 206 134 196 C142 206 144 220 136 226 C134 228 130 228 128 228 Z" fill="#FFF3B0" stroke="none"/>
+<path d="M92 120 l-10 -14 M176 112 l10 -12 M138 58 l2 -16" fill="none" stroke="#F7A21C" stroke-width="10.24"/>
+</g>
+</svg>

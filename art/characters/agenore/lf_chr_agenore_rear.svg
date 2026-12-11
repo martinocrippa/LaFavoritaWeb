@@ -1,0 +1,15 @@
+<svg data-line-norm="1.498" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Agenore the vixen seen from behind, driver seat view">
+<g id="chr-agenore-rear" stroke="#2A1E1A" stroke-width="8.99" stroke-linejoin="round" stroke-linecap="round">
+<g id="body" data-layer="body"><path d="M60 512 C64 420 120 372 196 364 L316 364 C392 372 448 420 452 512 Z" fill="#F2EEE6"/>
+<path d="M110 430 C124 420 142 428 140 446 C136 464 114 462 108 450 Z M360 410 C376 402 394 412 390 430 C386 444 366 444 362 432 Z M300 480 C312 476 322 484 318 496 C310 506 298 500 300 480 Z" fill="#2A2624" stroke="none"/>
+<g id="drive-cloth"><path d="M190 368 C214 392 298 392 322 368 C300 358 280 372 256 364 C232 372 212 358 190 368 Z" fill="#E07A34" stroke-width="7.49"/></g></g>
+<g id="head" data-layer="head">
+<path d="M222 330 L290 330 L296 372 L216 372 Z" fill="#E07A34" stroke-width="7.49"/>
+<g id="ears"><path d="M200 206 L184 112 L246 172 Z M312 206 L328 112 L266 172 Z" fill="#E07A34" stroke-width="7.49"/><path d="M184 112 L190 140 L202 130 Z M328 112 L322 140 L310 130 Z" fill="#2A1E1A" stroke="none"/></g>
+<path d="M198 210 L146 232 L188 246 L136 270 L190 280 L150 308 L212 306 Z M314 210 L366 232 L324 246 L376 270 L322 280 L362 308 L300 306 Z" fill="#E07A34" stroke-width="7.49"/><path d="M188 244 C184 192 216 164 256 164 C296 164 328 192 324 244 C322 292 296 326 256 328 C216 326 190 292 188 244 Z" fill="#E07A34"/>
+<path d="M214.0 230.0 Q216.0 239.9 222.0 248.0 Q218.6 238.7 214.0 230.0 Z" fill="#2A1E1A" stroke="none"/><path d="M296.0 230.0 Q290.0 238.1 288.0 248.0 Q292.6 239.3 296.0 230.0 Z" fill="#2A1E1A" stroke="none"/><path d="M234.0 280.0 Q234.9 288.8 240.0 296.0 Q237.6 287.8 234.0 280.0 Z" fill="#2A1E1A" stroke="none"/><path d="M278.0 280.0 Q272.9 287.2 272.0 296.0 Q275.6 288.2 278.0 280.0 Z" fill="#2A1E1A" stroke="none"/>
+<path d="M244 182 C236 230 234 280 238 322 L268 322 C272 280 272 230 266 182 Z" fill="#F2CC4E" stroke-width="6.74"/><path d="M252 200 C248 240 248 280 250 312 M260 200 C262 240 262 280 260 312" fill="none" stroke="#FBE59A" stroke-width="4.49"/><path d="M214 186 C210 160 232 150 248 158 C256 142 280 144 286 160 C302 156 310 172 300 186 C278 178 236 178 214 186 Z" fill="#F2CC4E" stroke-width="6.74"/>
+<path d="M194 262 C186 268 186 282 194 286 M318 262 C326 268 326 282 318 286" fill="none" stroke="#E0A21E" stroke-width="7.49"/>
+</g>
+<g id="drive-hair"><g id="braid" data-layer="signature"><path d="M232 310 C232 328 260 344 268 340 C270 322 246 306 232 310 Z" fill="#FBE59A" stroke-width="5.99"/><path d="M248 340 C248 358 276 374 284 370 C286 352 262 336 248 340 Z" fill="#F2CC4E" stroke-width="5.99"/><path d="M232 370 C232 388 260 404 268 400 C270 382 246 366 232 370 Z" fill="#FBE59A" stroke-width="5.99"/><path d="M248 400 C248 418 276 434 284 430 C286 412 262 396 248 400 Z" fill="#F2CC4E" stroke-width="5.99"/><path d="M232 430 C232 448 260 464 268 460 C270 442 246 426 232 430 Z" fill="#FBE59A" stroke-width="5.99"/><path d="M248 460 C248 478 276 494 284 490 C286 472 262 456 248 460 Z" fill="#F2CC4E" stroke-width="5.99"/></g></g>
+</g></svg>

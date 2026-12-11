@@ -1,0 +1,15 @@
+<svg data-line-norm="1.219" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pietro's loader-tractor from behind">
+<g id="veh-pietro-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="494" rx="230" ry="14" fill="#2A1E1A" opacity=".2" stroke="none"/>
+<g id="body-wrap" data-layer="body" transform="translate(0 0) rotate(3 256 490)">
+<g id="wheel-rear-left" data-layer="wheel"><rect x="44" y="348" width="95" height="144" rx="25" fill="#3A3330" stroke-width="7.31"/><path d="M44 369 h95 M44 389 h95 M44 410 h95 M44 430 h95 M44 451 h95 M44 471 h95 " stroke="#222222" stroke-width="4.88"/></g><g id="wheel-rear-right" data-layer="wheel"><rect x="372" y="348" width="95" height="144" rx="25" fill="#3A3330" stroke-width="7.31"/><path d="M372 369 h95 M372 389 h95 M372 410 h95 M372 430 h95 M372 451 h95 M372 471 h95 " stroke="#222222" stroke-width="4.88"/></g>
+<path d="M150 240 L144 90 M362 240 L368 90" fill="none" stroke="#2A1E1A" stroke-width="18"/><path d="M150 240 L144 90 M362 240 L368 90" fill="none" stroke="#2E2A27" stroke-width="10"/><path d="M130 84 H160 V98 H130 Z M352 84 H382 V98 H352 Z" fill="#E07A2E" stroke-width="6.10"/>
+<g id="loader" data-layer="signature"><path d="M100 250 L118 150 L148 150 L136 250 Z M412 250 L394 150 L364 150 L376 250 Z" fill="#E07A2E" stroke-width="7.31"/></g>
+<path d="M136 240 H376 V438 H136 Z" fill="#E07A2E" stroke-width="7.31"/><path d="M136 240 L102 255 L102 430 L136 438 Z" fill="#A8561A" stroke-width="7.31"/>
+<path d="M144 252 H368" stroke="#F0A050" stroke-width="7.31"/><path d="M364 258 V430" stroke="#A8561A" stroke-width="12"/>
+<rect x="180" y="200" width="152" height="44" rx="8" fill="#2E2A27" stroke-width="7.31"/>
+<path d="M190 290 h132 v70 h-132 Z" fill="#A8561A" stroke-width="6.10"/><path d="M200 304 h112 M200 318 h112 M200 332 h112 M200 346 h112" stroke="#E07A2E" stroke-width="4.88"/>
+<g id="exhaust" data-layer="exhaust"><path d="M330 240 V180" stroke="#2A1E1A" stroke-width="20"/><path d="M330 240 V180" stroke="#9AA3A8" stroke-width="11"/><ellipse cx="330" cy="178" rx="10" ry="4" fill="#3A3330" stroke-width="4.88"/></g>
+<rect x="150" y="400" width="20" height="16" fill="#E8508A" stroke-width="4.88"/><rect x="342" y="400" width="20" height="16" fill="#E8508A" stroke-width="4.88"/>
+<path d="M232 380 C240 372 256 376 254 388 C246 398 234 394 232 380 Z" fill="#8A5A34" stroke="none"/>
+</g></g></svg>

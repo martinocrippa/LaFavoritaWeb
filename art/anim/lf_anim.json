@@ -1,0 +1,3009 @@
+{
+  "contractVersion": 1,
+  "doc": "Movimenti leggeri generati dal motore sui layer degli SVG (nessun frame in più). Ogni traccia: target = id del gruppo nell'SVG; prop = ty (px alla misura di riferimento), rot (gradi), sy (scala verticale), opacity; wave = sine (oscillazione continua) o pulse (evento breve ogni 'every' secondi, valori in 'keys'); origin = perno in frazioni del riquadro del gruppo. Ampiezze 'speed' e 'steer' sono moltiplicate dal motore per velocità (0..1) e sterzata (-1..1).",
+  "clips": {
+    "garage_idle": {
+      "appliesTo": "lf_chr_*_stand",
+      "tracks": [
+        {
+          "target": "torso",
+          "prop": "sy",
+          "wave": "sine",
+          "amp": 0.015,
+          "period": 2.4,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "head-rig",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 1.5,
+          "period": 2.4,
+          "phase": 0.25,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "head-rig",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.6,
+          "period": 3.7,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "arm-left",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": -1.2,
+          "period": 2.4,
+          "phase": 0.1
+        },
+        {
+          "target": "arm-right",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": -1.2,
+          "period": 2.4,
+          "phase": 0.1
+        },
+        {
+          "target": "arms-crossed",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": -1.5,
+          "period": 2.4,
+          "phase": 0.1
+        },
+        {
+          "target": "tail",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 7,
+          "period": 1.9,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        {
+          "target": "blink",
+          "prop": "opacity",
+          "wave": "pulse",
+          "every": 4.1,
+          "duration": 0.14,
+          "keys": [
+            1,
+            1
+          ]
+        },
+        {
+          "target": "ear-front-flopped",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 3.7,
+          "duration": 0.45,
+          "keys": [
+            0,
+            -12,
+            7,
+            0
+          ],
+          "origin": [
+            1,
+            1
+          ]
+        },
+        {
+          "target": "ear-front",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 4.6,
+          "duration": 0.4,
+          "keys": [
+            0,
+            10,
+            -5,
+            0
+          ],
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "eyes-sad-grit",
+          "prop": "tx",
+          "wave": "pulse",
+          "every": 5.0,
+          "duration": 2.2,
+          "keys": [
+            0,
+            -3,
+            -3,
+            3,
+            3,
+            0
+          ],
+          "note": "sguardo che si sposta"
+        },
+        {
+          "target": "eyes-cocky",
+          "prop": "tx",
+          "wave": "pulse",
+          "every": 4.4,
+          "duration": 2.0,
+          "keys": [
+            0,
+            3,
+            3,
+            -2,
+            -2,
+            0
+          ]
+        },
+        {
+          "target": "eyes-sly",
+          "prop": "tx",
+          "wave": "pulse",
+          "every": 4.8,
+          "duration": 2.0,
+          "keys": [
+            0,
+            -2,
+            -2,
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "target": "mouth-grit",
+          "prop": "sy",
+          "wave": "pulse",
+          "every": 2.9,
+          "duration": 0.6,
+          "keys": [
+            1,
+            0.8,
+            1.06,
+            0.9,
+            1
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ],
+          "note": "borbotta"
+        },
+        {
+          "target": "mouth-grin",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 2.2,
+          "duration": 0.7,
+          "keys": [
+            0,
+            -4,
+            3,
+            -3,
+            2,
+            0
+          ],
+          "origin": [
+            0.2,
+            0.5
+          ],
+          "note": "mastica la pagliuzza"
+        },
+        {
+          "target": "beak-smirk",
+          "prop": "sy",
+          "wave": "pulse",
+          "every": 3.3,
+          "duration": 0.5,
+          "keys": [
+            1,
+            1.15,
+            0.95,
+            1.1,
+            1
+          ],
+          "origin": [
+            0.5,
+            0
+          ],
+          "note": "schiocca il becco"
+        },
+        {
+          "target": "wattles",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 4,
+          "period": 1.3,
+          "origin": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "target": "eyes-calm",
+          "prop": "tx",
+          "wave": "pulse",
+          "every": 4.6,
+          "duration": 2.0,
+          "keys": [
+            0,
+            -3,
+            -3,
+            2,
+            2,
+            0
+          ],
+          "note": "sguardo che si sposta"
+        },
+        {
+          "target": "thermos",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 6.5,
+          "duration": 1.4,
+          "keys": [
+            0,
+            -10,
+            -10,
+            0
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Armando beve un sorso dal thermos"
+        },
+        {
+          "target": "mouth-smile",
+          "prop": "sy",
+          "wave": "pulse",
+          "every": 3.1,
+          "duration": 0.5,
+          "keys": [
+            1,
+            1.15,
+            0.95,
+            1
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ],
+          "note": "sorride"
+        },
+        {
+          "target": "newspaper",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 3.4,
+          "duration": 0.9,
+          "keys": [
+            0,
+            -14,
+            10,
+            -12,
+            8,
+            0
+          ],
+          "origin": [
+            0.8,
+            0.9
+          ],
+          "note": "Pietro agita il giornale"
+        },
+        {
+          "target": "eyes-grumpy",
+          "prop": "tx",
+          "wave": "pulse",
+          "every": 4.2,
+          "duration": 1.8,
+          "keys": [
+            0,
+            3,
+            3,
+            -3,
+            -3,
+            0
+          ],
+          "note": "guarda storto"
+        },
+        {
+          "target": "mouth-grumble",
+          "prop": "sy",
+          "wave": "pulse",
+          "every": 1.9,
+          "duration": 0.6,
+          "keys": [
+            1,
+            0.7,
+            1.2,
+            0.8,
+            1
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ],
+          "note": "borbotta"
+        },
+        {
+          "target": "hair-comb",
+          "prop": "tx",
+          "wave": "pulse",
+          "every": 3.0,
+          "duration": 1.0,
+          "keys": [
+            0,
+            -14,
+            6,
+            -14,
+            6,
+            0
+          ],
+          "note": "Vito si pettina il ciuffo (gruppo rinominato da \"comb\", che urtava con la cresta di Duccio, D226)"
+        },
+        {
+          "target": "boombox",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 0.8,
+          "duration": 0.6,
+          "keys": [
+            0,
+            -4,
+            3,
+            0
+          ],
+          "origin": [
+            0.2,
+            1
+          ],
+          "note": "Giangy dondola lo stereo a tempo di liscio"
+        },
+        {
+          "target": "pitchfork",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 4.2,
+          "duration": 0.8,
+          "keys": [
+            0,
+            -6,
+            3,
+            -6,
+            0
+          ],
+          "origin": [
+            0.1,
+            0.9
+          ],
+          "note": "Agenore batte il forcone per terra, impaziente"
+        },
+        {
+          "target": "cowbell",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 3.6,
+          "duration": 0.9,
+          "keys": [
+            0,
+            8,
+            -6,
+            5,
+            -3,
+            0
+          ],
+          "origin": [
+            0.5,
+            0
+          ],
+          "note": "Gianni fa dondolare il campanaccio"
+        },
+        {
+          "target": "neckerchief",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 4.0,
+          "duration": 0.8,
+          "keys": [
+            0,
+            6,
+            -4,
+            3,
+            0
+          ],
+          "origin": [
+            0.62,
+            0.45
+          ],
+          "note": "Oscar, il foulard svolazza"
+        },
+        {
+          "target": "city-sunglasses",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 5.5,
+          "duration": 1.0,
+          "keys": [
+            0,
+            -14,
+            8,
+            -6,
+            0
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ],
+          "note": "Abele fa girare gli occhiali da città (gruppo rinominato da \"sunglasses\", che faceva girare anche gli occhiali sulla cresta di Duccio)"
+        },
+        {
+          "target": "scarf-tail",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 6,
+          "period": 0.9,
+          "origin": [
+            0,
+            0.3
+          ],
+          "note": "Oscar, i capi della sciarpa sventolano"
+        },
+        {
+          "target": "beard",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.2,
+          "period": 3.1,
+          "phase": 0.2,
+          "origin": [
+            0.5,
+            0.05
+          ],
+          "note": "Oscar, la barba ondeggia appena"
+        },
+        {
+          "target": "braid",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 3,
+          "period": 2.6,
+          "origin": [
+            0.6,
+            0
+          ],
+          "note": "Agenore, la treccia dondola"
+        },
+        {
+          "target": "slingshot",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 5.2,
+          "duration": 1.0,
+          "keys": [
+            0,
+            -18,
+            10,
+            -8,
+            0
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Peppino fa girare la fionda"
+        },
+        {
+          "target": "quills-back",
+          "prop": "sy",
+          "wave": "pulse",
+          "every": 6.4,
+          "duration": 0.5,
+          "keys": [
+            1,
+            1.05,
+            0.98,
+            1
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Peppino rizza gli aculei"
+        },
+        {
+          "target": "crest",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 2,
+          "period": 2.2,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Peppino, il ciuffo di aculei ondeggia"
+        },
+        {
+          "target": "comb",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 3,
+          "period": 1.7,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Duccio, la cresta ondeggia"
+        },
+        {
+          "target": "sunglasses",
+          "prop": "ty",
+          "wave": "pulse",
+          "every": 6.0,
+          "duration": 0.8,
+          "keys": [
+            0,
+            -6,
+            -6,
+            0
+          ],
+          "note": "Duccio si sistema gli occhiali sulla cresta"
+        },
+        {
+          "target": "chain",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 2,
+          "period": 1.5,
+          "origin": [
+            0.5,
+            0
+          ],
+          "note": "Duccio, la catenina dondola"
+        },
+        {
+          "target": "cap-coppola",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 6.8,
+          "duration": 0.7,
+          "keys": [
+            0,
+            -6,
+            3,
+            0
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Alfonso si sistema la coppola"
+        },
+        {
+          "target": "bandana",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 2.5,
+          "period": 1.4,
+          "origin": [
+            0.5,
+            0
+          ],
+          "note": "Alfonso, la bandana ondeggia"
+        },
+        {
+          "target": "goggles",
+          "prop": "ty",
+          "wave": "pulse",
+          "every": 7.5,
+          "duration": 1.2,
+          "keys": [
+            0,
+            -5,
+            -5,
+            0
+          ],
+          "note": "Baldo si alza gli occhialoni"
+        },
+        {
+          "target": "mane",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 3,
+          "period": 2.1,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Baldo, il ciuffo ondeggia"
+        },
+        {
+          "target": "cap",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 8.0,
+          "duration": 0.8,
+          "keys": [
+            0,
+            3,
+            -2,
+            0
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Armando si tocca il berretto"
+        },
+        {
+          "target": "beanie",
+          "prop": "ty",
+          "wave": "pulse",
+          "every": 5.5,
+          "duration": 0.6,
+          "keys": [
+            0,
+            -3,
+            1,
+            0
+          ],
+          "note": "Pietro si tira giù il berretto"
+        },
+        {
+          "target": "hat",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 7.2,
+          "duration": 0.8,
+          "keys": [
+            0,
+            -4,
+            2,
+            0
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "cappello che si alza un attimo (Vito, Giangy, Gianni, Oscar)"
+        },
+        {
+          "target": "ears",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 3.9,
+          "duration": 0.5,
+          "keys": [
+            0,
+            4,
+            -3,
+            0
+          ],
+          "origin": [
+            0.5,
+            0.8
+          ],
+          "note": "orecchie che fremono (Gianni, Abele)"
+        },
+        {
+          "target": "antlers",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1,
+          "period": 3.3,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "Gianni, le corna ondeggiano appena"
+        }
+      ]
+    },
+    "garage_vehicle_idle": {
+      "appliesTo": "lf_veh_*_3q",
+      "tracks": [
+        {
+          "target": "@root",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 1.2,
+          "period": 0.09
+        },
+        {
+          "target": "exhaust",
+          "prop": "sy",
+          "wave": "pulse",
+          "every": 0.7,
+          "duration": 0.15,
+          "keys": [
+            1,
+            1.05,
+            1
+          ],
+          "origin": [
+            0.5,
+            1
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "fx",
+          "asset": "lf_fx_smoke_light",
+          "every": 0.7,
+          "jitter": 0.25,
+          "at": "exhaust-top",
+          "size": [
+            34,
+            70
+          ],
+          "rise": 60,
+          "drift": [
+            -10,
+            14
+          ],
+          "life": 1.4,
+          "fade": true,
+          "note": "sbuffo dal tubo di scarico, sale, si ingrandisce e svanisce"
+        },
+        {
+          "type": "fx",
+          "asset": "lf_fx_smoke_dark",
+          "every": 3.2,
+          "jitter": 0.8,
+          "at": "exhaust-top",
+          "size": [
+            44,
+            90
+          ],
+          "rise": 70,
+          "drift": [
+            -6,
+            10
+          ],
+          "life": 1.6,
+          "fade": true,
+          "note": "sgasata scura ogni tanto, insieme alla scritta"
+        },
+        {
+          "type": "text",
+          "every": 3.2,
+          "jitter": 0.8,
+          "at": "exhaust-top",
+          "offset": [
+            40,
+            -20
+          ],
+          "font": "Permanent Marker",
+          "size": 26,
+          "color": "#EFEBEA",
+          "stroke": "#222222",
+          "pop": 0.15,
+          "life": 0.9,
+          "rot": [
+            -12,
+            12
+          ],
+          "note": "onomatopea del motore: testo dal file battute, non disegnato"
+        }
+      ],
+      "sounds": {
+        "default": [
+          "BRRUM!",
+          "TUF TUF",
+          "PUFF!"
+        ],
+        "lf_veh_baldo_3q": [
+          "BRRRUM!",
+          "TUC-TUC",
+          "PUFF!"
+        ],
+        "lf_veh_alfonso_3q": [
+          "CLANK!",
+          "BRAAP!",
+          "TUF-TUF"
+        ],
+        "lf_veh_duccio_3q": [
+          "VROAAM!",
+          "BRAP-BRAP!",
+          "POP!"
+        ],
+        "lf_veh_peppino_3q": [
+          "VRAAAM!",
+          "BRAP-BRAP!",
+          "BANG!"
+        ],
+        "lf_veh_armando_3q": [
+          "TUM-TUM-TUM!",
+          "CIUF!",
+          "BRRRUM…"
+        ],
+        "lf_veh_pietro_3q": [
+          "TRRR-TRRR!",
+          "PEM!",
+          "BRÙM!"
+        ],
+        "lf_veh_vito_3q": [
+          "BRUM-BRUM!",
+          "TOF-TOF!",
+          "PRRRA!"
+        ],
+        "lf_veh_giangy_3q": [
+          "TUC-TUC-TUC!",
+          "UM-PA-PA!",
+          "PRIIII!"
+        ],
+        "lf_veh_agenore_3q": [
+          "PUT-PUT-PUT!",
+          "TOC!",
+          "PFFF…"
+        ],
+        "lf_veh_gianni_3q": [
+          "DLEN-DLEN!",
+          "TUF… HIC!",
+          "BRRUM?"
+        ],
+        "lf_veh_abele_3q": [
+          "VRIIIN!",
+          "ZZZZAC!",
+          "BRAP-BRAP!"
+        ],
+        "lf_veh_oscar_3q": [
+          "BRUOOM!",
+          "POTA-POTA!",
+          "TRR-TRR-TRR!"
+        ]
+      },
+      "anchors": {
+        "lf_veh_baldo_3q": {
+          "exhaust-top": [
+            0.5736979166666667,
+            0.10625
+          ]
+        },
+        "lf_veh_alfonso_3q": {
+          "exhaust-top": [
+            0.5307291666666667,
+            0.17046875
+          ]
+        },
+        "lf_veh_duccio_3q": {
+          "exhaust-top": [
+            0.5855,
+            0.1236
+          ]
+        },
+        "lf_veh_peppino_3q": {
+          "exhaust-top": [
+            0.6709,
+            0.6618
+          ]
+        },
+        "lf_veh_armando_3q": {
+          "exhaust-top": [
+            0.5805,
+            0.0458
+          ]
+        },
+        "lf_veh_pietro_3q": {
+          "exhaust-top": [
+            0.7085,
+            0.3052
+          ]
+        },
+        "lf_veh_vito_3q": {
+          "exhaust-top": [
+            0.5831,
+            0.1434
+          ]
+        },
+        "lf_veh_giangy_3q": {
+          "exhaust-top": [
+            0.8604,
+            0.2999
+          ]
+        },
+        "lf_veh_agenore_3q": {
+          "exhaust-top": [
+            0.525,
+            0.3154
+          ]
+        },
+        "lf_veh_gianni_3q": {
+          "exhaust-top": [
+            0.3495,
+            0.1829
+          ]
+        },
+        "lf_veh_abele_3q": {
+          "exhaust-top": [
+            0.6144,
+            0.3268
+          ]
+        },
+        "lf_veh_oscar_3q": {
+          "exhaust-top": [
+            0.5056,
+            0.2915
+          ]
+        }
+      }
+    },
+    "race_drive": {
+      "appliesTo": "lf_veh_*_rear* + lf_chr_*_rear",
+      "tracks": [
+        {
+          "target": "@vehicle",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 1.5,
+          "period": 0.1,
+          "speed": 1.0
+        },
+        {
+          "target": "@driver",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 2.5,
+          "period": 0.22,
+          "phase": 0.3,
+          "speed": 1.0
+        },
+        {
+          "target": "@driver",
+          "prop": "rot",
+          "wave": "steer",
+          "amp": -6,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "ears",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 8,
+          "period": 0.16,
+          "speed": 1.0,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "ear-back-right",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 8,
+          "period": 0.16,
+          "speed": 1.0,
+          "origin": [
+            0.3,
+            1
+          ]
+        },
+        {
+          "target": "ear-flopped-left",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": -10,
+          "period": 0.18,
+          "phase": 0.4,
+          "speed": 1.0,
+          "origin": [
+            0.8,
+            1
+          ]
+        },
+        {
+          "target": "drive-cloth",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 3,
+          "period": 0.32,
+          "speed": 1.0,
+          "origin": [
+            0.5,
+            0.1
+          ],
+          "note": "D319: camicia, colletto, bandana o sciarpa che sventolano col vento della corsa"
+        },
+        {
+          "target": "drive-cloth",
+          "prop": "sy",
+          "wave": "sine",
+          "amp": 0.03,
+          "period": 0.24,
+          "phase": 0.4,
+          "speed": 1.0,
+          "origin": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "target": "drive-hair",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 4,
+          "period": 0.28,
+          "phase": 0.2,
+          "speed": 1.0,
+          "origin": [
+            0.5,
+            0.15
+          ],
+          "note": "D319: criniera, cresta, treccia, lana, ciuffi"
+        },
+        {
+          "target": "drive-hat",
+          "prop": "ty",
+          "wave": "pulse",
+          "every": 1.7,
+          "duration": 0.25,
+          "keys": [
+            0,
+            -3,
+            0
+          ],
+          "note": "D319: il cappello saltella sulle buche"
+        },
+        {
+          "target": "drive-hat",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.5,
+          "period": 0.42,
+          "speed": 1.0,
+          "origin": [
+            0.5,
+            1
+          ]
+        }
+      ],
+      "poses": {
+        "note": "La posa del mezzo segue la sterzata: |steer| < 0.3 dritto, < 0.7 turn1, oltre turn2; sterzata a destra = mezzo specchiato, pilota non specchiato."
+      },
+      "driverOffset": {
+        "_note": "pilota da dietro: largo 320/512 del mezzo, a x+96/512, y = valore/512 (negativo = più in alto) Valori D215: il bordo basso del pilota resta sempre dietro il mezzo anche in curva stretta (spostamento -28/512 e inclinazione 6 gradi di data/render.json).",
+        "baldo": -44,
+        "alfonso": -40,
+        "duccio": -66,
+        "peppino": -80,
+        "armando": -80,
+        "pietro": -76,
+        "vito": -72,
+        "giangy": -92,
+        "agenore": -48,
+        "gianni": -54,
+        "abele": -48,
+        "oscar": -48
+      },
+      "anchors": {
+        "lf_veh_abele_rear": {
+          "exhaust-rear-1": [
+            0.3193,
+            0.3125
+          ],
+          "exhaust-rear-2": [
+            0.6787,
+            0.3125
+          ]
+        },
+        "lf_veh_abele_rear_turn0b": {
+          "exhaust-rear-1": [
+            0.3031,
+            0.3164
+          ],
+          "exhaust-rear-2": [
+            0.6633,
+            0.3066
+          ]
+        },
+        "lf_veh_abele_rear_turn0b_right": {
+          "exhaust-rear-1": [
+            0.3348,
+            0.3066
+          ],
+          "exhaust-rear-2": [
+            0.695,
+            0.3164
+          ]
+        },
+        "lf_veh_abele_rear_turn1": {
+          "exhaust-rear-1": [
+            0.2883,
+            0.3223
+          ],
+          "exhaust-rear-2": [
+            0.6468,
+            0.3027
+          ]
+        },
+        "lf_veh_abele_rear_turn1_right": {
+          "exhaust-rear-1": [
+            0.3509,
+            0.3027
+          ],
+          "exhaust-rear-2": [
+            0.7097,
+            0.3223
+          ]
+        },
+        "lf_veh_abele_rear_turn1b": {
+          "exhaust-rear-1": [
+            0.2727,
+            0.3203
+          ],
+          "exhaust-rear-2": [
+            0.631,
+            0.291
+          ]
+        },
+        "lf_veh_abele_rear_turn1b_right": {
+          "exhaust-rear-1": [
+            0.3671,
+            0.291
+          ],
+          "exhaust-rear-2": [
+            0.7254,
+            0.3203
+          ]
+        },
+        "lf_veh_abele_rear_turn2": {
+          "exhaust-rear-1": [
+            0.2577,
+            0.3184
+          ],
+          "exhaust-rear-2": [
+            0.6145,
+            0.2812
+          ]
+        },
+        "lf_veh_abele_rear_turn2_right": {
+          "exhaust-rear-1": [
+            0.3836,
+            0.2812
+          ],
+          "exhaust-rear-2": [
+            0.7403,
+            0.3184
+          ]
+        },
+        "lf_veh_agenore_rear": {
+          "exhaust-rear": [
+            0.6201,
+            0.2715
+          ]
+        },
+        "lf_veh_agenore_rear_turn0b": {
+          "exhaust-rear": [
+            0.6024,
+            0.2676
+          ]
+        },
+        "lf_veh_agenore_rear_turn0b_right": {
+          "exhaust-rear": [
+            0.6371,
+            0.2734
+          ]
+        },
+        "lf_veh_agenore_rear_turn1": {
+          "exhaust-rear": [
+            0.5852,
+            0.2656
+          ]
+        },
+        "lf_veh_agenore_rear_turn1_right": {
+          "exhaust-rear": [
+            0.6543,
+            0.2773
+          ]
+        },
+        "lf_veh_agenore_rear_turn1b": {
+          "exhaust-rear": [
+            0.5682,
+            0.2559
+          ]
+        },
+        "lf_veh_agenore_rear_turn1b_right": {
+          "exhaust-rear": [
+            0.6717,
+            0.2754
+          ]
+        },
+        "lf_veh_agenore_rear_turn2": {
+          "exhaust-rear": [
+            0.5503,
+            0.2461
+          ]
+        },
+        "lf_veh_agenore_rear_turn2_right": {
+          "exhaust-rear": [
+            0.6881,
+            0.2715
+          ]
+        },
+        "lf_veh_alfonso_rear": {
+          "exhaust-rear-1": [
+            0.2725,
+            0.1582
+          ],
+          "exhaust-rear-2": [
+            0.7256,
+            0.1582
+          ]
+        },
+        "lf_veh_alfonso_rear_turn0b": {
+          "exhaust-rear-1": [
+            0.2534,
+            0.1621
+          ],
+          "exhaust-rear-2": [
+            0.7058,
+            0.1504
+          ]
+        },
+        "lf_veh_alfonso_rear_turn0b_right": {
+          "exhaust-rear-1": [
+            0.292,
+            0.1504
+          ],
+          "exhaust-rear-2": [
+            0.7446,
+            0.1621
+          ]
+        },
+        "lf_veh_alfonso_rear_turn1": {
+          "exhaust-rear-1": [
+            0.2334,
+            0.1699
+          ],
+          "exhaust-rear-2": [
+            0.6864,
+            0.1445
+          ]
+        },
+        "lf_veh_alfonso_rear_turn1_right": {
+          "exhaust-rear-1": [
+            0.3116,
+            0.1445
+          ],
+          "exhaust-rear-2": [
+            0.7647,
+            0.1699
+          ]
+        },
+        "lf_veh_alfonso_rear_turn1b": {
+          "exhaust-rear-1": [
+            0.2158,
+            0.1758
+          ],
+          "exhaust-rear-2": [
+            0.6666,
+            0.1406
+          ]
+        },
+        "lf_veh_alfonso_rear_turn1b_right": {
+          "exhaust-rear-1": [
+            0.3315,
+            0.1406
+          ],
+          "exhaust-rear-2": [
+            0.7822,
+            0.1758
+          ]
+        },
+        "lf_veh_alfonso_rear_turn2": {
+          "exhaust-rear-1": [
+            0.1963,
+            0.1836
+          ],
+          "exhaust-rear-2": [
+            0.6482,
+            0.1348
+          ]
+        },
+        "lf_veh_alfonso_rear_turn2_right": {
+          "exhaust-rear-1": [
+            0.3498,
+            0.1348
+          ],
+          "exhaust-rear-2": [
+            0.8018,
+            0.1836
+          ]
+        },
+        "lf_veh_armando_rear": {
+          "exhaust-rear": [
+            0.8193,
+            0.0449
+          ]
+        },
+        "lf_veh_armando_rear_turn0b": {
+          "exhaust-rear": [
+            0.8003,
+            0.0352
+          ]
+        },
+        "lf_veh_armando_rear_turn0b_right": {
+          "exhaust-rear": [
+            0.8388,
+            0.0508
+          ]
+        },
+        "lf_veh_armando_rear_turn1": {
+          "exhaust-rear": [
+            0.7835,
+            0.0254
+          ]
+        },
+        "lf_veh_armando_rear_turn1_right": {
+          "exhaust-rear": [
+            0.8531,
+            0.0586
+          ]
+        },
+        "lf_veh_armando_rear_turn1b": {
+          "exhaust-rear": [
+            0.7694,
+            0.0098
+          ]
+        },
+        "lf_veh_armando_rear_turn1b_right": {
+          "exhaust-rear": [
+            0.8695,
+            0.0605
+          ]
+        },
+        "lf_veh_armando_rear_turn2": {
+          "exhaust-rear": [
+            0.7337,
+            0.0
+          ]
+        },
+        "lf_veh_armando_rear_turn2_right": {
+          "exhaust-rear": [
+            0.8859,
+            0.0625
+          ]
+        },
+        "lf_veh_baldo_rear": {
+          "exhaust-rear": [
+            0.3096,
+            0.1348
+          ]
+        },
+        "lf_veh_baldo_rear_turn0b": {
+          "exhaust-rear": [
+            0.2899,
+            0.1387
+          ]
+        },
+        "lf_veh_baldo_rear_turn0b_right": {
+          "exhaust-rear": [
+            0.3295,
+            0.1289
+          ]
+        },
+        "lf_veh_baldo_rear_turn1": {
+          "exhaust-rear": [
+            0.2694,
+            0.1445
+          ]
+        },
+        "lf_veh_baldo_rear_turn1_right": {
+          "exhaust-rear": [
+            0.3489,
+            0.123
+          ]
+        },
+        "lf_veh_baldo_rear_turn1b": {
+          "exhaust-rear": [
+            0.251,
+            0.1484
+          ]
+        },
+        "lf_veh_baldo_rear_turn1b_right": {
+          "exhaust-rear": [
+            0.3697,
+            0.1152
+          ]
+        },
+        "lf_veh_baldo_rear_turn2": {
+          "exhaust-rear": [
+            0.2307,
+            0.1562
+          ]
+        },
+        "lf_veh_baldo_rear_turn2_right": {
+          "exhaust-rear": [
+            0.3883,
+            0.1055
+          ]
+        },
+        "lf_veh_duccio_rear": {
+          "exhaust-rear-1": [
+            0.2764,
+            0.166
+          ],
+          "exhaust-rear-2": [
+            0.3467,
+            0.166
+          ],
+          "exhaust-rear-3": [
+            0.6514,
+            0.166
+          ],
+          "exhaust-rear-4": [
+            0.7217,
+            0.166
+          ]
+        },
+        "lf_veh_duccio_rear_turn0b": {
+          "exhaust-rear-1": [
+            0.2566,
+            0.1719
+          ],
+          "exhaust-rear-2": [
+            0.3272,
+            0.1699
+          ],
+          "exhaust-rear-3": [
+            0.6318,
+            0.1621
+          ],
+          "exhaust-rear-4": [
+            0.7023,
+            0.1602
+          ]
+        },
+        "lf_veh_duccio_rear_turn0b_right": {
+          "exhaust-rear-1": [
+            0.2957,
+            0.1602
+          ],
+          "exhaust-rear-2": [
+            0.3662,
+            0.1621
+          ],
+          "exhaust-rear-3": [
+            0.6709,
+            0.1699
+          ],
+          "exhaust-rear-4": [
+            0.7415,
+            0.1719
+          ]
+        },
+        "lf_veh_duccio_rear_turn1": {
+          "exhaust-rear-1": [
+            0.237,
+            0.1777
+          ],
+          "exhaust-rear-2": [
+            0.3077,
+            0.1738
+          ],
+          "exhaust-rear-3": [
+            0.6117,
+            0.1582
+          ],
+          "exhaust-rear-4": [
+            0.682,
+            0.1543
+          ]
+        },
+        "lf_veh_duccio_rear_turn1_right": {
+          "exhaust-rear-1": [
+            0.316,
+            0.1543
+          ],
+          "exhaust-rear-2": [
+            0.3863,
+            0.1582
+          ],
+          "exhaust-rear-3": [
+            0.6903,
+            0.1738
+          ],
+          "exhaust-rear-4": [
+            0.7611,
+            0.1777
+          ]
+        },
+        "lf_veh_duccio_rear_turn1b": {
+          "exhaust-rear-1": [
+            0.2172,
+            0.1758
+          ],
+          "exhaust-rear-2": [
+            0.2875,
+            0.1699
+          ],
+          "exhaust-rear-3": [
+            0.5911,
+            0.1465
+          ],
+          "exhaust-rear-4": [
+            0.6612,
+            0.1406
+          ]
+        },
+        "lf_veh_duccio_rear_turn1b_right": {
+          "exhaust-rear-1": [
+            0.3365,
+            0.1406
+          ],
+          "exhaust-rear-2": [
+            0.407,
+            0.1465
+          ],
+          "exhaust-rear-3": [
+            0.7105,
+            0.1699
+          ],
+          "exhaust-rear-4": [
+            0.7806,
+            0.1758
+          ]
+        },
+        "lf_veh_duccio_rear_turn2": {
+          "exhaust-rear-1": [
+            0.1982,
+            0.1758
+          ],
+          "exhaust-rear-2": [
+            0.2689,
+            0.168
+          ],
+          "exhaust-rear-3": [
+            0.5721,
+            0.1367
+          ],
+          "exhaust-rear-4": [
+            0.6416,
+            0.1289
+          ]
+        },
+        "lf_veh_duccio_rear_turn2_right": {
+          "exhaust-rear-1": [
+            0.3564,
+            0.1289
+          ],
+          "exhaust-rear-2": [
+            0.4259,
+            0.1367
+          ],
+          "exhaust-rear-3": [
+            0.7292,
+            0.168
+          ],
+          "exhaust-rear-4": [
+            0.7999,
+            0.1758
+          ]
+        },
+        "lf_veh_giangy_rear": {
+          "exhaust-rear": [
+            0.8545,
+            0.5137
+          ]
+        },
+        "lf_veh_giangy_rear_turn0b": {
+          "exhaust-rear": [
+            0.8441,
+            0.502
+          ]
+        },
+        "lf_veh_giangy_rear_turn0b_right": {
+          "exhaust-rear": [
+            0.8631,
+            0.5215
+          ]
+        },
+        "lf_veh_giangy_rear_turn1": {
+          "exhaust-rear": [
+            0.8342,
+            0.4941
+          ]
+        },
+        "lf_veh_giangy_rear_turn1_right": {
+          "exhaust-rear": [
+            0.8734,
+            0.5312
+          ]
+        },
+        "lf_veh_giangy_rear_turn1b": {
+          "exhaust-rear": [
+            0.8247,
+            0.4766
+          ]
+        },
+        "lf_veh_giangy_rear_turn1b_right": {
+          "exhaust-rear": [
+            0.8798,
+            0.5312
+          ]
+        },
+        "lf_veh_giangy_rear_turn2": {
+          "exhaust-rear": [
+            0.8176,
+            0.459
+          ]
+        },
+        "lf_veh_giangy_rear_turn2_right": {
+          "exhaust-rear": [
+            0.8861,
+            0.5332
+          ]
+        },
+        "lf_veh_gianni_rear": {
+          "exhaust-rear": [
+            0.6279,
+            0.1816
+          ]
+        },
+        "lf_veh_gianni_rear_turn0b": {
+          "exhaust-rear": [
+            0.608,
+            0.1777
+          ]
+        },
+        "lf_veh_gianni_rear_turn0b_right": {
+          "exhaust-rear": [
+            0.6478,
+            0.1836
+          ]
+        },
+        "lf_veh_gianni_rear_turn1": {
+          "exhaust-rear": [
+            0.5882,
+            0.1758
+          ]
+        },
+        "lf_veh_gianni_rear_turn1_right": {
+          "exhaust-rear": [
+            0.667,
+            0.1895
+          ]
+        },
+        "lf_veh_gianni_rear_turn1b": {
+          "exhaust-rear": [
+            0.5684,
+            0.166
+          ]
+        },
+        "lf_veh_gianni_rear_turn1b_right": {
+          "exhaust-rear": [
+            0.6865,
+            0.1855
+          ]
+        },
+        "lf_veh_gianni_rear_turn2": {
+          "exhaust-rear": [
+            0.5488,
+            0.1562
+          ]
+        },
+        "lf_veh_gianni_rear_turn2_right": {
+          "exhaust-rear": [
+            0.7055,
+            0.1836
+          ]
+        },
+        "lf_veh_oscar_rear": {
+          "exhaust-rear-1": [
+            0.6562,
+            0.248
+          ],
+          "exhaust-rear-2": [
+            0.6953,
+            0.209
+          ],
+          "exhaust-rear-3": [
+            0.7344,
+            0.248
+          ]
+        },
+        "lf_veh_oscar_rear_turn0b": {
+          "exhaust-rear-1": [
+            0.638,
+            0.2436
+          ],
+          "exhaust-rear-2": [
+            0.676,
+            0.2035
+          ],
+          "exhaust-rear-3": [
+            0.7161,
+            0.2415
+          ]
+        },
+        "lf_veh_oscar_rear_turn0b_right": {
+          "exhaust-rear-1": [
+            0.6744,
+            0.2518
+          ],
+          "exhaust-rear-2": [
+            0.7145,
+            0.2137
+          ],
+          "exhaust-rear-3": [
+            0.7525,
+            0.2538
+          ]
+        },
+        "lf_veh_oscar_rear_turn1": {
+          "exhaust-rear-1": [
+            0.6196,
+            0.2396
+          ],
+          "exhaust-rear-2": [
+            0.6566,
+            0.1986
+          ],
+          "exhaust-rear-3": [
+            0.6977,
+            0.2355
+          ]
+        },
+        "lf_veh_oscar_rear_turn1_right": {
+          "exhaust-rear-1": [
+            0.6924,
+            0.256
+          ],
+          "exhaust-rear-2": [
+            0.7335,
+            0.219
+          ],
+          "exhaust-rear-3": [
+            0.7704,
+            0.2601
+          ]
+        },
+        "lf_veh_oscar_rear_turn1b": {
+          "exhaust-rear-1": [
+            0.6012,
+            0.2283
+          ],
+          "exhaust-rear-2": [
+            0.6371,
+            0.1863
+          ],
+          "exhaust-rear-3": [
+            0.6791,
+            0.2222
+          ]
+        },
+        "lf_veh_oscar_rear_turn1b_right": {
+          "exhaust-rear-1": [
+            0.7103,
+            0.2528
+          ],
+          "exhaust-rear-2": [
+            0.7523,
+            0.217
+          ],
+          "exhaust-rear-3": [
+            0.7882,
+            0.259
+          ]
+        },
+        "lf_veh_oscar_rear_turn2": {
+          "exhaust-rear-1": [
+            0.5827,
+            0.2175
+          ],
+          "exhaust-rear-2": [
+            0.6175,
+            0.1746
+          ],
+          "exhaust-rear-3": [
+            0.6604,
+            0.2093
+          ]
+        },
+        "lf_veh_oscar_rear_turn2_right": {
+          "exhaust-rear-1": [
+            0.7281,
+            0.2502
+          ],
+          "exhaust-rear-2": [
+            0.771,
+            0.2154
+          ],
+          "exhaust-rear-3": [
+            0.8058,
+            0.2583
+          ]
+        },
+        "lf_veh_peppino_rear": {
+          "exhaust-rear-1": [
+            0.4365,
+            0.8047
+          ],
+          "exhaust-rear-2": [
+            0.5615,
+            0.8047
+          ]
+        },
+        "lf_veh_peppino_rear_turn0b": {
+          "exhaust-rear-1": [
+            0.4336,
+            0.8047
+          ],
+          "exhaust-rear-2": [
+            0.5586,
+            0.8027
+          ]
+        },
+        "lf_veh_peppino_rear_turn0b_right": {
+          "exhaust-rear-1": [
+            0.4395,
+            0.8027
+          ],
+          "exhaust-rear-2": [
+            0.5645,
+            0.8047
+          ]
+        },
+        "lf_veh_peppino_rear_turn1": {
+          "exhaust-rear-1": [
+            0.4306,
+            0.8066
+          ],
+          "exhaust-rear-2": [
+            0.5557,
+            0.8008
+          ]
+        },
+        "lf_veh_peppino_rear_turn1_right": {
+          "exhaust-rear-1": [
+            0.4424,
+            0.8008
+          ],
+          "exhaust-rear-2": [
+            0.5674,
+            0.8066
+          ]
+        },
+        "lf_veh_peppino_rear_turn1b": {
+          "exhaust-rear-1": [
+            0.4273,
+            0.8008
+          ],
+          "exhaust-rear-2": [
+            0.5522,
+            0.791
+          ]
+        },
+        "lf_veh_peppino_rear_turn1b_right": {
+          "exhaust-rear-1": [
+            0.4459,
+            0.791
+          ],
+          "exhaust-rear-2": [
+            0.5708,
+            0.8008
+          ]
+        },
+        "lf_veh_peppino_rear_turn2": {
+          "exhaust-rear-1": [
+            0.4251,
+            0.793
+          ],
+          "exhaust-rear-2": [
+            0.5486,
+            0.7812
+          ]
+        },
+        "lf_veh_peppino_rear_turn2_right": {
+          "exhaust-rear-1": [
+            0.4494,
+            0.7812
+          ],
+          "exhaust-rear-2": [
+            0.5729,
+            0.793
+          ]
+        },
+        "lf_veh_pietro_rear": {
+          "exhaust-rear": [
+            0.6436,
+            0.332
+          ]
+        },
+        "lf_veh_pietro_rear_turn0b": {
+          "exhaust-rear": [
+            0.6286,
+            0.3281
+          ]
+        },
+        "lf_veh_pietro_rear_turn0b_right": {
+          "exhaust-rear": [
+            0.6588,
+            0.3359
+          ]
+        },
+        "lf_veh_pietro_rear_turn1": {
+          "exhaust-rear": [
+            0.6124,
+            0.3242
+          ]
+        },
+        "lf_veh_pietro_rear_turn1_right": {
+          "exhaust-rear": [
+            0.6741,
+            0.3398
+          ]
+        },
+        "lf_veh_pietro_rear_turn1b": {
+          "exhaust-rear": [
+            0.597,
+            0.3145
+          ]
+        },
+        "lf_veh_pietro_rear_turn1b_right": {
+          "exhaust-rear": [
+            0.6902,
+            0.3359
+          ]
+        },
+        "lf_veh_pietro_rear_turn2": {
+          "exhaust-rear": [
+            0.581,
+            0.3047
+          ]
+        },
+        "lf_veh_pietro_rear_turn2_right": {
+          "exhaust-rear": [
+            0.7047,
+            0.334
+          ]
+        },
+        "lf_veh_vito_rear": {
+          "exhaust-rear": [
+            0.6972,
+            0.1621
+          ]
+        },
+        "lf_veh_vito_rear_turn0b": {
+          "exhaust-rear": [
+            0.6773,
+            0.1582
+          ]
+        },
+        "lf_veh_vito_rear_turn0b_right": {
+          "exhaust-rear": [
+            0.7158,
+            0.168
+          ]
+        },
+        "lf_veh_vito_rear_turn1": {
+          "exhaust-rear": [
+            0.6579,
+            0.1523
+          ]
+        },
+        "lf_veh_vito_rear_turn1_right": {
+          "exhaust-rear": [
+            0.7344,
+            0.1738
+          ]
+        },
+        "lf_veh_vito_rear_turn1b": {
+          "exhaust-rear": [
+            0.6384,
+            0.1406
+          ]
+        },
+        "lf_veh_vito_rear_turn1b_right": {
+          "exhaust-rear": [
+            0.7529,
+            0.1719
+          ]
+        },
+        "lf_veh_vito_rear_turn2": {
+          "exhaust-rear": [
+            0.6188,
+            0.1309
+          ]
+        },
+        "lf_veh_vito_rear_turn2_right": {
+          "exhaust-rear": [
+            0.7717,
+            0.1719
+          ]
+        }
+      },
+      "anchorsNote": "Design (D313): punta degli scarichi in ogni vista da dietro, in frazioni del disegno: exhaust-rear, o exhaust-rear-1…n da sinistra a destra quando i tubi sono più di uno.",
+      "driveGroupsNote": "D319: gruppi da far muovere sul pilota visto da dietro, uguali per tutti: drive-cloth, drive-hair, drive-hat, ears. Oggi il pilota in gara è un'immagine unica: per vederli muovere va costruito come rig (come il garage) o pre-disegnato in poche fasi (come il battistrada). 'speed': l'ampiezza va con la velocità."
+    },
+    "race_sky": {
+      "appliesTo": "lf_trk_*_sky",
+      "note": "Proposta Design D303: stelle che brillano sfasate, alone della luna che respira, nuvoletta che passa. Le proprietà opacity e x e il campo phase sono da verificare col rig di Code (INT-060).",
+      "tracks": [
+        {
+          "target": "stars-a",
+          "prop": "opacity",
+          "wave": "sine",
+          "every": 2.4,
+          "keys": [
+            1,
+            0.35,
+            1
+          ],
+          "note": "stelle che brillano, sfasate"
+        },
+        {
+          "target": "stars-b",
+          "prop": "opacity",
+          "wave": "sine",
+          "every": 3.1,
+          "phase": 0.33,
+          "keys": [
+            1,
+            0.4,
+            1
+          ]
+        },
+        {
+          "target": "stars-c",
+          "prop": "opacity",
+          "wave": "sine",
+          "every": 1.9,
+          "phase": 0.66,
+          "keys": [
+            1,
+            0.3,
+            1
+          ]
+        },
+        {
+          "target": "sparkle-1",
+          "prop": "scale",
+          "wave": "pulse",
+          "every": 3.0,
+          "duration": 0.5,
+          "keys": [
+            1,
+            1.6,
+            1
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "sparkle-4",
+          "prop": "scale",
+          "wave": "pulse",
+          "every": 4.2,
+          "duration": 0.5,
+          "keys": [
+            1,
+            1.6,
+            1
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "sparkle-6",
+          "prop": "scale",
+          "wave": "pulse",
+          "every": 3.6,
+          "duration": 0.5,
+          "keys": [
+            1,
+            1.7,
+            1
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "sparkle-9",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 5.0,
+          "duration": 0.6,
+          "keys": [
+            0,
+            45,
+            0
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "moon-glow",
+          "prop": "opacity",
+          "wave": "sine",
+          "every": 6.0,
+          "keys": [
+            0.6,
+            1,
+            0.6
+          ],
+          "note": "alone che respira"
+        },
+        {
+          "target": "moon",
+          "prop": "scale",
+          "wave": "sine",
+          "every": 8.0,
+          "keys": [
+            1,
+            1.03,
+            1
+          ],
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "moon-cloud",
+          "prop": "x",
+          "wave": "sine",
+          "every": 40,
+          "keys": [
+            0,
+            -160,
+            0
+          ],
+          "note": "nuvoletta che passa davanti alla luna"
+        }
+      ]
+    },
+    "menu_hen": {
+      "appliesTo": "lf_chr_hen_idle",
+      "note": "Proposta Design (INT-048, D311): passeggia, becca, sbatte le ali e starnazza. Vale anche per lf_chr_hen_red/black/buff_idle (stessi gruppi). Il passeggio lo fa il codice spostando il disegno (path).",
+      "path": {
+        "type": "patrol",
+        "from": 0.05,
+        "to": 0.28,
+        "speed": 70,
+        "pauseEvery": [
+          2,
+          4
+        ],
+        "pause": [
+          1.0,
+          2.0
+        ],
+        "flipAtEnds": true,
+        "note": "spostamento fatto dal codice, in frazioni della larghezza dello schermo e px/s"
+      },
+      "tracks": [
+        {
+          "target": "body",
+          "prop": "sy",
+          "wave": "sine",
+          "amp": 0.02,
+          "period": 0.5,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "ancheggia camminando"
+        },
+        {
+          "target": "leg-left",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 12,
+          "period": 0.5,
+          "origin": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "target": "leg-right",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 12,
+          "period": 0.5,
+          "phase": 0.5,
+          "origin": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "target": "head-rig",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 3,
+          "period": 0.5,
+          "phase": 0.25,
+          "note": "testa avanti e indietro a ogni passo"
+        },
+        {
+          "target": "head-rig",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 3.5,
+          "duration": 0.6,
+          "keys": [
+            0,
+            28,
+            4,
+            30,
+            0
+          ],
+          "origin": [
+            0.45,
+            0.9
+          ],
+          "note": "beccata, due colpi"
+        },
+        {
+          "target": "comb-floppy",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 5,
+          "period": 0.5,
+          "origin": [
+            0.2,
+            1
+          ],
+          "note": "cresta floscia che ballonzola"
+        },
+        {
+          "target": "tail",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 4,
+          "period": 0.5,
+          "origin": [
+            0.9,
+            0.9
+          ]
+        },
+        {
+          "target": "wing-near",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 6.5,
+          "duration": 0.7,
+          "keys": [
+            0,
+            -25,
+            5,
+            -30,
+            0
+          ],
+          "origin": [
+            0.85,
+            0.2
+          ],
+          "note": "sbatte le ali"
+        },
+        {
+          "target": "@root",
+          "prop": "ty",
+          "wave": "pulse",
+          "every": 9,
+          "duration": 0.45,
+          "keys": [
+            0,
+            -8,
+            0,
+            -4,
+            0
+          ],
+          "note": "D319: saltello"
+        },
+        {
+          "target": "head-rig",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 7.3,
+          "duration": 1.2,
+          "keys": [
+            0,
+            -14,
+            -14,
+            -14,
+            0
+          ],
+          "origin": [
+            0.45,
+            0.9
+          ],
+          "note": "D319: alza la testa e guarda in camera"
+        },
+        {
+          "target": "tail",
+          "prop": "rot",
+          "wave": "pulse",
+          "every": 5.1,
+          "duration": 0.4,
+          "keys": [
+            0,
+            10,
+            -6,
+            0
+          ],
+          "origin": [
+            0.9,
+            0.9
+          ],
+          "note": "scodinzola"
+        }
+      ],
+      "anchors": {
+        "lf_chr_hen_idle": {
+          "beak-tip": [
+            0.82,
+            0.39
+          ]
+        }
+      },
+      "events": [
+        {
+          "type": "sound",
+          "id": "hen_squawk",
+          "every": 6.5,
+          "jitter": 1.5,
+          "note": "insieme al battito d'ali"
+        },
+        {
+          "type": "text",
+          "every": 6.5,
+          "jitter": 1.5,
+          "at": "beak-tip",
+          "offset": [
+            30,
+            -20
+          ],
+          "font": "Permanent Marker",
+          "textKey": "henSquawk",
+          "note": "scritta COCODÈ! da data/texts.json (proposta)"
+        }
+      ],
+      "sizeNote": "D319: la gallina che passeggia è la mascotte bianca (lf_chr_hen_idle), non una a caso, e va larga circa 1,6 volte le galline lanciate (oggi HEN.w 92 contro 120: proposta HEN.w 190)."
+    },
+    "menu_bg": {
+      "appliesTo": "lf_trk_menu_bg + lf_trk_main_bg",
+      "note": "Design (D313): mini movimenti degli sfondi del menu e della pagina principale. Oggi Code li disegna come immagini ferme: servono come rig (rig.ts), come il garage.",
+      "tracks": [
+        {
+          "target": "cloud-1",
+          "prop": "x",
+          "wave": "sine",
+          "every": 60,
+          "keys": [
+            0,
+            40,
+            0
+          ],
+          "note": "nuvole che scorrono piano"
+        },
+        {
+          "target": "cloud-2",
+          "prop": "x",
+          "wave": "sine",
+          "every": 75,
+          "phase": 0.3,
+          "keys": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "target": "cloud-3",
+          "prop": "x",
+          "wave": "sine",
+          "every": 90,
+          "phase": 0.6,
+          "keys": [
+            0,
+            50,
+            0
+          ]
+        },
+        {
+          "target": "cypress-mid-1",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.2,
+          "period": 3.4,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "cipressi al vento"
+        },
+        {
+          "target": "cypress-mid-2",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.2,
+          "period": 3.9,
+          "phase": 0.3,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "cypress-mid-3",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.2,
+          "period": 3.1,
+          "phase": 0.6,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-1",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.11,
+          "phase": 0.09,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-2",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.22,
+          "phase": 0.18,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-3",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.33,
+          "phase": 0.27,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-4",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.44,
+          "phase": 0.36,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-5",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.55,
+          "phase": 0.45,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-6",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.66,
+          "phase": 0.54,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-7",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.77,
+          "phase": 0.63,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-8",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.88,
+          "phase": 0.72,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-9",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 3.99,
+          "phase": 0.81,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-10",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 4.1,
+          "phase": 0.9,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-11",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 4.21,
+          "phase": 0.99,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "chimney-smoke",
+          "prop": "ty",
+          "wave": "sine",
+          "every": 3,
+          "keys": [
+            0,
+            -10,
+            0
+          ],
+          "note": "fumo dal comignolo del casale"
+        },
+        {
+          "target": "chimney-smoke",
+          "prop": "opacity",
+          "wave": "sine",
+          "every": 3,
+          "keys": [
+            0.85,
+            0.35,
+            0.85
+          ]
+        },
+        {
+          "target": "poppies",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 1,
+          "period": 1.7,
+          "note": "papaveri che ondeggiano"
+        },
+        {
+          "target": "grass",
+          "prop": "sy",
+          "wave": "sine",
+          "amp": 0.06,
+          "period": 2.2,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "ciuffi d'erba"
+        }
+      ],
+      "anchors": {
+        "lf_trk_menu_bg": {
+          "wind-left-high": [
+            -0.03,
+            0.35
+          ],
+          "wind-left-low": [
+            -0.03,
+            0.72
+          ],
+          "ground-left": [
+            -0.06,
+            0.9
+          ]
+        },
+        "lf_trk_main_bg": {
+          "wind-left-high": [
+            -0.03,
+            0.35
+          ],
+          "wind-left-low": [
+            -0.03,
+            0.72
+          ],
+          "ground-left": [
+            -0.06,
+            0.9
+          ]
+        }
+      },
+      "events": [
+        {
+          "type": "fx",
+          "asset": "lf_fx_leaf_1",
+          "every": 2.2,
+          "jitter": 1.5,
+          "at": "wind-left-high",
+          "size": [
+            22,
+            18
+          ],
+          "drift": [
+            1050,
+            60
+          ],
+          "rise": -40,
+          "life": 6,
+          "rot": [
+            -180,
+            540
+          ],
+          "note": "D319: foglie portate dal vento; asset a caso fra lf_fx_leaf_1..4"
+        },
+        {
+          "type": "fx",
+          "asset": "lf_fx_leaf_3",
+          "every": 3.1,
+          "jitter": 2,
+          "at": "wind-left-low",
+          "size": [
+            20,
+            16
+          ],
+          "drift": [
+            1000,
+            -40
+          ],
+          "rise": 30,
+          "life": 6,
+          "rot": [
+            0,
+            720
+          ]
+        },
+        {
+          "type": "fx",
+          "asset": "lf_fx_hay_wisp_1",
+          "every": 4.5,
+          "jitter": 3,
+          "at": "wind-left-low",
+          "size": [
+            56,
+            50
+          ],
+          "drift": [
+            1000,
+            -20
+          ],
+          "rise": 20,
+          "life": 7,
+          "rot": [
+            -15,
+            15
+          ],
+          "note": "fili di fieno; a caso fra lf_fx_hay_wisp_1..3"
+        },
+        {
+          "type": "fx",
+          "asset": "lf_fx_tumble_1",
+          "every": 16,
+          "jitter": 8,
+          "at": "ground-left",
+          "size": [
+            44,
+            44
+          ],
+          "drift": [
+            1100,
+            0
+          ],
+          "life": 9,
+          "rot": [
+            0,
+            1080
+          ],
+          "note": "ogni tanto rotola una palla di paglia (o lf_fx_tumble_2, la balla) lungo la terra davanti"
+        }
+      ]
+    },
+    "garage_bg": {
+      "appliesTo": "lf_trk_garage_bg",
+      "note": "Design (D313): mini movimenti del fienile del garage. Oggi è un'immagine ferma: serve come rig.",
+      "tracks": [
+        {
+          "target": "lamp",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.2,
+          "period": 4.0,
+          "origin": [
+            0.5,
+            0
+          ],
+          "note": "la lampada dondola"
+        },
+        {
+          "target": "light-beam",
+          "prop": "opacity",
+          "wave": "sine",
+          "every": 5,
+          "keys": [
+            1,
+            0.7,
+            1
+          ],
+          "note": "luce dalla porta che respira"
+        },
+        {
+          "target": "light-beam-floor",
+          "prop": "opacity",
+          "wave": "sine",
+          "every": 5,
+          "keys": [
+            1,
+            0.75,
+            1
+          ]
+        },
+        {
+          "target": "dust-motes",
+          "prop": "ty",
+          "wave": "sine",
+          "every": 7,
+          "keys": [
+            0,
+            -12,
+            0
+          ],
+          "note": "polvere nella luce"
+        },
+        {
+          "target": "dust-motes",
+          "prop": "x",
+          "wave": "sine",
+          "every": 11,
+          "keys": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "target": "window-cypress-1",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 2,
+          "period": 2.6,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "cipressi fuori dalla porta"
+        },
+        {
+          "target": "window-cypress-2",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 2,
+          "period": 3.0,
+          "phase": 0.3,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "window-cypress-3",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 2,
+          "period": 2.8,
+          "phase": 0.6,
+          "origin": [
+            0.5,
+            1
+          ]
+        }
+      ],
+      "anchors": {
+        "lf_trk_garage_bg": {
+          "door": [
+            0.62,
+            0.55
+          ]
+        }
+      },
+      "events": [
+        {
+          "type": "fx",
+          "asset": "lf_fx_hay_wisp_2",
+          "every": 6,
+          "jitter": 3,
+          "at": "door",
+          "size": [
+            40,
+            36
+          ],
+          "drift": [
+            -260,
+            40
+          ],
+          "rise": -10,
+          "life": 5,
+          "rot": [
+            -20,
+            20
+          ],
+          "note": "D319: un filo di fieno entra dalla porta nella luce"
+        }
+      ]
+    },
+    "weapon_cloud": {
+      "appliesTo": "lf_wpn_cloud",
+      "note": "D319: la nuvoletta piove poco e fa qualche lampo (autore). rain-a e rain-b cadono sfasate; lightning parte invisibile (opacity 0) e lampeggia ogni tanto. Oggi in gara è un'immagine unica: va disegnata come rig.",
+      "tracks": [
+        {
+          "target": "rain-a",
+          "prop": "ty",
+          "wave": "saw",
+          "every": 0.7,
+          "keys": [
+            0,
+            26
+          ]
+        },
+        {
+          "target": "rain-a",
+          "prop": "opacity",
+          "wave": "saw",
+          "every": 0.7,
+          "keys": [
+            1,
+            0.2
+          ]
+        },
+        {
+          "target": "rain-b",
+          "prop": "ty",
+          "wave": "saw",
+          "every": 0.7,
+          "phase": 0.5,
+          "keys": [
+            0,
+            26
+          ]
+        },
+        {
+          "target": "rain-b",
+          "prop": "opacity",
+          "wave": "saw",
+          "every": 0.7,
+          "phase": 0.5,
+          "keys": [
+            1,
+            0.2
+          ]
+        },
+        {
+          "target": "lightning",
+          "prop": "opacity",
+          "wave": "pulse",
+          "every": 3.4,
+          "duration": 0.4,
+          "keys": [
+            0,
+            1,
+            0.15,
+            1,
+            0
+          ],
+          "note": "lampo doppio"
+        },
+        {
+          "target": "cloud",
+          "prop": "sy",
+          "wave": "sine",
+          "amp": 0.02,
+          "period": 1.6,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "la nuvola respira"
+        },
+        {
+          "target": "cloud",
+          "prop": "x",
+          "wave": "sine",
+          "every": 4,
+          "keys": [
+            0,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    "menu_items": {
+      "appliesTo": "lf_ui_menu_item_*",
+      "note": "D319: leggera vibrazione delle voci di legno del menu (autore). Ogni voce con fase diversa (Code: phase = indice × 0,17), la voce scelta ferma o con il suo pulse.",
+      "tracks": [
+        {
+          "target": "@root",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1,
+          "period": 2.6,
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "@root",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 1,
+          "period": 2.2,
+          "phase": 0.25
+        }
+      ]
+    }
+  }
+}

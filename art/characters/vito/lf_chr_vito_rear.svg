@@ -1,0 +1,22 @@
+<svg data-line-norm="1.498" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Vito seen from behind, driver seat view">
+<defs><pattern id="vcheck" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+<rect width="40" height="40" fill="#2F6B3A"/><rect width="16" height="40" fill="#1E2E4A" opacity=".85"/><rect width="40" height="16" fill="#1E2E4A" opacity=".85"/>
+<path d="M28 0 V40 M0 28 H40" stroke="#8FB07A" stroke-width="3.00"/></pattern>
+<pattern id="vcheck-s" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+<rect width="40" height="40" fill="#1F4A28"/><rect width="16" height="40" fill="#141E32" opacity=".9"/><rect width="40" height="16" fill="#141E32" opacity=".9"/></pattern></defs>
+<g id="chr-vito-rear" stroke="#2A1E1A" stroke-width="8.99" stroke-linejoin="round" stroke-linecap="round">
+<g id="body" data-layer="body"><path d="M24 512 C30 410 100 360 196 350 L316 350 C412 360 482 410 488 512 Z" fill="url(#vcheck)"/>
+<path d="M410 384 C452 414 476 460 488 512 L432 512 C426 466 418 428 396 396 Z" fill="url(#vcheck-s)" stroke="none"/>
+<g id="drive-cloth"><path d="M190 354 C210 370 302 370 322 354 L318 380 C296 394 216 394 194 380 Z" fill="url(#vcheck-s)" stroke-width="7.49"/></g></g>
+<g id="head" data-layer="head">
+<path d="M164 230 C154 226 148 248 154 264 C160 278 174 278 176 268 Z M348 230 C358 226 364 248 358 264 C352 278 338 278 336 268 Z" fill="#E2B48E" stroke-width="7.49"/>
+<path d="M212 300 L212 360 L300 360 L300 300 Z" fill="#E2B48E" stroke-width="7.49"/>
+<path d="M170 220 C168 160 206 130 256 130 C306 130 344 160 342 220 C340 276 306 316 256 318 C206 316 172 276 170 220 Z" fill="#B9BDC3"/>
+<path d="M190 180 C210 200 226 230 230 270 M256 176 V280 M322 180 C302 200 286 230 282 270" fill="none" stroke="#ECEEF1" stroke-width="5.99"/>
+<path d="M310 160 C334 190 340 236 330 270 C322 296 304 314 286 320 C316 286 326 220 310 160 Z" fill="#8A8F97" stroke="none"/>
+<g id="drive-hat"><g id="hat" data-layer="signature"><path d="M100 176 C140 150 372 150 412 176 C424 186 408 196 392 192 C340 178 172 178 120 192 C104 196 88 186 100 176 Z" fill="#E9C877"/>
+<path d="M170 176 C166 120 200 90 256 90 C312 90 346 120 342 176 C310 166 202 166 170 176 Z" fill="#E9C877"/>
+<path d="M170 158 C210 148 302 148 342 158 L342 176 C302 166 210 166 170 176 Z" fill="#8A3A1E" stroke-width="7.49"/>
+<ellipse cx="236" cy="116" rx="8" ry="5" fill="#B9BDC3" stroke-width="4.49"/><ellipse cx="300" cy="126" rx="7" ry="4" fill="#B9BDC3" stroke-width="4.49"/><ellipse cx="140" cy="180" rx="7" ry="4" fill="#B9BDC3" stroke-width="4.49"/>
+<path d="M200 110 l12 8 M270 100 l-6 10 M380 178 l12 4" stroke="#C9A24E" stroke-width="4.49"/></g></g>
+</g></g></svg>

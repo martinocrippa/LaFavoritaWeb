@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 24" width="120" height="24" role="img" aria-label="HUD gauge needle, pivot at the left circle">
+<g stroke="#222222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 8 L114 12 L12 16 Z" fill="#A4232E" stroke-width="2.5"/><circle cx="12" cy="12" r="10" fill="#3A3330" stroke-width="3"/><circle cx="12" cy="12" r="3.5" fill="#9AA3A8" stroke="none"/>
+</g>
+</svg>

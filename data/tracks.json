@@ -1,0 +1,21 @@
+{
+  "$note": "Master spec §10 e §4.1. Gruppi da quattro; il primo è disponibile dall'inizio. Musica da Audio spec. La geometria di ogni pista sta in data/tracks/<id>.json.",
+  "groups": [["T01", "T02", "T03", "T04"], ["T05", "T06", "T07", "T08"], ["T09", "T10", "T11", "T12"]],
+  "finalTrack": "T12",
+  "$pace": "D265 (autore 11/12): piste più o meno veloci per gruppo. speedScale = velocità massima del gruppo rispetto a data/physics.json; una pista può avere il suo speedScale (per esempio le Crete). La durata della gara invece va con la difficoltà (data/rules.json: laps, speedScale, raceSeconds).",
+  "pace": { "speedScale": [1.0, 1.1, 1.2] },
+  "tracks": [
+    { "id": "T01", "kind": "circuit", "name": "Campovecchio",                  "setting": "Notte estiva alpina, baite, torrente, conifere e stelle", "music": "mountain_punk" },
+    { "id": "T02", "kind": "circuit", "name": "Crete Senesi",                  "setting": "Estate, strade bianche, biancane, calanchi, poderi e polvere", "music": "agro_punk" },
+    { "id": "T03", "kind": "circuit", "name": "Regnano Castello",              "setting": "Borghi, castagneti, muretti, campi e tardo pomeriggio", "music": "agro_punk" },
+    { "id": "T04", "kind": "circuit", "name": "Caravaggio",                    "setting": "Campagna bergamasca, mais, rogge e Santuario sullo sfondo", "music": "agro_punk" },
+    { "id": "T05", "kind": "circuit", "name": "Parco di Monza",                "setting": "Autunno, Villa Reale, Lambro, cascine e grandi alberi", "music": "agro_punk" },
+    { "id": "T06", "kind": "linear",  "name": "Bocca di Magra",                "setting": "Foce, fiume, moli, costa e marmi delle Apuane", "music": "water_punk" },
+    { "id": "T07", "kind": "linear",  "name": "Quel ramo del lago di Como",    "setting": "Acqua, Pescarenico, Lecco, San Nicolò e Resegone", "music": "water_punk" },
+    { "id": "T08", "kind": "circuit", "name": "Piani di Artavaggio",           "setting": "Neve, rifugi, Grigne, discese e dossi", "music": "mountain_punk" },
+    { "id": "T09", "kind": "circuit", "name": "Cascinazza e Santa Marta",      "setting": "Rogge, fontanili, guadi, cascine e foschia primaverile", "music": "agro_punk" },
+    { "id": "T10", "kind": "linear",  "name": "Sotto Montevecchia",            "setting": "Vigneti e terrazzamenti al tramonto, santuario sullo sfondo", "music": "agro_punk" },
+    { "id": "T11", "kind": "circuit", "name": "Sirtori–Crippa–Casatenovo",     "setting": "Brianza rurale, cascine e allevamento di cervi", "music": "agro_punk" },
+    { "id": "T12", "kind": "circuit", "name": "Gran Premio della Favorita",    "setting": "Finale ispirata a Monza, asfalto e sopraelevata storica", "music": "final_race" }
+  ]
+}

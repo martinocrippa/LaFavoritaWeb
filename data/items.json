@@ -1,0 +1,16 @@
+{
+  "$note": "Master spec §8.2 e D143. Danni e pesi iniziali, configurabili. weights: peso di comparsa per fascia di posizione [testa, metà, coda]: chi è indietro trova più spesso gli oggetti potenti. Carburante separato (slot indipendente). directions: la spec prevede i comandi \"usa davanti\" e \"usa/posa dietro\" senza legarli alle singole armi.",
+  "items": [
+    { "id": "corn",   "name": "Mitraglia al mais",   "slot": "weapon", "directions": ["front", "back"], "damage": 15, "weights": [30, 25, 15] },
+    { "id": "barrel", "name": "Barilotto esplosivo", "slot": "weapon", "directions": ["front", "back"],  "damage": 40, "area": true, "weights": [8, 14, 18] },
+    { "id": "bale",   "name": "Balla di grano",      "slot": "weapon", "directions": ["front", "back"], "damage": 30, "canFlip": true, "weights": [12, 16, 16] },
+    { "id": "apples", "name": "Sparamele",           "slot": "weapon", "directions": ["front", "back"], "damage": 20, "weights": [25, 20, 14] },
+    { "id": "cloud",  "name": "Nuvoletta",           "slot": "weapon", "directions": ["self"],   "damage": 0, "slowSeconds": 5, "weights": [0, 1, 2] },
+    { "id": "hen",    "name": "Gallina",             "slot": "weapon", "directions": ["front", "back"], "damage": 25, "canFlip": true, "blindSeconds": 1.5, "weights": [4, 8, 10] },
+    { "id": "agrojet","name": "AgroJet",             "slot": "weapon", "directions": ["self"],  "damage": 0, "flightSeconds": 4, "invulnerable": true, "weights": [0, 0.5, 2] },
+    { "id": "drink",  "name": "Gazzosa al peperoncino", "slot": "weapon", "directions": ["self"],  "damage": 0, "weights": [8, 12, 14] },
+    { "id": "repair", "name": "Riparazione",         "slot": "instant", "heal": 50 }
+  ],
+  "fuelCan": { "id": "fuel", "slot": "instant", "refill": "full" },
+  "robustnessDamageScale": { "1": 1.2, "2": 1.1, "3": 1.0, "4": 0.9, "5": 0.8 }
+}

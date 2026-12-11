@@ -1,0 +1,86 @@
+<svg data-line-norm="1.533" xmlns="http://www.w3.org/2000/svg" viewBox="96 16 368 368" width="368" height="368" role="img" aria-label="Baldo the donkey portrait: straining, teeth clenched, sweating">
+<defs>
+<!-- gingham kept for alt outfit -->
+<pattern id="ging" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+<rect width="28" height="28" fill="#EFE3C8"/>
+<rect width="14" height="28" fill="#D7868B"/><rect width="28" height="14" fill="#D7868B"/>
+<rect width="14" height="14" fill="#A4232E"/>
+</pattern>
+</defs>
+<g id="chr-donkey" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+
+<g id="body">
+<path id="shirt" d="M92 512 C96 452 128 410 186 396 L334 396 C390 410 424 452 430 512 Z" fill="url(#ging)" stroke-width="9.20"/>
+<path id="collar" d="M196 392 L244 446 L260 404 L278 446 L326 392 L298 378 L222 378 Z" fill="#EFE3C8" stroke-width="7.67"/>
+<path id="overalls" d="M164 512 L172 440 L348 440 L356 512 Z" fill="#4F7BA8" stroke-width="9.20"/>
+<path d="M194 470 H326" fill="none" stroke="#35587E" stroke-width="6.13"/>
+<rect x="232" y="452" width="56" height="36" rx="4" fill="#35587E" stroke-width="6.13"/>
+<rect x="306" y="484" width="30" height="24" fill="#C9A36B" stroke-width="6.13" transform="rotate(-6 320 496)"/>
+<path d="M310 490 h22 M310 500 h22" stroke="#2A1E1A" stroke-width="3.07" stroke-dasharray="3 3"/>
+<path id="strap-left" d="M172 444 L148 410 L168 398 L192 440 Z" fill="#4F7BA8" stroke-width="7.67"/>
+<circle cx="180" cy="446" r="7" fill="#E9B83C" stroke-width="4.60"/>
+<path id="strap-right-broken" d="M340 444 C354 470 364 486 356 504 L344 500 C348 486 340 470 330 450 Z" fill="#4F7BA8" stroke-width="7.67"/>
+<circle cx="342" cy="446" r="7" fill="#E9B83C" stroke-width="4.60"/>
+<g id="safety-pin" transform="rotate(-20 220 430) translate(-110 -16)"><path d="M310 440 H352 C360 440 360 450 352 450 H316" fill="none" stroke="#C9D1D5" stroke-width="10.73"/><path d="M310 440 H352 C360 440 360 450 352 450 H316" fill="none" stroke-width="3.07"/><circle cx="310" cy="445" r="6" fill="#C9D1D5" stroke-width="4.60"/></g>
+</g>
+
+<path id="neck" d="M200 286 C194 336 188 370 180 398 L338 398 C328 366 326 334 330 306 Z" fill="#8E8A86" stroke-width="9.20"/>
+<path d="M300 330 l9 -13 M306 350 l9 -13 M308 370 l9 -13" fill="none" stroke-width="3.83"/>
+
+<g id="ear-back">
+<path d="M290 126 C296 78 316 34 344 18 C360 50 348 104 322 138 Z" fill="#8E8A86" stroke-width="9.20"/>
+<path d="M302 116 C308 82 322 50 338 34" fill="none" stroke="#E9A9B0" stroke-width="9.20"/>
+<path d="M330 26 C340 20 346 18 344 18 C352 34 352 48 348 58 C340 48 334 36 330 26 Z" fill="#4A4542" stroke-width="6.13"/>
+</g>
+
+<g id="head">
+<path d="M196 168 C194 122 238 100 284 110 C326 120 346 160 348 200 C350 232 354 256 362 282 C374 322 352 356 310 362 C268 368 230 352 220 320 C212 294 200 268 196 238 C194 218 196 192 196 168 Z" fill="#8E8A86" stroke-width="9.20"/>
+<path d="M204 230 C208 262 220 292 232 312" fill="none" stroke="#6F6A66" stroke-width="10"/>
+<path d="M214 150 C230 128 262 120 290 128" fill="none" stroke="#B3AEA8" stroke-width="10.73"/>
+<path d="M210 250 l10 -14 M214 270 l10 -14 M220 290 l10 -14" fill="none" stroke-width="3.83"/>
+</g>
+
+<g id="mane">
+<path d="M222 132 L210 96 L236 112 L236 74 L256 104 L266 66 L276 106 L296 82 L292 122 C270 114 246 118 222 132 Z" fill="#4A4542" stroke-width="7.67"/>
+</g>
+
+
+<g id="goggles">
+<path d="M204 150 C240 136 300 132 344 146" fill="none" stroke-width="14"/>
+<path d="M204 150 C240 136 300 132 344 146" fill="none" stroke="#6B3F1E" stroke-width="12.27"/>
+<ellipse cx="238" cy="146" rx="20" ry="15" fill="#E9B83C" stroke-width="7.67"/><ellipse cx="238" cy="146" rx="11" ry="8" fill="#A9D6EE" stroke-width="4.60"/>
+<ellipse cx="300" cy="140" rx="18" ry="14" fill="#E9B83C" stroke-width="7.67"/><ellipse cx="300" cy="140" rx="10" ry="7" fill="#A9D6EE" stroke-width="4.60"/>
+<path d="M232 142 l5 -3 M295 137 l5 -3" stroke="#FFFFFF" stroke-width="4.60"/>
+<path d="M290 150 l-6 8 l6 4" fill="none" stroke-width="3.83"/>
+</g>
+<g id="ear-front-flopped">
+<path d="M226 138 C214 104 198 82 182 70 C162 74 136 92 120 122 C142 114 164 110 182 114 C196 128 206 144 214 158 Z" fill="#8E8A86" stroke-width="9.20"/>
+<path d="M136 112 C150 100 168 92 182 90" fill="none" stroke="#E9A9B0" stroke-width="9.20"/>
+<path d="M120 122 C126 106 134 96 142 90 C146 100 140 110 132 116 Z" fill="#4A4542" stroke-width="6.13"/>
+<g id="bandage" transform="rotate(-28 176 92)"><rect x="156" y="84" width="40" height="14" rx="4" fill="#F4ECD8" stroke-width="6.13"/><rect x="168" y="80" width="14" height="22" rx="3" fill="#F4ECD8" stroke-width="6.13"/><path d="M162 88h2M188 94h2" stroke-width="4.60"/></g>
+</g>
+
+<g id="muzzle">
+<path d="M232 292 C238 262 280 248 320 256 C354 263 372 290 366 320 C360 350 326 364 292 362 C256 360 226 332 232 292 Z" fill="#D9D2C5" stroke-width="9.20"/>
+<path d="M248 330 C262 350 290 358 318 354" fill="none" stroke="#B8AFA0" stroke-width="12.27"/>
+<ellipse cx="292" cy="282" rx="5" ry="11" transform="rotate(-25 292 282)" fill="#2A1E1A" stroke="none"/>
+<ellipse cx="344" cy="278" rx="4" ry="9" transform="rotate(25 344 278)" fill="#2A1E1A" stroke="none"/>
+</g>
+
+<g id="mouth-effort">
+<path d="M254 334 C284 320 324 320 356 330 L352 352 C322 342 288 344 260 358 Z" fill="#FFFFFF" stroke-width="7.67"/>
+<path d="M256 346 C286 336 320 334 354 342" fill="none" stroke-width="5.37"/>
+<path d="M274 330 V354 M292 327 V350 M310 326 V346 M328 327 V346 M342 330 V348" fill="none" stroke-width="4.60"/>
+<path d="M250 336 C244 344 244 354 250 362 M358 330 C364 338 364 348 358 356" fill="none" stroke-width="6.13"/>
+</g>
+
+<g id="eyes-effort">
+<path d="M214 194 L252 208 L216 222" fill="none" stroke-width="10.73"/>
+<path d="M336 186 L298 204 L334 216" fill="none" stroke-width="10.73"/>
+<path d="M226 186 l6 6 M240 184 l4 7 M318 178 l-4 8 M306 180 l-5 7" fill="none" stroke-width="4.60"/>
+<path d="M206 176 L262 196" fill="none" stroke-width="10"/>
+<path d="M288 192 L340 170" fill="none" stroke-width="10"/>
+<path d="M270 186 l2 14 M280 184 l-2 14" fill="none" stroke-width="5.37"/>
+</g>
+<g id="fx-sweat"><path d="M352 158 C360 170 362 180 352 184 C342 180 344 170 352 158 Z" fill="#A9D6EE" stroke-width="5.37"/><path d="M349 172 v6" stroke="#FFFFFF" stroke-width="4.60"/><path d="M196 188 C202.4 197.6 204.0 205.6 196 208.8 C188.0 205.6 189.6 197.6 196 188 Z" fill="#A9D6EE" stroke-width="5.37"/><path d="M193.6 199.2 v6" stroke="#FFFFFF" stroke-width="4.60"/></g></g>
+</svg>

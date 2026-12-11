@@ -1,0 +1,37 @@
+<svg data-line-norm="0.914" xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 768 602" width="768" height="602" role="img" aria-label="Baldo's red vintage combine harvester, side view, empty seat">
+<defs>
+<!-- gingham kept for alt outfit -->
+<pattern id="ging" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+<rect width="28" height="28" fill="#EFE3C8"/>
+<rect width="14" height="28" fill="#D7868B"/><rect width="28" height="14" fill="#D7868B"/>
+<rect width="14" height="14" fill="#A4232E"/>
+</pattern>
+</defs>
+<g id="veh-baldo-combine-side" stroke="#222222" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" cx="400" cy="494" rx="340" ry="14" fill="#222222" opacity=".2" stroke="none"/>
+<g id="auger" data-layer="signature"><path d="M300 150 L92 108" stroke="#222222" stroke-width="26"/><path d="M300 150 L92 108" stroke="#F0B06A" stroke-width="16"/><path d="M120 106 l-4 14 M170 116 l-4 14 M220 126 l-4 14" stroke-width="2.74"/><path d="M96 92 L70 96 L74 124 L98 122 Z" fill="#F0B06A" stroke-width="4.57"/></g>
+<g id="exhaust" data-layer="exhaust"><rect x="300" y="50" width="18" height="90" fill="#5A5551" stroke-width="4.57"/><rect x="296" y="42" width="26" height="12" fill="#3A3330" stroke-width="4.57"/></g>
+<path id="grain-tank" d="M252 180 L270 124 H462 L478 180 Z" fill="#C4434C" stroke-width="5.49"/>
+<path d="M282 140 H452" stroke="#A4232E" stroke-width="4.57"/>
+
+<path id="feeder" d="M560 250 L652 300 L652 412 L560 420 Z" fill="#7A1822" stroke-width="5.49"/>
+<g id="header" data-layer="signature"><rect x="600" y="340" width="150" height="80" fill="#A4232E" stroke-width="5.49"/><path d="M606 400 H744" stroke="#7A1822" stroke-width="5.49"/><path d="M750 340 L766 420 L750 420 Z" fill="#9AA3A8" stroke-width="4.57"/><path d="M600 420 H766" stroke-width="5.49"/><g fill="#9AA3A8" stroke-width="2.74"><path d="M604 420 l6 12 l6 -12 Z"/><path d="M620 420 l6 12 l6 -12 Z"/><path d="M636 420 l6 12 l6 -12 Z"/><path d="M652 420 l6 12 l6 -12 Z"/><path d="M668 420 l6 12 l6 -12 Z"/><path d="M684 420 l6 12 l6 -12 Z"/><path d="M700 420 l6 12 l6 -12 Z"/><path d="M716 420 l6 12 l6 -12 Z"/><path d="M732 420 l6 12 l6 -12 Z"/><path d="M748 420 l6 12 l6 -12 Z"/></g></g>
+<g id="reel" data-layer="signature"><path d="M640 300 L600 360 M720 300 L740 360" stroke="#9AA3A8" stroke-width="7.31"/><g class="lf-reel" style="transform-origin:680px 300px"><circle cx="680" cy="300" r="46" fill="none" stroke="#222222" stroke-width="4.57"/><g stroke="#C98A4E" stroke-width="5.49"><path d="M680 300 L726.0 300.0"/><path d="M680 300 L703.0 339.8"/><path d="M680 300 L657.0 339.8"/><path d="M680 300 L634.0 300.0"/><path d="M680 300 L657.0 260.2"/><path d="M680 300 L703.0 260.2"/></g><g fill="#F0B06A" stroke-width="3.66"><rect x="718.0" y="296.0" width="16" height="8" rx="2"/><rect x="695.0" y="335.8" width="16" height="8" rx="2"/><rect x="649.0" y="335.8" width="16" height="8" rx="2"/><rect x="626.0" y="296.0" width="16" height="8" rx="2"/><rect x="649.0" y="256.2" width="16" height="8" rx="2"/><rect x="695.0" y="256.2" width="16" height="8" rx="2"/></g></g><circle cx="680" cy="300" r="8" fill="#A4232E" stroke-width="3.66"/></g>
+<path id="body" d="M120 230 L170 180 H560 V420 H130 L120 400 Z" fill="#A4232E" stroke-width="5.49"/>
+<path d="M176 192 H552" stroke="#C4434C" stroke-width="5.49"/>
+<path d="M140 400 H552" stroke="#7A1822" stroke-width="12"/>
+<g id="dash"><rect x="470" y="150" width="130" height="44" rx="6" fill="#A4232E" stroke-width="5.49"/><path d="M480 160 H590" stroke="#C4434C" stroke-width="4.57"/><path d="M560 150 L586 112" stroke-width="6.40"/><ellipse cx="588" cy="110" rx="20" ry="7" fill="none" stroke-width="6.40"/></g>
+<rect id="patch" x="200" y="240" width="64" height="48" fill="#C4434C" stroke-width="3.66"/><g fill="#222222" stroke="none"><circle cx="206" cy="246" r="3"/><circle cx="258" cy="246" r="3"/><circle cx="206" cy="282" r="3"/><circle cx="258" cy="282" r="3"/></g>
+<path id="rust" d="M430 330 C440 322 456 328 452 342 C446 352 432 348 430 340 Z" fill="#8A5A34" stroke="none"/>
+<g id="vents" stroke-width="4.57"><path d="M300 250 H420 M300 270 H420 M300 290 H420" stroke="#7A1822"/></g>
+<g id="ladder" stroke="#9AA3A8" stroke-width="4.57"><path d="M468 196 V400 M488 196 V400"/><path d="M468 230 H488 M468 270 H488 M468 310 H488 M468 350 H488"/></g>
+<path d="M124 408 C140 430 160 424 176 440 C150 446 134 438 124 424 Z" fill="#E9B866" stroke-width="3.66"/>
+<g id="wheel-520" data-layer="wheel"><circle cx="520" cy="410" r="78" fill="#3A3330" stroke="#222222" stroke-width="5.49"/>
+<g class="lf-wheel" style="transform-origin:520px 410px"><circle cx="520" cy="410" r="72" fill="none" stroke="#222222" stroke-width="6.40" stroke-dasharray="8 8"/>
+<circle cx="520" cy="410" r="46.8" fill="#F0B06A" stroke="#222222" stroke-width="4.57"/><g stroke="#C98A4E" stroke-width="4.57"><path d="M520 410 L562.9 410.0"/><path d="M520 410 L541.4 447.2"/><path d="M520 410 L498.5 447.2"/><path d="M520 410 L477.1 410.0"/><path d="M520 410 L498.6 372.8"/><path d="M520 410 L541.5 372.8"/></g>
+<circle cx="520" cy="410" r="14.04" fill="#A4232E" stroke="#222222" stroke-width="3.66"/></g></g><g id="wheel-184" data-layer="wheel"><circle cx="184" cy="446" r="42" fill="#3A3330" stroke="#222222" stroke-width="5.49"/>
+<g class="lf-wheel" style="transform-origin:184px 446px"><circle cx="184" cy="446" r="36" fill="none" stroke="#222222" stroke-width="6.40" stroke-dasharray="8 8"/>
+<circle cx="184" cy="446" r="25.2" fill="#F0B06A" stroke="#222222" stroke-width="4.57"/><g stroke="#C98A4E" stroke-width="4.57"><path d="M184 446 L207.1 446.0"/><path d="M184 446 L195.5 466.0"/><path d="M184 446 L172.4 466.0"/><path d="M184 446 L160.9 446.0"/><path d="M184 446 L172.5 426.0"/><path d="M184 446 L195.6 426.0"/></g>
+<circle cx="184" cy="446" r="7.56" fill="#A4232E" stroke="#222222" stroke-width="3.66"/></g></g>
+<path d="M380 350 l14 -18 M392 362 l14 -18" stroke-width="2.29"/>
+</g></svg>

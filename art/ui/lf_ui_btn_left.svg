@@ -1,0 +1,5 @@
+<svg data-line-norm="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Control prompt: left">
+<g stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="6" y="8" width="52" height="52" rx="8" fill="#222222" stroke="none"/><rect x="2" y="2" width="52" height="52" rx="8" fill="#EFEBEA"/><rect x="8" y="8" width="40" height="36" rx="5" fill="#FFFFFF" stroke="none"/><path d="M36 16 L18 28 L36 40 Z" fill="#222222"/>
+</g>
+</svg>

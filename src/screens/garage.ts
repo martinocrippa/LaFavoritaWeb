@@ -1,0 +1,334 @@
+// Garage (spec §5.1 step 3, §11.7; Design's "Flusso 3" and "Schermata garage"): the players pick
+// their driver one after the other. Left/right changes driver (vehicle at 3/4 idling, driver standing
+// beside it), A confirms. The device that confirms becomes that player's controller in the race
+// (pad assignment): every next player has to use a device not taken yet. A pair can be taken once
+// per race (spec §6). Art of each driver loads when shown, to keep texture memory low on the Pi.
+// Vehicle and driver move by parts (INT-047): Design's groups and tracks in art/anim/lf_anim.json
+// (garage_vehicle_idle, garage_idle); the shadows stay on the ground. The exhaust puffs smoke and,
+// now and then, an engine word; the picked driver says their line (Character Book, D229).
+
+import { Container, Sprite, Text } from 'pixi.js';
+import { content } from '../core/content.ts';
+import type { NavPress, SourceId } from '../input/menu-nav.ts';
+import { CLIPS, type AnimEvent } from '../render/anim-tracks.ts';
+import { LOGICAL_WIDTH } from '../render/layout.ts';
+import { Rig } from '../render/rig.ts';
+import { rollTread } from '../render/textures.ts';
+import renderJson from '../../data/render.json' with { type: 'json' };
+import { FONT_BUBBLE, FONT_COMIC } from '../ui/fonts.ts';
+import { ArtSet, label, type Screen } from './kit.ts';
+
+const VEH = { x: 80, y: 110, w: 540 };
+const DRIVER = { x: 600, y: 170, w: 210 };
+const BUBBLE = { x: 700, y: 84, w: 250 };
+const VEHICLE_CLIP = CLIPS['garage_vehicle_idle'];
+const DRIVER_CLIP = CLIPS['garage_idle'];
+/** Seconds the picked driver's line stays in the bubble (INT-114(9): at least 2.5 s); after the first
+ *  second a confirm goes on at once. */
+const LINE_SECONDS = 2.5;
+
+interface Puff {
+  o: Sprite | Text;
+  t: number;
+  life: number;
+  x: number;
+  y: number;
+  dx: number;
+  rise: number;
+  s0: number;
+  s1: number;
+  fade: boolean;
+  pop: number;
+}
+
+export interface PlayerPick {
+  character: string;
+  source: SourceId;
+}
+
+export class GarageScreen implements Screen {
+  readonly root = new Container();
+  private readonly art: ArtSet;
+  private readonly players: number;
+  private readonly picks: PlayerPick[] = [];
+  private readonly stage = new Container();
+  private readonly name: Text;
+  private readonly marker = new Container();
+  private readonly bubble: Container;
+  private readonly line: Text;
+  private readonly puffs = new Container();
+  private live: Puff[] = [];
+  /** Next time of each group of events (events with the same rhythm go off together). */
+  private timers = new Map<string, number>();
+  private index = 0;
+  private veh: Rig | null = null;
+  /** The same vehicle with the tread a phase further on: shown in turn, the wheels roll (D269). */
+  private rolls: Rig[] = [];
+  private driver: Rig | null = null;
+  private vehId = '';
+  private t = 0;
+  private slide = 0;
+  private bubbleT = 0;
+  private bubbleH = 0;
+  /** Seconds since the shown driver started talking (the bubble pops in after the slide). */
+  private sayT = -1;
+  private token = 0;
+  private readonly onDone: (picks: PlayerPick[]) => void;
+  private readonly onBack: () => void;
+
+  static async create(art: ArtSet, players: number, onDone: (picks: PlayerPick[]) => void, onBack: () => void): Promise<GarageScreen> {
+    await art.load([
+      ['lf_trk_garage_bg', LOGICAL_WIDTH, 1],
+      ['lf_ui_banner', 250],
+      ['lf_ui_bubble', 250],
+      ['lf_ui_btn_left', 30],
+      ['lf_ui_btn_right', 30],
+      ['lf_ui_btn_a', 30],
+      ...(VEHICLE_CLIP?.events ?? []).filter((e) => e.asset).map((e) => [e.asset!, 90] as [string, number]),
+      ...[1, 2, 3, 4].map((n) => [`lf_ui_player_p${n}`, 44] as [string, number]),
+    ]);
+    const g = new GarageScreen(art, players, onDone, onBack);
+    await g.show(0, 0);
+    return g;
+  }
+
+  private constructor(art: ArtSet, players: number, onDone: (picks: PlayerPick[]) => void, onBack: () => void) {
+    this.art = art;
+    this.players = players;
+    this.onDone = onDone;
+    this.onBack = onBack;
+    this.root.addChild(art.backdrop('lf_trk_garage_bg', 0, 0, LOGICAL_WIDTH));
+    this.root.addChild(this.stage);
+    const banner = art.sprite('lf_ui_banner', 20, 20, 250);
+    this.root.addChild(banner);
+    // Centre of the red board inside the drawing (x 4–384, y 4–154 of 400×170: the rest is its
+    // shadow), a little to the left for the italic slant (author 11/12).
+    this.name = label('', 20 + 250 * (194 / 400) - 3, 20 + banner.height * (79 / 170), { size: 44, stroke: '#222222', strokeWidth: 6, maxWidth: 210 });
+    this.root.addChild(this.name);
+    this.root.addChild(this.marker);
+    this.bubble = new Container();
+    const b = art.sprite('lf_ui_bubble', BUBBLE.x, BUBBLE.y, BUBBLE.w);
+    this.line = new Text({
+      text: '',
+      resolution: 2,
+      style: { fontFamily: FONT_BUBBLE, fontSize: 23, fill: '#222222', align: 'center', wordWrap: true, wordWrapWidth: BUBBLE.w * 0.8, lineHeight: 24 },
+    });
+    this.line.anchor.set(0.5);
+    // Centre of the bubble's body (INT-114(9)).
+    this.line.position.set(BUBBLE.x + BUBBLE.w / 2, BUBBLE.y + b.height * 0.424);
+    this.bubbleH = b.height;
+    this.bubble.addChild(b, this.line);
+    this.bubble.visible = false;
+    this.root.addChild(this.bubble);
+    this.root.addChild(art.sprite('lf_ui_btn_left', 330, 500, 30), art.sprite('lf_ui_btn_right', 362, 500, 30), art.sprite('lf_ui_btn_a', 500, 500, 30));
+    this.showMarker();
+  }
+
+  private taken(i: number): boolean {
+    const id = content.characters[i]?.id;
+    return this.picks.some((p) => p.character === id);
+  }
+
+  private showMarker(): void {
+    for (const c of this.marker.removeChildren()) c.destroy();
+    this.marker.addChild(this.art.sprite(`lf_ui_player_p${this.picks.length + 1}`, 282, 50, 44));
+  }
+
+  /** Shows driver i, sliding in from the side it comes from. */
+  private async show(i: number, dir: number): Promise<void> {
+    this.index = i;
+    const token = ++this.token;
+    const ch = content.characters[i];
+    if (!ch) return;
+    this.name.text = ch.name.toUpperCase();
+    if (this.name.width > 210) this.name.scale.set(210 / (this.name.width / this.name.scale.x));
+    else this.name.scale.set(1);
+    const veh = `lf_veh_${ch.subject}_3q`;
+    const stand = `lf_chr_${ch.subject}_stand`;
+    const phases = renderJson.drive.rollPhases;
+    const [v, d, ...rolls] = await Promise.all([
+      Rig.build(this.art.textures, veh, VEH.w, VEHICLE_CLIP?.tracks ?? [], 1),
+      Rig.build(this.art.textures, stand, DRIVER.w, DRIVER_CLIP?.tracks ?? [], 2),
+      ...Array.from({ length: phases - 1 }, (_, k) =>
+        Rig.build(this.art.textures, veh, VEH.w, VEHICLE_CLIP?.tracks ?? [], 1, (svg) => rollTread(svg, (k + 1) / phases)),
+      ),
+    ]);
+    if (token !== this.token) {
+      for (const r of [v, d, ...rolls]) r.destroy();
+      return;
+    }
+    this.veh?.destroy();
+    for (const r of this.rolls) r.destroy();
+    this.rolls = rolls;
+    this.driver?.destroy();
+    this.stage.removeChildren();
+    for (const p of this.live) p.o.destroy();
+    this.live = [];
+    this.veh = v;
+    this.driver = d;
+    this.vehId = veh;
+    v.root.position.set(VEH.x, VEH.y);
+    for (const r of rolls) {
+      r.root.position.set(VEH.x, VEH.y);
+      r.root.visible = false;
+    }
+    d.root.position.set(DRIVER.x, DRIVER.y);
+    this.stage.addChild(v.root, ...rolls.map((r) => r.root), d.root, this.puffs);
+    this.slide = dir;
+    // Every driver talks while shown (author 11/12: the animals' bubbles were missing).
+    this.say(ch.lines.garage);
+    this.sayT = 0;
+  }
+
+  /** Puts a line in the bubble; long lines shrink to stay inside. */
+  private say(text: string): void {
+    this.line.scale.set(1);
+    this.line.text = text;
+    const fit = Math.min(1, (this.bubbleH * 0.62) / this.line.height, (BUBBLE.w * 0.8) / this.line.width);
+    this.line.scale.set(fit);
+  }
+
+  /** Smoke puffs and engine words at the exhaust (garage_vehicle_idle events). */
+  private stepPuffs(dt: number): void {
+    const clip = VEHICLE_CLIP;
+    const anchors = clip?.anchors?.[this.vehId];
+    if (clip?.events && anchors && this.veh) {
+      const groups = new Map<string, AnimEvent[]>();
+      for (const e of clip.events) {
+        const key = `${e.every}/${e.jitter ?? 0}`;
+        groups.set(key, [...(groups.get(key) ?? []), e]);
+      }
+      for (const [key, evs] of groups) {
+        const first = evs[0]!;
+        const next = this.timers.get(key) ?? this.t + first.every * Math.random();
+        if (this.t >= next) {
+          for (const e of evs) this.spawn(e, anchors);
+          this.timers.set(key, this.t + first.every + (Math.random() * 2 - 1) * (first.jitter ?? 0));
+        } else this.timers.set(key, next);
+      }
+    }
+    this.live = this.live.filter((p) => {
+      p.t += dt;
+      const k = p.t / p.life;
+      if (k >= 1) {
+        p.o.destroy();
+        return false;
+      }
+      const grow = p.pop > 0 ? Math.min(1, p.t / p.pop) : 1;
+      const s = (p.s0 + (p.s1 - p.s0) * k) * grow;
+      p.o.scale.set(p.o instanceof Text ? s : s / p.o.texture.width);
+      p.o.position.set(p.x + p.dx * k, p.y - p.rise * k);
+      p.o.alpha = p.fade ? 1 - k * k : 1;
+      return true;
+    });
+  }
+
+  private spawn(e: AnimEvent, anchors: Record<string, number[]>): void {
+    const a = anchors[e.at];
+    if (!a || !this.veh) return;
+    const x = VEH.x + (a[0] ?? 0) * VEH.w;
+    const y = VEH.y + (a[1] ?? 0) * this.veh.heightAt(VEH.w);
+    const between = (r: number[] | undefined) => (r ? (r[0] ?? 0) + Math.random() * ((r[1] ?? 0) - (r[0] ?? 0)) : 0);
+    if (e.type === 'fx' && e.asset) {
+      const o = this.art.sprite(e.asset, 0, 0, 90);
+      o.anchor.set(0.5);
+      const size = Array.isArray(e.size) ? e.size : [e.size ?? 40, e.size ?? 40];
+      this.puffs.addChild(o);
+      this.live.push({ o, t: 0, life: e.life, x, y, dx: between(e.drift), rise: e.rise ?? 0, s0: size[0] ?? 40, s1: size[1] ?? 40, fade: !!e.fade, pop: 0 });
+    } else if (e.type === 'text') {
+      const words = VEHICLE_CLIP?.sounds?.[this.vehId] ?? VEHICLE_CLIP?.sounds?.['default'] ?? [];
+      const word = words[Math.floor(Math.random() * words.length)];
+      if (!word) return;
+      const o = new Text({
+        text: word,
+        resolution: 2,
+        style: { fontFamily: FONT_COMIC, fontSize: typeof e.size === 'number' ? e.size : 26, fill: e.color ?? '#EFEBEA', stroke: { color: e.stroke ?? '#222222', width: 5, join: 'round' } },
+      });
+      o.anchor.set(0.5);
+      o.angle = between(e.rot);
+      this.puffs.addChild(o);
+      const off = e.offset ?? [0, 0];
+      this.live.push({ o, t: 0, life: e.life, x: x + (off[0] ?? 0), y: y + (off[1] ?? 0), dx: 0, rise: 8, s0: 1, s1: 1.08, fade: !!e.fade, pop: e.pop ?? 0 });
+    }
+  }
+
+  private step(dir: 1 | -1): void {
+    const n = content.characters.length;
+    for (let k = 1; k <= n; k++) {
+      const j = (this.index + dir * k + n * n) % n;
+      if (!this.taken(j)) {
+        void this.show(j, dir);
+        return;
+      }
+    }
+  }
+
+  update(dt: number, presses: NavPress[]): void {
+    this.t += dt;
+    // Idle: the engine shakes the vehicle, the driver breathes; a new driver slides in.
+    this.slide *= Math.max(0, 1 - dt * 10);
+    this.stage.x = this.slide * 120;
+    this.veh?.update(dt);
+    // The wheels turn slowly, as if the engine pushed them on rollers.
+    const phase = Math.floor(this.t * renderJson.drive.garageRollHz) % (this.rolls.length + 1);
+    if (this.veh) this.veh.root.visible = phase === 0;
+    this.rolls.forEach((r, k) => {
+      r.update(dt);
+      r.root.visible = phase === k + 1;
+    });
+    this.driver?.update(dt);
+    this.stepPuffs(dt);
+    if (this.sayT >= 0) {
+      this.sayT += dt;
+      const k = Math.min(1, Math.max(0, (this.sayT - 0.25) / 0.15));
+      this.bubble.visible = k > 0;
+      const pop = k * (1 + 0.15 * Math.sin(k * Math.PI));
+      this.bubble.pivot.set(BUBBLE.x + BUBBLE.w * 0.2, BUBBLE.y + this.bubbleH);
+      this.bubble.position.copyFrom(this.bubble.pivot);
+      this.bubble.scale.set(pop);
+    }
+
+    if (this.bubbleT > 0) {
+      this.bubbleT -= dt;
+      this.bubble.visible = true;
+      if (LINE_SECONDS - this.bubbleT > 1 && presses.some((p) => p.nav === 'confirm')) this.bubbleT = 0;
+      if (this.bubbleT > 0) return;
+      if (this.picks.length === this.players) return this.onDone(this.picks.slice());
+      this.showMarker();
+      if (this.taken(this.index)) this.step(1);
+      return;
+    }
+    const used = new Set(this.picks.map((p) => p.source));
+    for (const p of presses) {
+      // Back works from any device: the previous player can take their choice back.
+      if (p.nav === 'back') {
+        if (this.picks.length === 0) return this.onBack();
+        this.picks.pop();
+        this.showMarker();
+        return;
+      }
+      if (used.has(p.source)) continue;
+      if (p.nav === 'left') this.step(-1);
+      else if (p.nav === 'right') this.step(1);
+      else if (p.nav === 'confirm' && this.veh) {
+        const ch = content.characters[this.index]!;
+        this.picks.push({ character: ch.id, source: p.source });
+        // Picked: the driver says the line again, with a pop.
+        this.say(ch.lines.garage);
+        this.sayT = 0.25;
+        this.bubbleT = LINE_SECONDS;
+        return;
+      }
+    }
+  }
+
+  destroy(): void {
+    this.token++;
+    this.veh?.destroy();
+    for (const r of this.rolls) r.destroy();
+    this.rolls = [];
+    this.driver?.destroy();
+    this.veh = this.driver = null;
+    this.root.destroy({ children: true });
+  }
+}

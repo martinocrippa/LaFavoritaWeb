@@ -1,0 +1,1560 @@
+{
+ "$note": "T08 Piani di Artavaggio, giornata limpida d'inverno (D314). Fatto da tools/tracks/make_t08.py: si cambia lo script, non questo file. Giro di Design (INT-107): partenza alla funivia, rettilineo coi banchi di neve, discesa a curve tra gli abeti, lungo lo skilift, rifugio con pupazzo, slittino e sci, salita con le staccionate, curvone verso le Grigne, arrivo. Fondo di neve: poca aderenza.",
+ "id": "T08",
+ "segmentLength": 200,
+ "roadHalfWidth": 2000,
+ "rumbleLength": 3,
+ "laps": 3,
+ "surface": "snow",
+ "verge": "snow",
+ "sections": [
+  {
+   "enter": 25,
+   "hold": 30,
+   "leave": 25,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 20,
+   "hold": 50,
+   "leave": 20,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 25,
+   "leave": 25,
+   "curve": 4,
+   "height": -20
+  },
+  {
+   "enter": 25,
+   "hold": 25,
+   "leave": 25,
+   "curve": -4,
+   "height": -15
+  },
+  {
+   "enter": 25,
+   "hold": 25,
+   "leave": 25,
+   "curve": 3,
+   "height": -10
+  },
+  {
+   "enter": 20,
+   "hold": 60,
+   "leave": 20,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 30,
+   "leave": 25,
+   "curve": -2,
+   "height": 0
+  },
+  {
+   "enter": 25,
+   "hold": 40,
+   "leave": 25,
+   "curve": 0,
+   "height": 30
+  },
+  {
+   "enter": 30,
+   "hold": 70,
+   "leave": 30,
+   "curve": -5,
+   "height": 10
+  },
+  {
+   "enter": 25,
+   "hold": 40,
+   "leave": 25,
+   "curve": 3,
+   "height": 5
+  },
+  {
+   "enter": 25,
+   "hold": 40,
+   "leave": 25,
+   "curve": 0,
+   "height": "close"
+  }
+ ],
+ "startSegments": [
+  0
+ ],
+ "palette": {
+  "light": {
+   "road": "#C9D4E0",
+   "grass": "#F7FAFD",
+   "rumble": "#E8742C",
+   "lane": "#9FB0C4"
+  },
+  "dark": {
+   "road": "#BAC6D4",
+   "grass": "#E8EFF7",
+   "rumble": "#F7FAFD",
+   "lane": null
+  },
+  "start": {
+   "road": "#F7FAFD",
+   "grass": "#F7FAFD",
+   "rumble": "#222222",
+   "lane": null
+  },
+  "sky": [
+   "#3E6FB4",
+   "#93B5DC",
+   "#E2ECF5"
+  ],
+  "ground": "#EEF3F8"
+ },
+ "backgrounds": {
+  "far": "lf_trk_t08_bg_far",
+  "mid": "lf_trk_t08_bg_mid",
+  "near": "lf_trk_t08_bg_near",
+  "sky": "lf_trk_t08_sky"
+ },
+ "solidProps": [
+  "lf_prop_fir_snow",
+  "lf_prop_rifugio_snow",
+  "lf_prop_skilift_pylon"
+ ],
+ "props": [
+  {
+   "segment": 12,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.09,
+   "height": 3800
+  },
+  {
+   "segment": 23,
+   "asset": "lf_prop_fir_snow",
+   "offset": -3.33,
+   "height": 3800
+  },
+  {
+   "segment": 34,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.31,
+   "height": 3800
+  },
+  {
+   "segment": 45,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.99,
+   "height": 3800
+  },
+  {
+   "segment": 56,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.39,
+   "height": 3800
+  },
+  {
+   "segment": 67,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.82,
+   "height": 3800
+  },
+  {
+   "segment": 84,
+   "asset": "lf_prop_signpost_snow",
+   "offset": 1.7,
+   "height": 1500
+  },
+  {
+   "segment": 88,
+   "asset": "lf_prop_snowbank",
+   "offset": 1.5,
+   "height": 700
+  },
+  {
+   "segment": 94,
+   "asset": "lf_prop_snowbank",
+   "offset": -1.5,
+   "height": 700
+  },
+  {
+   "segment": 100,
+   "asset": "lf_prop_snowbank",
+   "offset": 1.5,
+   "height": 700
+  },
+  {
+   "segment": 106,
+   "asset": "lf_prop_snowbank",
+   "offset": -1.5,
+   "height": 700
+  },
+  {
+   "segment": 112,
+   "asset": "lf_prop_snowbank",
+   "offset": 1.5,
+   "height": 700
+  },
+  {
+   "segment": 118,
+   "asset": "lf_prop_snowbank",
+   "offset": -1.5,
+   "height": 700
+  },
+  {
+   "segment": 124,
+   "asset": "lf_prop_snowbank",
+   "offset": 1.5,
+   "height": 700
+  },
+  {
+   "segment": 130,
+   "asset": "lf_prop_snowbank",
+   "offset": -1.5,
+   "height": 700
+  },
+  {
+   "segment": 136,
+   "asset": "lf_prop_snowbank",
+   "offset": 1.5,
+   "height": 700
+  },
+  {
+   "segment": 142,
+   "asset": "lf_prop_snowbank",
+   "offset": -1.5,
+   "height": 700
+  },
+  {
+   "segment": 148,
+   "asset": "lf_prop_snowbank",
+   "offset": 1.5,
+   "height": 700
+  },
+  {
+   "segment": 154,
+   "asset": "lf_prop_snowbank",
+   "offset": -1.5,
+   "height": 700
+  },
+  {
+   "segment": 166,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.21,
+   "height": 3800
+  },
+  {
+   "segment": 175,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.13,
+   "height": 3800
+  },
+  {
+   "segment": 176,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.38,
+   "height": 3800
+  },
+  {
+   "segment": 178,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.45,
+   "height": 3800
+  },
+  {
+   "segment": 179,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.2,
+   "height": 3800
+  },
+  {
+   "segment": 181,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.64,
+   "height": 3800
+  },
+  {
+   "segment": 182,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.01,
+   "height": 3800
+  },
+  {
+   "segment": 184,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.12,
+   "height": 3800
+  },
+  {
+   "segment": 185,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.24,
+   "height": 3800
+  },
+  {
+   "segment": 187,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.02,
+   "height": 3800
+  },
+  {
+   "segment": 188,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.28,
+   "height": 3800
+  },
+  {
+   "segment": 190,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.5,
+   "height": 3800
+  },
+  {
+   "segment": 191,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.81,
+   "height": 3800
+  },
+  {
+   "segment": 193,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.86,
+   "height": 3800
+  },
+  {
+   "segment": 194,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.49,
+   "height": 3800
+  },
+  {
+   "segment": 196,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.84,
+   "height": 3800
+  },
+  {
+   "segment": 197,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.89,
+   "height": 3800
+  },
+  {
+   "segment": 199,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.65,
+   "height": 3800
+  },
+  {
+   "segment": 200,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.99,
+   "height": 3800
+  },
+  {
+   "segment": 202,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.05,
+   "height": 3800
+  },
+  {
+   "segment": 203,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.31,
+   "height": 3800
+  },
+  {
+   "segment": 205,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.87,
+   "height": 3800
+  },
+  {
+   "segment": 206,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.33,
+   "height": 3800
+  },
+  {
+   "segment": 208,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.67,
+   "height": 3800
+  },
+  {
+   "segment": 209,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.83,
+   "height": 3800
+  },
+  {
+   "segment": 211,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.46,
+   "height": 3800
+  },
+  {
+   "segment": 212,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.55,
+   "height": 3800
+  },
+  {
+   "segment": 214,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.44,
+   "height": 3800
+  },
+  {
+   "segment": 215,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.31,
+   "height": 3800
+  },
+  {
+   "segment": 217,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.26,
+   "height": 3800
+  },
+  {
+   "segment": 218,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.64,
+   "height": 3800
+  },
+  {
+   "segment": 220,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.49,
+   "height": 3800
+  },
+  {
+   "segment": 221,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.51,
+   "height": 3800
+  },
+  {
+   "segment": 223,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.24,
+   "height": 3800
+  },
+  {
+   "segment": 224,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.81,
+   "height": 3800
+  },
+  {
+   "segment": 226,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.01,
+   "height": 3800
+  },
+  {
+   "segment": 227,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.62,
+   "height": 3800
+  },
+  {
+   "segment": 229,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.49,
+   "height": 3800
+  },
+  {
+   "segment": 230,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.36,
+   "height": 3800
+  },
+  {
+   "segment": 232,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.62,
+   "height": 3800
+  },
+  {
+   "segment": 233,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.66,
+   "height": 3800
+  },
+  {
+   "segment": 235,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.26,
+   "height": 3800
+  },
+  {
+   "segment": 236,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.64,
+   "height": 3800
+  },
+  {
+   "segment": 238,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.9,
+   "height": 3800
+  },
+  {
+   "segment": 239,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.26,
+   "height": 3800
+  },
+  {
+   "segment": 241,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.17,
+   "height": 3800
+  },
+  {
+   "segment": 242,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.33,
+   "height": 3800
+  },
+  {
+   "segment": 244,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.92,
+   "height": 3800
+  },
+  {
+   "segment": 245,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.29,
+   "height": 3800
+  },
+  {
+   "segment": 247,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.18,
+   "height": 3800
+  },
+  {
+   "segment": 248,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.97,
+   "height": 3800
+  },
+  {
+   "segment": 250,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.26,
+   "height": 3800
+  },
+  {
+   "segment": 251,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.38,
+   "height": 3800
+  },
+  {
+   "segment": 253,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.31,
+   "height": 3800
+  },
+  {
+   "segment": 254,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.81,
+   "height": 3800
+  },
+  {
+   "segment": 256,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.29,
+   "height": 3800
+  },
+  {
+   "segment": 257,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.62,
+   "height": 3800
+  },
+  {
+   "segment": 259,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.23,
+   "height": 3800
+  },
+  {
+   "segment": 260,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.22,
+   "height": 3800
+  },
+  {
+   "segment": 262,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.46,
+   "height": 3800
+  },
+  {
+   "segment": 263,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.9,
+   "height": 3800
+  },
+  {
+   "segment": 265,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.08,
+   "height": 3800
+  },
+  {
+   "segment": 266,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.51,
+   "height": 3800
+  },
+  {
+   "segment": 268,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.41,
+   "height": 3800
+  },
+  {
+   "segment": 269,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.34,
+   "height": 3800
+  },
+  {
+   "segment": 271,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.55,
+   "height": 3800
+  },
+  {
+   "segment": 272,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.68,
+   "height": 3800
+  },
+  {
+   "segment": 274,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.35,
+   "height": 3800
+  },
+  {
+   "segment": 275,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.13,
+   "height": 3800
+  },
+  {
+   "segment": 277,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.54,
+   "height": 3800
+  },
+  {
+   "segment": 278,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.28,
+   "height": 3800
+  },
+  {
+   "segment": 280,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.2,
+   "height": 3800
+  },
+  {
+   "segment": 281,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.08,
+   "height": 3800
+  },
+  {
+   "segment": 283,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.23,
+   "height": 3800
+  },
+  {
+   "segment": 284,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.69,
+   "height": 3800
+  },
+  {
+   "segment": 286,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.53,
+   "height": 3800
+  },
+  {
+   "segment": 287,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.12,
+   "height": 3800
+  },
+  {
+   "segment": 289,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.17,
+   "height": 3800
+  },
+  {
+   "segment": 290,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.95,
+   "height": 3800
+  },
+  {
+   "segment": 292,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.98,
+   "height": 3800
+  },
+  {
+   "segment": 293,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.91,
+   "height": 3800
+  },
+  {
+   "segment": 295,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.56,
+   "height": 3800
+  },
+  {
+   "segment": 296,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.47,
+   "height": 3800
+  },
+  {
+   "segment": 298,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.96,
+   "height": 3800
+  },
+  {
+   "segment": 299,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.86,
+   "height": 3800
+  },
+  {
+   "segment": 301,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.46,
+   "height": 3800
+  },
+  {
+   "segment": 302,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.31,
+   "height": 3800
+  },
+  {
+   "segment": 304,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.43,
+   "height": 3800
+  },
+  {
+   "segment": 305,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.92,
+   "height": 3800
+  },
+  {
+   "segment": 307,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.02,
+   "height": 3800
+  },
+  {
+   "segment": 308,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.7,
+   "height": 3800
+  },
+  {
+   "segment": 310,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.8,
+   "height": 3800
+  },
+  {
+   "segment": 311,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.32,
+   "height": 3800
+  },
+  {
+   "segment": 313,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.82,
+   "height": 3800
+  },
+  {
+   "segment": 314,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.89,
+   "height": 3800
+  },
+  {
+   "segment": 316,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.88,
+   "height": 3800
+  },
+  {
+   "segment": 317,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.26,
+   "height": 3800
+  },
+  {
+   "segment": 319,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.34,
+   "height": 3800
+  },
+  {
+   "segment": 320,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.96,
+   "height": 3800
+  },
+  {
+   "segment": 322,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.36,
+   "height": 3800
+  },
+  {
+   "segment": 323,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.44,
+   "height": 3800
+  },
+  {
+   "segment": 325,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.61,
+   "height": 3800
+  },
+  {
+   "segment": 326,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.39,
+   "height": 3800
+  },
+  {
+   "segment": 328,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.93,
+   "height": 3800
+  },
+  {
+   "segment": 329,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.24,
+   "height": 3800
+  },
+  {
+   "segment": 331,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.67,
+   "height": 3800
+  },
+  {
+   "segment": 332,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.14,
+   "height": 3800
+  },
+  {
+   "segment": 334,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.35,
+   "height": 3800
+  },
+  {
+   "segment": 335,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.09,
+   "height": 3800
+  },
+  {
+   "segment": 337,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.82,
+   "height": 3800
+  },
+  {
+   "segment": 338,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.26,
+   "height": 3800
+  },
+  {
+   "segment": 340,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.99,
+   "height": 3800
+  },
+  {
+   "segment": 341,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.69,
+   "height": 3800
+  },
+  {
+   "segment": 343,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.23,
+   "height": 3800
+  },
+  {
+   "segment": 344,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.61,
+   "height": 3800
+  },
+  {
+   "segment": 346,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.53,
+   "height": 3800
+  },
+  {
+   "segment": 347,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.12,
+   "height": 3800
+  },
+  {
+   "segment": 349,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.12,
+   "height": 3800
+  },
+  {
+   "segment": 350,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.95,
+   "height": 3800
+  },
+  {
+   "segment": 352,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.9,
+   "height": 3800
+  },
+  {
+   "segment": 353,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.53,
+   "height": 3800
+  },
+  {
+   "segment": 355,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.84,
+   "height": 3800
+  },
+  {
+   "segment": 356,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.04,
+   "height": 3800
+  },
+  {
+   "segment": 358,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.16,
+   "height": 3800
+  },
+  {
+   "segment": 359,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.44,
+   "height": 3800
+  },
+  {
+   "segment": 361,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.07,
+   "height": 3800
+  },
+  {
+   "segment": 362,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.82,
+   "height": 3800
+  },
+  {
+   "segment": 364,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.03,
+   "height": 3800
+  },
+  {
+   "segment": 365,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.34,
+   "height": 3800
+  },
+  {
+   "segment": 367,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.53,
+   "height": 3800
+  },
+  {
+   "segment": 368,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.97,
+   "height": 3800
+  },
+  {
+   "segment": 370,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.23,
+   "height": 3800
+  },
+  {
+   "segment": 371,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.99,
+   "height": 3800
+  },
+  {
+   "segment": 373,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.17,
+   "height": 3800
+  },
+  {
+   "segment": 374,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.83,
+   "height": 3800
+  },
+  {
+   "segment": 376,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.55,
+   "height": 3800
+  },
+  {
+   "segment": 377,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.27,
+   "height": 3800
+  },
+  {
+   "segment": 379,
+   "asset": "lf_prop_fir_snow",
+   "offset": -1.96,
+   "height": 3800
+  },
+  {
+   "segment": 380,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.16,
+   "height": 3800
+  },
+  {
+   "segment": 382,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.02,
+   "height": 3800
+  },
+  {
+   "segment": 383,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.58,
+   "height": 3800
+  },
+  {
+   "segment": 385,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.04,
+   "height": 3800
+  },
+  {
+   "segment": 386,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.81,
+   "height": 3800
+  },
+  {
+   "segment": 388,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.04,
+   "height": 3800
+  },
+  {
+   "segment": 389,
+   "asset": "lf_prop_fir_snow",
+   "offset": 1.86,
+   "height": 3800
+  },
+  {
+   "segment": 401,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 413,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 425,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 437,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 449,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 461,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 473,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 485,
+   "asset": "lf_prop_skilift_pylon",
+   "offset": 2.0,
+   "height": 4400
+  },
+  {
+   "segment": 496,
+   "asset": "lf_prop_fir_snow",
+   "offset": -3.25,
+   "height": 3800
+  },
+  {
+   "segment": 507,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.46,
+   "height": 3800
+  },
+  {
+   "segment": 518,
+   "asset": "lf_prop_fir_snow",
+   "offset": -3.37,
+   "height": 3800
+  },
+  {
+   "segment": 525,
+   "asset": "lf_prop_snowman",
+   "offset": -1.6,
+   "height": 1300
+  },
+  {
+   "segment": 530,
+   "asset": "lf_prop_rifugio_snow",
+   "offset": -2.6,
+   "height": 3600
+  },
+  {
+   "segment": 533,
+   "asset": "lf_prop_ski_rack",
+   "offset": -1.7,
+   "height": 1300
+  },
+  {
+   "segment": 537,
+   "asset": "lf_prop_sled",
+   "offset": -1.5,
+   "height": 500
+  },
+  {
+   "segment": 551,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.14,
+   "height": 3800
+  },
+  {
+   "segment": 562,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.24,
+   "height": 3800
+  },
+  {
+   "segment": 573,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.93,
+   "height": 3800
+  },
+  {
+   "segment": 585,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 586,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 593,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 594,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 601,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 602,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 609,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 610,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 617,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 618,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 625,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 626,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 633,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 634,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 641,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 642,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 649,
+   "asset": "lf_prop_snow_fence",
+   "offset": -1.6,
+   "height": 800
+  },
+  {
+   "segment": 650,
+   "asset": "lf_prop_snow_fence",
+   "offset": 1.6,
+   "height": 800,
+   "mirrorRight": true
+  },
+  {
+   "segment": 661,
+   "asset": "lf_prop_fir_snow",
+   "offset": -3.26,
+   "height": 3800
+  },
+  {
+   "segment": 675,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.99,
+   "height": 3800
+  },
+  {
+   "segment": 685,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.69,
+   "height": 3800
+  },
+  {
+   "segment": 695,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.23,
+   "height": 3800
+  },
+  {
+   "segment": 705,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.09,
+   "height": 3800
+  },
+  {
+   "segment": 715,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.67,
+   "height": 3800
+  },
+  {
+   "segment": 725,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.61,
+   "height": 3800
+  },
+  {
+   "segment": 735,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.74,
+   "height": 3800
+  },
+  {
+   "segment": 745,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.26,
+   "height": 3800
+  },
+  {
+   "segment": 755,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.07,
+   "height": 3800
+  },
+  {
+   "segment": 765,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.74,
+   "height": 3800
+  },
+  {
+   "segment": 775,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.57,
+   "height": 3800
+  },
+  {
+   "segment": 793,
+   "asset": "lf_prop_fir_snow",
+   "offset": 3.1,
+   "height": 3800
+  },
+  {
+   "segment": 804,
+   "asset": "lf_prop_fir_snow",
+   "offset": -3.03,
+   "height": 3800
+  },
+  {
+   "segment": 815,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.86,
+   "height": 3800
+  },
+  {
+   "segment": 826,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.52,
+   "height": 3800
+  },
+  {
+   "segment": 837,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.84,
+   "height": 3800
+  },
+  {
+   "segment": 848,
+   "asset": "lf_prop_fir_snow",
+   "offset": -3.04,
+   "height": 3800
+  },
+  {
+   "segment": 859,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.78,
+   "height": 3800
+  },
+  {
+   "segment": 870,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.87,
+   "height": 3800
+  },
+  {
+   "segment": 881,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.63,
+   "height": 3800
+  },
+  {
+   "segment": 892,
+   "asset": "lf_prop_fir_snow",
+   "offset": -3.3,
+   "height": 3800
+  },
+  {
+   "segment": 903,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.7,
+   "height": 3800
+  },
+  {
+   "segment": 914,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.78,
+   "height": 3800
+  },
+  {
+   "segment": 925,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.35,
+   "height": 3800
+  },
+  {
+   "segment": 936,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.48,
+   "height": 3800
+  },
+  {
+   "segment": 947,
+   "asset": "lf_prop_fir_snow",
+   "offset": 2.37,
+   "height": 3800
+  },
+  {
+   "segment": 958,
+   "asset": "lf_prop_fir_snow",
+   "offset": -2.31,
+   "height": 3800
+  }
+ ],
+ "pickups": [
+  {
+   "segment": 60,
+   "offset": -0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 150,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 260,
+   "offset": 0.0,
+   "kind": "fuel"
+  },
+  {
+   "segment": 380,
+   "offset": -0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 470,
+   "offset": 0.4,
+   "kind": "repair"
+  },
+  {
+   "segment": 560,
+   "offset": 0.0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 650,
+   "offset": -0.4,
+   "kind": "fuel"
+  },
+  {
+   "segment": 760,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 850,
+   "offset": -0.3,
+   "kind": "weapon"
+  },
+  {
+   "segment": 930,
+   "offset": 0.0,
+   "kind": "repair"
+  }
+ ]
+}

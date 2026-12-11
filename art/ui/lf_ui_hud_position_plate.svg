@@ -1,0 +1,5 @@
+<svg data-line-norm="1.440" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 162" width="192" height="162" role="img" aria-label="HUD race position plate; the number is drawn by the game">
+<g stroke="#222222" stroke-width="5.76" stroke-linejoin="round" stroke-linecap="round">
+<rect x="9" y="9" width="180" height="150" rx="6" fill="#222222" stroke="none"/><rect x="4" y="4" width="180" height="150" rx="6" fill="#EFEBEA"/><rect x="16" y="16" width="156" height="126" rx="4" fill="none" stroke="#A4232E" stroke-width="8.64"/><circle cx="14" cy="14" r="4" fill="#9AA3A8" stroke-width="2.88"/><path d="M11.6 14 h4.8" stroke-width="2.16"/><circle cx="174" cy="14" r="4" fill="#9AA3A8" stroke-width="2.88"/><path d="M171.6 14 h4.8" stroke-width="2.16"/><circle cx="14" cy="144" r="4" fill="#9AA3A8" stroke-width="2.88"/><path d="M11.6 144 h4.8" stroke-width="2.16"/><circle cx="174" cy="144" r="4" fill="#9AA3A8" stroke-width="2.88"/><path d="M171.6 144 h4.8" stroke-width="2.16"/><path d="M40 136 L60 116 M120 136 L140 116" stroke="#CFC8BC" stroke-width="4.32"/>
+</g>
+</svg>

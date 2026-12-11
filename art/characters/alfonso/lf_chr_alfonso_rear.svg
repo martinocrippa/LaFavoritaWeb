@@ -1,0 +1,16 @@
+<svg data-line-norm="1.694" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Horse seen from behind, driver seat view">
+<g id="chr-horse-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<g id="body"><path id="jacket" d="M84 512 C88 440 132 400 196 388 L316 388 C380 400 424 440 428 512 Z" fill="#5E6B3A" stroke-width="10.16"/>
+<path d="M150 430 C170 470 176 500 174 512 M362 430 C342 470 336 500 338 512" fill="none" stroke="#4A552D" stroke-width="13.55"/>
+<g id="back-patch" transform="rotate(-4 256 462)"><rect x="200" y="424" width="112" height="76" rx="4" fill="#E8508A" stroke-width="8.47"/><path d="M216 438 l80 48 M296 438 l-80 48" stroke-width="10"/><path d="M200 424 h112 M200 500 h112" stroke="#EFE3C8" stroke-width="4.23" stroke-dasharray="5 5"/></g>
+<g id="drive-cloth"><path id="bandana-knot" d="M226 392 L256 420 L286 392 Z" fill="#A4232E" stroke-width="8.47"/><path d="M250 410 l-14 24 l10 2 M262 410 l14 24 l-10 2" fill="#A4232E" stroke-width="6.77"/></g>
+<path d="M120 460 l10 -14 M130 470 l10 -14 M380 450 l10 -14" fill="none" stroke-width="4.23"/></g>
+<path id="neck" d="M204 250 C200 320 182 360 164 396 L348 396 C330 360 312 320 308 250 Z" fill="#4A2E1F" stroke-width="10.16"/>
+<g id="ears"><path d="M196 150 C186 120 182 92 188 66 C210 80 224 110 228 140 Z" fill="#4A2E1F" stroke-width="10.16"/><path d="M316 150 C326 120 330 92 324 66 C302 80 288 110 284 140 Z" fill="#4A2E1F" stroke-width="10.16"/></g>
+<path id="head-back" d="M190 210 C186 160 214 130 256 130 C298 130 326 160 322 210 C320 240 330 262 322 284 C312 304 290 310 256 302 C222 310 200 304 190 284 C182 262 192 240 190 210 Z" fill="#4A2E1F" stroke-width="10.16"/><path d="M200 262 C206 280 214 290 226 294 M312 262 C306 280 298 290 286 294" fill="none" stroke="#33201A" stroke-width="10.16"/>
+
+<g id="drive-hair"><path id="mane" d="M246 150 C252 200 262 240 270 270 C290 300 318 330 336 380 C344 396 352 404 360 408 C330 410 312 396 300 378 C312 400 318 410 316 420 C296 408 282 388 276 364 C264 330 248 300 240 260 C234 220 236 180 246 150 Z" fill="#1C1412" stroke-width="8.47"/>
+<path d="M252 190 C256 240 268 280 290 310 M264 270 C280 300 304 330 326 380" fill="none" stroke="#4A3A33" stroke-width="5.08"/></g>
+<g id="drive-hat"><g id="cap-coppola-back"><path d="M188 150 C190 114 230 98 256 98 C284 98 324 114 324 150 C300 140 212 140 188 150 Z" fill="#6B5B4B" stroke-width="8.47"/><path d="M210 128 l4 14 M236 116 l2 14 M262 114 l0 14 M290 118 l-2 14 M312 128 l-4 12" stroke="#4A3F34" stroke-width="5.08"/><circle cx="256" cy="100" r="4" fill="#4A3F34" stroke-width="4.23"/></g></g>
+<path d="M300 240 l9 -13 M306 260 l9 -13" fill="none" stroke="#7A5038" stroke-width="4.23"/>
+</g></svg>

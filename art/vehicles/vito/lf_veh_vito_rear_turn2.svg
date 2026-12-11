@@ -1,0 +1,16 @@
+<svg data-line-norm="1.219" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Vito's classic tractor from behind">
+<g id="veh-vito-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="492" rx="232" ry="14" fill="#2A1E1A" opacity=".2" stroke="none"/>
+<g id="body-wrap" data-layer="body" transform="translate(0 -8) rotate(-6 256 488)">
+<g id="wheel-rear-left" data-layer="wheel"><rect x="33" y="308" width="126" height="184" rx="32" fill="#3A3330" stroke-width="7.31"/><path d="M33 331 h126 M33 354 h126 M33 377 h126 M33 400 h126 M33 423 h126 M33 446 h126 M33 469 h126 " stroke="#222222" stroke-width="4.88"/></g><g id="wheel-rear-right" data-layer="wheel"><rect x="353" y="308" width="126" height="184" rx="32" fill="#3A3330" stroke-width="7.31"/><path d="M353 331 h126 M353 354 h126 M353 377 h126 M353 400 h126 M353 423 h126 M353 446 h126 M353 469 h126 " stroke="#222222" stroke-width="4.88"/></g>
+<g id="exhaust" data-layer="exhaust"><path d="M340 250 V110" stroke="#2A1E1A" stroke-width="22"/><path d="M340 250 V110" stroke="#C9D1D5" stroke-width="12"/><path d="M340 110 C340 94 362 90 370 100" fill="none" stroke="#2A1E1A" stroke-width="22"/><path d="M340 110 C340 94 362 90 370 100" fill="none" stroke="#C9D1D5" stroke-width="12"/></g>
+<path d="M50 330 C50 260 108 232 164 232 L164 330 Z" fill="#3F7A3A" stroke-width="7.31"/><path d="M462 330 C462 260 404 232 348 232 L348 330 Z" fill="#3F7A3A" stroke-width="7.31"/>
+<path d="M66 300 C76 270 108 250 150 248 M446 300 C436 270 404 250 362 248" fill="none" stroke="#5E9A54" stroke-width="7.31"/>
+<rect x="150" y="240" width="212" height="200" fill="#E2742A" stroke-width="7.31"/><path d="M362 250 L422 277 L422 432 L362 440 Z" fill="#A8521A" stroke-width="7.31"/>
+<path d="M160 252 H352" stroke="#F29A52" stroke-width="7.31"/><path d="M346 258 V430" stroke="#A8521A" stroke-width="12"/>
+<rect x="176" y="204" width="160" height="40" rx="10" fill="#6B4226" stroke-width="7.31"/><path d="M188 216 H324" stroke="#8A5A34" stroke-width="6.10"/>
+<rect x="216" y="300" width="80" height="56" rx="6" fill="#A8521A" stroke-width="6.10"/><circle cx="256" cy="328" r="12" fill="#3F7A3A" stroke-width="4.88"/>
+<rect x="154" y="404" width="20" height="16" fill="#E8508A" stroke-width="4.88"/><rect x="338" y="404" width="20" height="16" fill="#E8508A" stroke-width="4.88"/>
+<rect x="236" y="430" width="40" height="22" fill="#8E979C" stroke-width="6.10"/>
+<path d="M190 380 C198 372 214 376 212 388 C204 398 192 394 190 380 Z" fill="#8A5A34" stroke="none"/>
+</g></g></svg>

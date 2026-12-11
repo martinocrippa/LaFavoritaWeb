@@ -1,0 +1,50 @@
+{
+  "asset": "lf_prop_start_light",
+  "hangFrom": {
+    "asset": "lf_prop_finish_arch",
+    "point": [
+      600,
+      160
+    ],
+    "note": "punto del portale (1200×560) a cui appendere il semaforo: centro dello striscione, 20 px sopra il suo bordo basso, così le corde partono dallo striscione e il semaforo non sembra volare (D220); ancora del semaforo = (150, 0) in alto al centro"
+  },
+  "sequence": [
+    {
+      "t": 0,
+      "show": []
+    },
+    {
+      "t": 1,
+      "show": [
+        "lamp-1-red"
+      ],
+      "text": "3"
+    },
+    {
+      "t": 2,
+      "show": [
+        "lamp-1-red",
+        "lamp-2-red"
+      ],
+      "text": "2"
+    },
+    {
+      "t": 3,
+      "show": [
+        "lamp-1-red",
+        "lamp-2-red",
+        "lamp-3-red"
+      ],
+      "text": "1"
+    },
+    {
+      "t": 4,
+      "show": [
+        "lamps-green"
+      ],
+      "text": "FORSA!",
+      "go": true
+    }
+  ],
+  "note": "I gruppi lamp-N-red e lamps-green partono con opacity 0: il gioco li accende. Testi da lf_ui_titles.json → lf_ui_title_go."
+}

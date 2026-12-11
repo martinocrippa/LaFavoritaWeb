@@ -1,0 +1,16 @@
+<svg data-line-norm="1.219" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Abele's overpowered ride-on lawn mower from behind">
+<g id="veh-abele-rear" stroke="#2A1E1A" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" data-layer="shadow" cx="256" cy="492" rx="232" ry="14" fill="#2A1E1A" opacity=".2" stroke="none"/>
+<g id="body-wrap" data-layer="body" transform="translate(0 0) rotate(1.5 256 488)">
+<path d="M88 450 L424 450 L432 474 L80 474 Z" fill="#4A4644" stroke-width="7.31"/><path d="M84 474 l-24 10" stroke="#6FB04A" stroke-width="6.10"/><path d="M428 474 l24 10" stroke="#6FB04A" stroke-width="6.10"/><path d="M256 476 l0 16" stroke="#6FB04A" stroke-width="6.10"/>
+<g id="wheel-rear-left" data-layer="wheel"><rect x="67" y="328" width="103" height="156" rx="27" fill="#3A3330" stroke-width="7.31"/><path d="M67 348 h103 M67 367 h103 M67 386 h103 M67 406 h103 M67 426 h103 M67 445 h103 M67 464 h103 " stroke="#222222" stroke-width="4.88"/></g><g id="wheel-rear-right" data-layer="wheel"><rect x="343" y="328" width="103" height="156" rx="27" fill="#3A3330" stroke-width="7.31"/><path d="M343 348 h103 M343 367 h103 M343 386 h103 M343 406 h103 M343 426 h103 M343 445 h103 M343 464 h103 " stroke="#222222" stroke-width="4.88"/></g>
+<g id="exhaust" data-layer="exhaust"><path d="M164 320 V170 M348 320 V170" stroke="#2A1E1A" stroke-width="20"/><path d="M164 320 V170 M348 320 V170" stroke="#C9D1D5" stroke-width="10"/><path d="M156 166 H172 M340 166 H356" stroke-width="8.53"/></g>
+<path d="M66 352 C66 286 120 262 172 262 L172 352 Z" fill="#3E9A3A" stroke-width="7.31"/><path d="M446 352 C446 286 392 262 340 262 L340 352 Z" fill="#3E9A3A" stroke-width="7.31"/>
+<path d="M82 326 C90 298 120 280 162 278 M430 326 C422 298 392 280 350 278" fill="none" stroke="#F2C230" stroke-width="7.31"/>
+<rect x="172" y="262" width="168" height="180" fill="#3E9A3A" stroke-width="7.31"/><path d="M172 300 L157.0 306 L157.0 432 L172 440 Z" fill="#2A6E28" stroke-width="7.31"/>
+<path d="M182 302 H330" stroke="#7CCB5E" stroke-width="7.31"/><path d="M236 290 V442 M276 290 V442" stroke="#F2C230" stroke-width="10"/>
+<path d="M192 236 C192 222 202 214 216 214 L296 214 C310 214 320 222 320 236 L320 292 L192 292 Z" fill="#F2C230" stroke-width="7.31"/><path d="M204 232 H308" stroke="#FBE08A" stroke-width="7.31"/>
+<path d="M128 316 H384 L392 334 H120 Z" fill="#F2C230" stroke-width="7.31"/><path d="M150 334 V352 M362 334 V352" stroke-width="10"/>
+<rect x="184" y="404" width="22" height="16" fill="#E8503A" stroke-width="4.88"/><rect x="306" y="404" width="22" height="16" fill="#E8503A" stroke-width="4.88"/>
+<rect x="236" y="430" width="40" height="20" fill="#8E979C" stroke-width="6.10"/>
+</g></g></svg>

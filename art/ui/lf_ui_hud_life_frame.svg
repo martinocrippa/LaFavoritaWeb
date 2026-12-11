@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 56" width="400" height="56" role="img" aria-label="HUD life bar frame; the fill is drawn by the game">
+<g stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="9" y="9" width="392" height="44" rx="6" fill="#222222" stroke="none"/><rect x="4" y="4" width="392" height="44" rx="6" fill="#EFEBEA"/><rect x="14" y="13" width="372" height="26" rx="3" fill="#3A3330"/><path d="M18 16 H382" stroke="#5A5551" stroke-width="3"/><circle cx="10" cy="26" r="3" fill="#9AA3A8" stroke-width="2"/><path d="M8.2 26 h3.5999999999999996" stroke-width="1.5"/><circle cx="390" cy="26" r="3" fill="#9AA3A8" stroke-width="2"/><path d="M388.2 26 h3.5999999999999996" stroke-width="1.5"/>
+</g>
+</svg>

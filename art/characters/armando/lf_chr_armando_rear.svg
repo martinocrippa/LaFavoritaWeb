@@ -1,0 +1,18 @@
+<svg data-line-norm="1.433" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Armando seen from behind, driver seat view">
+<g id="chr-armando-rear" stroke="#2A1E1A" stroke-width="8.60" stroke-linejoin="round" stroke-linecap="round">
+<g id="body" data-layer="body"><path d="M60 512 C64 430 120 384 200 372 L312 372 C392 384 448 430 452 512 Z" fill="#5B7FA8"/>
+<path d="M392 400 C430 426 446 470 452 512 L404 512 C402 470 396 432 378 404 Z" fill="#3F5F86" stroke="none"/>
+<g id="drive-cloth"><path d="M190 372 C214 392 298 392 322 372 L316 400 C292 414 220 414 196 400 Z" fill="#D9D2C2" stroke-width="7.17"/></g>
+<path d="M256 410 V512" stroke="#3F5F86" stroke-width="7.17"/><path d="M120 470 L170 462 L176 500 L126 508 Z" fill="#C9A36B" stroke-width="5.73"/></g>
+<g id="head" data-layer="head">
+<g id="drive-hair"><path d="M150 300 C136 340 150 380 176 396 L190 360 Z M362 300 C376 340 362 380 336 396 L322 360 Z" fill="#B3ADA2" stroke-width="7.17"/></g>
+<path d="M158 250 C148 246 142 268 148 284 C154 298 168 298 170 288 Z M354 250 C364 246 370 268 364 284 C358 298 344 298 342 288 Z" fill="#EBC3A0" stroke-width="7.17"/>
+<path d="M218 326 L218 382 L294 382 L294 326 Z" fill="#EBC3A0" stroke-width="7.17"/>
+<path d="M164 240 C162 166 206 130 256 130 C306 130 350 166 348 240 C346 296 310 336 256 338 C202 336 166 296 164 240 Z" fill="#B3ADA2"/>
+<path d="M310 160 C336 190 344 240 334 276 C326 304 308 324 290 334 C318 300 328 230 310 160 Z" fill="#837D73" stroke="none"/>
+<path d="M170 250 L160 270 L176 266 L170 290 L188 280 L186 304 L204 290 L206 316 L222 300 L228 326 L244 306 L256 330 L268 306 L284 326 L290 300 L306 316 L308 290 L326 304 L324 280 L342 290 L336 266 L352 270 L342 250 Z" fill="#B3ADA2" stroke-width="5.73"/>
+<g id="drive-hat"><g id="cap" data-layer="signature"><path d="M152 216 C146 136 200 92 258 92 C314 92 352 124 360 170 C364 196 362 210 360 216 C320 202 192 202 152 216 Z" fill="#5E5A3A"/>
+<path d="M148 206 C192 192 320 192 364 206 L362 232 C320 216 192 216 150 232 Z" fill="#403D26" stroke-width="7.17"/>
+<path d="M192 120 C206 140 212 170 214 196 M256 100 V196 M318 116 C306 140 300 170 300 196" fill="none" stroke="#403D26" stroke-width="5.73"/>
+</g></g>
+</g></g></svg>

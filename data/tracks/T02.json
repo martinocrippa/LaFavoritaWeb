@@ -1,0 +1,732 @@
+{
+ "$note": "T02 Crete Senesi. Geometria migrata dal prototipo (tracciato di prova, valori non definitivi). Unità: lunghezza segmento e larghezza in unità mondo; offset laterale in semi-larghezze di strada (±1 = bordo).",
+ "id": "T02",
+ "segmentLength": 200,
+ "roadHalfWidth": 2000,
+ "rumbleLength": 3,
+ "laps": 3,
+ "surface": "dirt",
+ "verge": "dust",
+ "sections": [
+  {
+   "enter": 25,
+   "hold": 25,
+   "leave": 25,
+   "curve": 0,
+   "height": 0
+  },
+  {
+   "enter": 30,
+   "hold": 30,
+   "leave": 30,
+   "curve": 0,
+   "height": 40
+  },
+  {
+   "enter": 25,
+   "hold": 40,
+   "leave": 25,
+   "curve": -3,
+   "height": -20
+  },
+  {
+   "enter": 25,
+   "hold": 30,
+   "leave": 25,
+   "curve": 4,
+   "height": 30
+  },
+  {
+   "enter": 30,
+   "hold": 20,
+   "leave": 30,
+   "curve": 0,
+   "height": -50
+  },
+  {
+   "enter": 20,
+   "hold": 30,
+   "leave": 20,
+   "curve": -5,
+   "height": 20
+  },
+  {
+   "enter": 20,
+   "hold": 30,
+   "leave": 20,
+   "curve": 5,
+   "height": -30
+  },
+  {
+   "enter": 40,
+   "hold": 60,
+   "leave": 40,
+   "curve": 2,
+   "height": 40
+  },
+  {
+   "enter": 25,
+   "hold": 25,
+   "leave": 25,
+   "curve": 0,
+   "height": -30
+  },
+  {
+   "enter": 30,
+   "hold": 40,
+   "leave": 30,
+   "curve": -4,
+   "height": 20
+  },
+  {
+   "enter": 25,
+   "hold": 25,
+   "leave": 25,
+   "curve": 0,
+   "height": "close"
+  }
+ ],
+ "startSegments": [
+  0
+ ],
+ "palette": {
+  "light": {
+   "road": "#E4D8BE",
+   "grass": "#D7C29A",
+   "rumble": "#A4232E",
+   "lane": "#F4EEE2"
+  },
+  "dark": {
+   "road": "#D8CBAE",
+   "grass": "#C9B184",
+   "rumble": "#EFEBEA",
+   "lane": null
+  },
+  "start": {
+   "road": "#F4EEE2",
+   "grass": "#D7C29A",
+   "rumble": "#222222",
+   "lane": null
+  },
+  "sky": [
+   "#6F9FD8",
+   "#8DB4E2",
+   "#B4CDE8"
+  ],
+  "ground": "#D2B278"
+ },
+ "backgrounds": {
+  "far": "lf_trk_t02_bg_far",
+  "mid": "lf_trk_t02_bg_mid",
+  "near": "lf_trk_t02_bg_near",
+  "sky": "lf_trk_t02_sky"
+ },
+ "solidProps": [
+  "lf_prop_bale",
+  "lf_prop_casale_collina",
+  "lf_prop_chevron",
+  "lf_prop_cypress",
+  "lf_prop_pieve",
+  "lf_prop_pieve_small"
+ ],
+ "props": [
+  {
+   "segment": 39,
+   "asset": "lf_prop_bale",
+   "offset": 1.45,
+   "height": 800
+  },
+  {
+   "segment": 48,
+   "asset": "lf_prop_cypress",
+   "offset": -2.5,
+   "height": 2600
+  },
+  {
+   "segment": 60,
+   "asset": "lf_chr_hen_idle",
+   "offset": 1.2,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 66,
+   "asset": "lf_prop_bale",
+   "offset": -1.75,
+   "height": 800
+  },
+  {
+   "segment": 75,
+   "asset": "lf_prop_cypress",
+   "offset": 2.3,
+   "height": 2600
+  },
+  {
+   "segment": 102,
+   "asset": "lf_prop_bale",
+   "offset": -1.65,
+   "height": 800
+  },
+  {
+   "segment": 111,
+   "asset": "lf_prop_cypress",
+   "offset": 1.9,
+   "height": 2600
+  },
+  {
+   "segment": 120,
+   "asset": "lf_prop_farmhouse",
+   "offset": -3.4,
+   "height": 3200
+  },
+  {
+   "segment": 129,
+   "asset": "lf_prop_bale",
+   "offset": 1.45,
+   "height": 800
+  },
+  {
+   "segment": 138,
+   "asset": "lf_prop_cypress",
+   "offset": -1.7,
+   "height": 2600
+  },
+  {
+   "segment": 160,
+   "asset": "lf_prop_casale_collina",
+   "offset": -2.8,
+   "height": 2400,
+   "$added": "INT-062"
+  },
+  {
+   "segment": 165,
+   "asset": "lf_prop_bale",
+   "offset": 1.35,
+   "height": 800
+  },
+  {
+   "segment": 174,
+   "asset": "lf_prop_cypress",
+   "offset": -2.7,
+   "height": 2600
+  },
+  {
+   "segment": 192,
+   "asset": "lf_prop_bale",
+   "offset": -1.65,
+   "height": 800
+  },
+  {
+   "segment": 192,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 201,
+   "asset": "lf_prop_cypress",
+   "offset": 2.5,
+   "height": 2600
+  },
+  {
+   "segment": 204,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 216,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 228,
+   "asset": "lf_prop_cypress",
+   "offset": -2.3,
+   "height": 2600
+  },
+  {
+   "segment": 228,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 237,
+   "asset": "lf_prop_cypress",
+   "offset": 2.1,
+   "height": 2600
+  },
+  {
+   "segment": 255,
+   "asset": "lf_prop_bale",
+   "offset": 1.35,
+   "height": 800
+  },
+  {
+   "segment": 264,
+   "asset": "lf_prop_cypress",
+   "offset": -1.9,
+   "height": 2600
+  },
+  {
+   "segment": 276,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 288,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 291,
+   "asset": "lf_prop_cypress",
+   "offset": 1.7,
+   "height": 2600
+  },
+  {
+   "segment": 300,
+   "asset": "lf_prop_cypress",
+   "offset": -1.5,
+   "height": 2600
+  },
+  {
+   "segment": 300,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 302,
+   "asset": "lf_prop_pieve_small",
+   "offset": 1.8,
+   "height": 900,
+   "$added": "INT-062"
+  },
+  {
+   "segment": 312,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 318,
+   "asset": "lf_prop_bale",
+   "offset": -1.55,
+   "height": 800
+  },
+  {
+   "segment": 327,
+   "asset": "lf_prop_cypress",
+   "offset": 2.7,
+   "height": 2600
+  },
+  {
+   "segment": 330,
+   "asset": "lf_chr_hen_idle",
+   "offset": 1.2,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 354,
+   "asset": "lf_prop_cypress",
+   "offset": -2.5,
+   "height": 2600
+  },
+  {
+   "segment": 381,
+   "asset": "lf_prop_bale",
+   "offset": 1.75,
+   "height": 800
+  },
+  {
+   "segment": 390,
+   "asset": "lf_prop_cypress",
+   "offset": -2.1,
+   "height": 2600
+  },
+  {
+   "segment": 400,
+   "asset": "lf_prop_farmhouse",
+   "offset": -3.4,
+   "height": 3200
+  },
+  {
+   "segment": 408,
+   "asset": "lf_prop_bale",
+   "offset": -1.55,
+   "height": 800
+  },
+  {
+   "segment": 417,
+   "asset": "lf_prop_cypress",
+   "offset": 1.9,
+   "height": 2600
+  },
+  {
+   "segment": 432,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 444,
+   "asset": "lf_prop_bale",
+   "offset": -1.45,
+   "height": 800
+  },
+  {
+   "segment": 444,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 453,
+   "asset": "lf_prop_cypress",
+   "offset": 1.5,
+   "height": 2600
+  },
+  {
+   "segment": 456,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 468,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 471,
+   "asset": "lf_prop_bale",
+   "offset": 1.75,
+   "height": 800
+  },
+  {
+   "segment": 480,
+   "asset": "lf_prop_cypress",
+   "offset": -2.7,
+   "height": 2600
+  },
+  {
+   "segment": 488,
+   "asset": "lf_prop_pieve",
+   "offset": -2.2,
+   "height": 1700,
+   "$added": "INT-062"
+  },
+  {
+   "segment": 489,
+   "asset": "lf_prop_cypress",
+   "offset": -2.7,
+   "height": 2600,
+   "$added": "INT-062"
+  },
+  {
+   "segment": 504,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 507,
+   "asset": "lf_prop_cypress",
+   "offset": 2.5,
+   "height": 2600
+  },
+  {
+   "segment": 516,
+   "asset": "lf_prop_cypress",
+   "offset": -2.3,
+   "height": 2600
+  },
+  {
+   "segment": 516,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 520,
+   "asset": "lf_chr_hen_idle",
+   "offset": 1.2,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 528,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 534,
+   "asset": "lf_prop_bale",
+   "offset": -1.45,
+   "height": 800
+  },
+  {
+   "segment": 540,
+   "asset": "lf_prop_chevron",
+   "offset": -1.3,
+   "height": 1000
+  },
+  {
+   "segment": 543,
+   "asset": "lf_prop_cypress",
+   "offset": 2.1,
+   "height": 2600
+  },
+  {
+   "segment": 570,
+   "asset": "lf_prop_cypress",
+   "offset": -1.9,
+   "height": 2600
+  },
+  {
+   "segment": 579,
+   "asset": "lf_prop_cypress",
+   "offset": 1.7,
+   "height": 2600
+  },
+  {
+   "segment": 597,
+   "asset": "lf_prop_bale",
+   "offset": 1.65,
+   "height": 800
+  },
+  {
+   "segment": 606,
+   "asset": "lf_prop_cypress",
+   "offset": -1.5,
+   "height": 2600
+  },
+  {
+   "segment": 633,
+   "asset": "lf_prop_cypress",
+   "offset": 2.7,
+   "height": 2600
+  },
+  {
+   "segment": 660,
+   "asset": "lf_prop_bale",
+   "offset": -1.35,
+   "height": 800
+  },
+  {
+   "segment": 669,
+   "asset": "lf_prop_cypress",
+   "offset": 2.3,
+   "height": 2600
+  },
+  {
+   "segment": 687,
+   "asset": "lf_prop_bale",
+   "offset": 1.65,
+   "height": 800
+  },
+  {
+   "segment": 690,
+   "asset": "lf_prop_casale_collina",
+   "offset": 2.8,
+   "height": 2400,
+   "$added": "INT-062"
+  },
+  {
+   "segment": 696,
+   "asset": "lf_prop_cypress",
+   "offset": -2.1,
+   "height": 2600
+  },
+  {
+   "segment": 700,
+   "asset": "lf_prop_farmhouse",
+   "offset": -3.4,
+   "height": 3200
+  },
+  {
+   "segment": 723,
+   "asset": "lf_prop_bale",
+   "offset": 1.55,
+   "height": 800
+  },
+  {
+   "segment": 732,
+   "asset": "lf_prop_cypress",
+   "offset": -1.7,
+   "height": 2600
+  },
+  {
+   "segment": 750,
+   "asset": "lf_prop_bale",
+   "offset": -1.35,
+   "height": 800
+  },
+  {
+   "segment": 759,
+   "asset": "lf_prop_cypress",
+   "offset": 1.5,
+   "height": 2600
+  },
+  {
+   "segment": 786,
+   "asset": "lf_prop_cypress",
+   "offset": -2.7,
+   "height": 2600
+  },
+  {
+   "segment": 792,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 795,
+   "asset": "lf_prop_cypress",
+   "offset": 2.5,
+   "height": 2600
+  },
+  {
+   "segment": 800,
+   "asset": "lf_prop_pieve_small",
+   "offset": -1.8,
+   "height": 900,
+   "$added": "INT-062"
+  },
+  {
+   "segment": 804,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 810,
+   "asset": "lf_chr_hen_idle",
+   "offset": 1.2,
+   "height": 600,
+   "mirrorRight": true
+  },
+  {
+   "segment": 813,
+   "asset": "lf_prop_bale",
+   "offset": 1.55,
+   "height": 800
+  },
+  {
+   "segment": 816,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 822,
+   "asset": "lf_prop_cypress",
+   "offset": -2.3,
+   "height": 2600
+  },
+  {
+   "segment": 828,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 840,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 849,
+   "asset": "lf_prop_cypress",
+   "offset": 2.1,
+   "height": 2600
+  },
+  {
+   "segment": 852,
+   "asset": "lf_prop_chevron",
+   "offset": 1.3,
+   "height": 1000
+  },
+  {
+   "segment": 858,
+   "asset": "lf_prop_cypress",
+   "offset": -1.9,
+   "height": 2600
+  },
+  {
+   "segment": 876,
+   "asset": "lf_prop_bale",
+   "offset": -1.75,
+   "height": 800
+  },
+  {
+   "segment": 885,
+   "asset": "lf_prop_cypress",
+   "offset": 1.7,
+   "height": 2600
+  },
+  {
+   "segment": 912,
+   "asset": "lf_prop_cypress",
+   "offset": -1.5,
+   "height": 2600
+  },
+  {
+   "segment": 939,
+   "asset": "lf_prop_bale",
+   "offset": 1.45,
+   "height": 800
+  }
+ ],
+ "pickups": [
+  {
+   "segment": 90,
+   "offset": -0.5,
+   "kind": "weapon"
+  },
+  {
+   "segment": 260,
+   "offset": 0.4,
+   "kind": "weapon"
+  },
+  {
+   "segment": 300,
+   "offset": 0.6,
+   "kind": "fuel"
+  },
+  {
+   "segment": 470,
+   "offset": 0,
+   "kind": "weapon"
+  },
+  {
+   "segment": 560,
+   "offset": -0.6,
+   "kind": "repair"
+  },
+  {
+   "segment": 640,
+   "offset": -0.3,
+   "kind": "weapon"
+  },
+  {
+   "segment": 780,
+   "offset": -0.55,
+   "kind": "fuel"
+  },
+  {
+   "segment": 900,
+   "offset": 0.5,
+   "kind": "weapon"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+<svg data-line-norm="1.433" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Rooster Duccio seen from behind, driver seat view">
+<defs>
+<pattern id="dflor" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+<rect width="64" height="64" fill="#A4232E"/>
+<g fill="#F4E1B8" stroke="none"><circle cx="16" cy="16" r="5"/><circle cx="16" cy="6" r="4"/><circle cx="25" cy="16" r="4"/><circle cx="16" cy="26" r="4"/><circle cx="7" cy="16" r="4"/></g><circle cx="16" cy="16" r="3" fill="#F2C230" stroke="none"/>
+<g fill="#F4E1B8" stroke="none" transform="translate(32 32)"><circle cx="16" cy="16" r="4"/><circle cx="16" cy="8" r="3.4"/><circle cx="24" cy="16" r="3.4"/><circle cx="16" cy="24" r="3.4"/><circle cx="8" cy="16" r="3.4"/></g>
+</pattern>
+<pattern id="dflor-s" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+<rect width="64" height="64" fill="#7A1822"/>
+<g fill="#C9AE84" stroke="none"><circle cx="16" cy="16" r="5"/><circle cx="16" cy="6" r="4"/><circle cx="25" cy="16" r="4"/><circle cx="16" cy="26" r="4"/><circle cx="7" cy="16" r="4"/></g>
+</pattern>
+</defs>
+<g id="chr-rooster-rear" stroke="#2A1E1A" stroke-width="8.60" stroke-linejoin="round" stroke-linecap="round">
+<g id="body" data-layer="body">
+<path id="shirt" d="M40 512 C40 430 96 380 176 362 L336 362 C416 380 472 430 472 512 Z" fill="url(#dflor)"/>
+<path d="M410 400 C452 430 468 470 472 512 L420 512 C420 470 412 430 390 398 Z" fill="url(#dflor-s)" stroke="none"/>
+<path d="M40 512 C40 430 96 380 176 362 L336 362 C416 380 472 430 472 512" fill="none"/>
+<path d="M150 440 C170 470 176 494 174 512 M362 440 C342 470 336 494 338 512" fill="none" stroke="#7A1822" stroke-width="7.17"/>
+<path d="M256 380 V512" stroke="#7A1822" stroke-width="7.17"/>
+<g id="drive-cloth"><path id="collar-left" d="M256 364 L180 352 C170 372 172 394 186 410 Z" fill="#A4232E"/>
+<path id="collar-right" d="M256 364 L332 352 C342 372 340 394 326 410 Z" fill="#7A1822"/></g>
+</g>
+<g id="ruff" data-layer="body"><path d="M192 352 L200 324 L218 340 L230 316 L246 336 L256 312 L266 336 L282 316 L294 340 L312 324 L320 352 C290 366 222 366 192 352 Z" fill="#F4ECD8" stroke-width="7.17"/></g>
+<g id="head" data-layer="head">
+<path d="M190 240 C184 180 214 136 256 132 C298 136 328 180 322 240 C318 290 292 330 256 334 C220 330 194 290 190 240 Z" fill="#F4ECD8"/>
+<path d="M300 158 C322 190 324 250 306 292 C296 312 280 326 266 330 C294 296 308 230 300 158 Z" fill="#D9CDB4" stroke="none"/>
+<path d="M226 300 C238 310 250 312 258 310 M276 296 C286 300 292 296 296 288 M214 270 q10 8 20 4" fill="none" stroke="#D9CDB4" stroke-width="5.73"/>
+<g id="sunglasses-strap"><path d="M190 214 C220 232 292 232 322 214" fill="none" stroke="#2E2A27" stroke-width="10"/><path d="M190 214 C220 232 292 232 322 214" fill="none" stroke-width="4.30" stroke="#4A4440"/></g>
+<g id="wattle-tips"><path d="M226 322 C218 340 222 352 232 350 C236 342 236 332 234 324 Z" fill="#D8282E" stroke-width="5.73"/><path d="M286 322 C294 340 290 352 280 350 C276 342 276 332 278 324 Z" fill="#D8282E" stroke-width="5.73"/></g>
+<g id="drive-hair"><g id="comb" data-layer="signature"><path d="M212 150 C194 118 206 86 228 98 C222 56 252 40 266 74 C274 34 312 36 310 76 C330 56 352 76 340 108 C356 114 352 140 334 146 C300 160 240 162 212 150 Z" fill="#D8282E"/>
+<path d="M310 76 C330 56 352 76 340 108 C356 114 352 140 334 146 C320 152 304 154 290 154 C318 134 322 104 310 76 Z" fill="#A41C22" stroke="none"/></g></g>
+</g>
+</g></svg>

@@ -1,0 +1,5 @@
+<svg data-line-norm="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Control prompt: B button (back)">
+<g stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="34" cy="34" r="27" fill="#222222" stroke="none"/><circle cx="30" cy="30" r="27" fill="#A4232E"/><path d="M14 22 A18 18 0 0 1 30 12" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="4"/><path d="M21 16 V44 H32 C40 44 42 32 33 30 C40 28 38 16 31 16 Z M21 30 H32" fill="none" stroke="#EFEBEA" stroke-width="5.5"/>
+</g>
+</svg>
