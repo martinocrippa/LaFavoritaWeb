@@ -103,9 +103,14 @@ export function readPlayer(b: Bindings, d: DeviceState, autoAccelerate = false):
   };
 }
 
+/** Deep copy of plain bindings data. Not structuredClone: the Pi's Chromium 92 has not got it (Chrome 98+). */
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
 /** Assigns `code` to `action`, removing it from any other action of the same bindings. */
 export function remap<B extends Bindings>(b: B, action: Action, code: string | number): B {
-  const out = structuredClone(b);
+  const out = clone(b);
   if (out.kind === 'keyboard') {
     const key = String(code);
     for (const a of ACTIONS) out.keys[a] = out.keys[a].filter((k) => k !== key);
@@ -131,7 +136,7 @@ export function keyboardConflicts(p1: KeyboardBindings, p2: KeyboardBindings): s
 
 /** Rebuilds saved bindings field by field, falling back to defaults on anything invalid. */
 export function restoreBindings<B extends Bindings>(saved: unknown, fallback: B): B {
-  const out = structuredClone(fallback);
+  const out = clone(fallback);
   if (!saved || typeof saved !== 'object') return out;
   const s = saved as Record<string, unknown>;
   if (s.kind !== fallback.kind) return out;
@@ -157,7 +162,7 @@ export function restoreBindings<B extends Bindings>(saved: unknown, fallback: B)
  * left without a key.
  */
 export function assign<B extends Bindings>(b: B, action: Action, code: string | number): B {
-  const out = structuredClone(b);
+  const out = clone(b);
   if (out.kind === 'keyboard') {
     const key = String(code);
     const old = out.keys[action];
@@ -180,7 +185,7 @@ export interface Controls {
 }
 
 export function defaultControls(): Controls {
-  return { kb1: structuredClone(DEFAULT_KEYBOARD_P1), kb2: structuredClone(DEFAULT_KEYBOARD_P2), pad: structuredClone(DEFAULT_GAMEPAD) };
+  return { kb1: clone(DEFAULT_KEYBOARD_P1), kb2: clone(DEFAULT_KEYBOARD_P2), pad: clone(DEFAULT_GAMEPAD) };
 }
 
 export function restoreControls(saved: unknown): Controls {
@@ -188,8 +193,8 @@ export function restoreControls(saved: unknown): Controls {
   const c = { kb1: restoreBindings(s.kb1, DEFAULT_KEYBOARD_P1), kb2: restoreBindings(s.kb2, DEFAULT_KEYBOARD_P2), pad: restoreBindings(s.pad, DEFAULT_GAMEPAD) };
   // Two players on one key would fight over it: a saved clash falls back to the defaults.
   if (keyboardConflicts(c.kb1, c.kb2).length) {
-    c.kb1 = structuredClone(DEFAULT_KEYBOARD_P1);
-    c.kb2 = structuredClone(DEFAULT_KEYBOARD_P2);
+    c.kb1 = clone(DEFAULT_KEYBOARD_P1);
+    c.kb2 = clone(DEFAULT_KEYBOARD_P2);
   }
   return c;
 }

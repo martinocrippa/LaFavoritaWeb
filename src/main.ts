@@ -5,6 +5,7 @@
 //   ?diff=newbie|normal|hard|crazy                    ?perf=1           frame-time overlay
 //   ?auto=1         humans driven by the AI (unattended runs)
 //   ?skip=N         simulate N seconds before showing the race (checks mid-race)
+//   ?scale=0.5      draws at this share of the window and enlarges it (the Raspberry Pi: 1080p was too slow)
 
 // Pixi without eval: required by the strict Content-Security-Policy in index.html.
 import 'pixi.js/unsafe-eval';
@@ -39,9 +40,16 @@ async function boot(): Promise<void> {
 
   const screen = new Container();
   app.stage.addChild(screen);
+  // Pixel art: drawn smaller and enlarged without smoothing it looks the same, at a fraction of the work.
+  const k = Math.max(0.25, Math.min(1, Number(new URLSearchParams(location.search).get('scale')) || 1));
+  if (k < 1) app.canvas.style.imageRendering = 'pixelated';
   const resize = () => {
-    app.renderer.resize(window.innerWidth, window.innerHeight);
-    const f = fitScreen(window.innerWidth, window.innerHeight);
+    const w = Math.round(window.innerWidth * k);
+    const h = Math.round(window.innerHeight * k);
+    app.renderer.resize(w, h);
+    app.canvas.style.width = `${window.innerWidth}px`;
+    app.canvas.style.height = `${window.innerHeight}px`;
+    const f = fitScreen(w, h);
     screen.scale.set(f.scale);
     screen.position.set(f.x, f.y);
   };
