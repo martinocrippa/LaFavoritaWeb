@@ -156,7 +156,8 @@
   "lf_prop_cascina_parco",
   "lf_prop_mulino",
   "lf_prop_ponte_lambro",
-  "lf_prop_park_bench"
+  "lf_prop_park_bench",
+  "lf_prop_place_sign_t05"
  ],
  "props": [
   {
@@ -772,6 +773,12 @@
    "asset": "lf_prop_park_tree",
    "offset": -3.16,
    "height": 4800
+  },
+  {
+   "segment": 533,
+   "asset": "lf_prop_place_sign_t05",
+   "offset": 1.5,
+   "height": 1000
   },
   {
    "segment": 540,

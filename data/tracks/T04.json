@@ -132,7 +132,8 @@
   "lf_prop_cascina_lombarda",
   "lf_prop_santella",
   "lf_prop_irrigation_gate",
-  "lf_prop_roggia"
+  "lf_prop_roggia",
+  "lf_prop_place_sign_t04"
  ],
  "props": [
   {
@@ -696,6 +697,12 @@
    "asset": "lf_prop_poplar",
    "offset": 3.28,
    "height": 4400
+  },
+  {
+   "segment": 318,
+   "asset": "lf_prop_place_sign_t04",
+   "offset": 1.5,
+   "height": 1000
   },
   {
    "segment": 326,

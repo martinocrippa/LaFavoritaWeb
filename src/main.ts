@@ -35,7 +35,6 @@ async function boot(): Promise<void> {
   await loadFonts();
   const app = new Application();
   await app.init({ width: LOGICAL_WIDTH, height: LOGICAL_HEIGHT, background: '#222222', antialias: false, preference: 'webgl', powerPreference: 'high-performance' });
-  document.getElementById('boot')?.remove();
   document.body.appendChild(app.canvas);
 
   const screen = new Container();
@@ -85,6 +84,8 @@ async function boot(): Promise<void> {
       ['kb1', 'kb2', 'pad0', 'pad1'].slice(0, players),
     );
   } else game.title();
+  // The waiting screen stays until the first screen is on the stage (Game.go hides it): on the Pi that art takes
+  // about a minute, and removing it earlier left a blank grey canvas for all that time.
 
   let last = performance.now();
   app.ticker.add(() => {
@@ -98,5 +99,6 @@ async function boot(): Promise<void> {
 boot().catch((err: unknown) => {
   console.error(err);
   const el = document.getElementById('boot');
-  if (el) el.textContent = `Errore di avvio: ${err instanceof Error ? err.message : String(err)}`;
+  if (el) el.innerHTML = '';
+  if (el) el.append(Object.assign(document.createElement('span'), { textContent: `Errore di avvio: ${err instanceof Error ? err.message : String(err)}` }));
 });

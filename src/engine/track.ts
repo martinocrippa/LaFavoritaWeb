@@ -26,6 +26,8 @@ export interface PropDef {
   /** World height of the sprite. */
   height: number;
   mirrorRight?: boolean;
+  /** Writing on a place sign when it is not the asset's own (data/texts.json → signs): T11 has three towns. */
+  text?: string;
 }
 
 export interface PickupDef {

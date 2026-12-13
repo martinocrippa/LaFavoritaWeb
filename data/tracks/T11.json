@@ -141,7 +141,8 @@
   "lf_prop_tree_brianza_2",
   "lf_prop_cascina_brianza",
   "lf_prop_deer_fence",
-  "lf_prop_stone_fountain"
+  "lf_prop_stone_fountain",
+  "lf_prop_place_sign_t11"
  ],
  "props": [
   {
@@ -155,6 +156,12 @@
    "asset": "lf_prop_tree_brianza_1",
    "offset": -2.71,
    "height": 4600
+  },
+  {
+   "segment": 38,
+   "asset": "lf_prop_place_sign_t11",
+   "offset": -1.5,
+   "height": 1000
   },
   {
    "segment": 42,
@@ -529,6 +536,13 @@
    "asset": "lf_prop_tree_brianza_2",
    "offset": 3.31,
    "height": 4600
+  },
+  {
+   "segment": 210,
+   "asset": "lf_prop_place_sign_t11",
+   "offset": -1.5,
+   "height": 1000,
+   "text": "CRIPPA"
   },
   {
    "segment": 216,
@@ -1355,6 +1369,13 @@
    "asset": "lf_prop_tree_brianza_2",
    "offset": -3.33,
    "height": 4600
+  },
+  {
+   "segment": 933,
+   "asset": "lf_prop_place_sign_t11",
+   "offset": 1.5,
+   "height": 1000,
+   "text": "CASATENOVO"
   },
   {
    "segment": 945,

@@ -126,7 +126,8 @@
   "lf_prop_metato",
   "lf_prop_maesta",
   "lf_prop_terrace",
-  "lf_prop_stone_wall"
+  "lf_prop_stone_wall",
+  "lf_prop_place_sign_t03"
  ],
  "props": [
   {
@@ -663,6 +664,12 @@
    "asset": "lf_prop_chestnut",
    "offset": 2.48,
    "height": 3800
+  },
+  {
+   "segment": 380,
+   "asset": "lf_prop_place_sign_t03",
+   "offset": 1.5,
+   "height": 1000
   },
   {
    "segment": 387,

@@ -124,7 +124,8 @@
  "solidProps": [
   "lf_prop_fir_snow",
   "lf_prop_rifugio_snow",
-  "lf_prop_skilift_pylon"
+  "lf_prop_skilift_pylon",
+  "lf_prop_place_sign_t08"
  ],
  "props": [
   {
@@ -1170,6 +1171,12 @@
    "asset": "lf_prop_fir_snow",
    "offset": 2.46,
    "height": 3800
+  },
+  {
+   "segment": 515,
+   "asset": "lf_prop_place_sign_t08",
+   "offset": -1.5,
+   "height": 1000
   },
   {
    "segment": 518,

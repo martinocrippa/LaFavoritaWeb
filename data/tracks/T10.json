@@ -715,7 +715,8 @@
   "lf_prop_cascinale_brianzolo",
   "lf_prop_fruit_tree",
   "lf_prop_cappelletta",
-  "lf_prop_terrace_wall"
+  "lf_prop_terrace_wall",
+  "lf_prop_place_sign_t10"
  ],
  "props": [
   {
@@ -37073,6 +37074,12 @@
    "offset": 1.8,
    "height": 1100,
    "mirrorRight": true
+  },
+  {
+   "segment": 5240,
+   "asset": "lf_prop_place_sign_t10",
+   "offset": 1.5,
+   "height": 1000
   },
   {
    "segment": 6135,

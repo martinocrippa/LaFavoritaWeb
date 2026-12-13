@@ -135,7 +135,7 @@
       "lf_prop_stone_wall": "solid"
     }
   },
-  "pickups": { "hitWidth": 0.5, "respawnSeconds": 4, "$surpriseRepair": "D258: una cassa delle armi può dare una riparazione. Peso per fascia di posizione [testa, metà, coda] contro i pesi delle armi, moltiplicato per la vita che manca (0 a vita piena, pieno a vita zero).", "surpriseRepair": [8, 16, 24] },
+  "pickups": { "hitWidth": 0.5, "$respawnSeconds": "Autore 12/12: da 4 a 0,5 s, con un avversario davanti la cassa non si riusciva a prendere.", "respawnSeconds": 0.5, "$surpriseRepair": "D258: una cassa delle armi può dare una riparazione. Peso per fascia di posizione [testa, metà, coda] contro i pesi delle armi, moltiplicato per la vita che manca (0 a vita piena, pieno a vita zero).", "surpriseRepair": [8, 16, 24] },
   "weapons": {
     "corn":   { "shots": 8, "intervalSeconds": 0.06, "speedShare": 0.9, "lifeSeconds": 1.2, "spread": 0.12, "hitWidth": 0.3, "slowShare": 0.75 },
     "apples": { "shots": 3, "intervalSeconds": 0.15, "speedShare": 0.8, "lifeSeconds": 1.4, "spread": 0.08, "hitWidth": 0.35, "slowShare": 0.65 },

@@ -35,3 +35,10 @@ test('pi: the source calls only browser APIs that Chromium 92 has (RetroPie buil
   }
   assert.deepEqual(found, []);
 });
+
+// The waiting screen is plain HTML: paint-order on HTML text came after Chrome 92, and on the Pi
+// the cream text stroke then covered the red letters (13/12).
+test('pi: the page CSS uses only what Chromium 92 draws right', () => {
+  const css = readFileSync('index.html', 'utf8').split('\n').filter((l) => !l.includes('/*')).join('\n');
+  for (const prop of ['paint-order', '-webkit-text-stroke']) assert.ok(!css.includes(prop), `index.html: ${prop}`);
+});

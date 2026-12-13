@@ -89,11 +89,12 @@ export interface SkidMark {
  * on the road (author 11/12, D259). Purely visual.
  */
 export function skidOf(race: RaceState, r: Racer): number {
-  if (r.stun || r.jetT > 0 || Math.abs(r.x) > 1 || r.pose !== 2) return 0;
+  if (r.stun || r.jetT > 0 || Math.abs(r.x) > 1 || r.pose === 0) return 0;
   const pct = r.speed / maxSpeedOf(r);
   const curve = Math.abs(segmentAt(race.track, r.distance).curve);
   if (pct < SKID.minSpeedShare || curve < SKID.minCurve) return 0;
-  return Math.min(1, (pct - SKID.minSpeedShare) / (1 - SKID.minSpeedShare) + 0.4) * Math.min(1, curve / (SKID.minCurve * 2));
+  // A light turn skids a little, full lock more (author 12/12: "qualche sgommatina in curva").
+  return Math.min(1, (pct - SKID.minSpeedShare) / (1 - SKID.minSpeedShare) + 0.4) * Math.min(1, curve / (SKID.minCurve * 2)) * (r.pose === 2 ? 1 : 0.6);
 }
 
 export class FxWorld {
@@ -101,6 +102,8 @@ export class FxWorld {
   readonly marks: SkidMark[] = [];
   /** Last mark point of each racer while it skids (null = not skidding). */
   private lastMark = new Map<number, { z: number; x: number } | null>();
+  /** Seconds of wheel spin left after a boost starts, per racer slot (author 12/12). */
+  private burn = new Map<number, number>();
   private skidSmokeT = 0;
   private skidMarkT = 0;
   private smokeT = 0;
@@ -128,6 +131,8 @@ export class FxWorld {
           // A puff of sparks and light smoke from behind the vehicle when the push starts (author 11/12).
           this.add({ asset: 'lf_fx_sparks', z, x, lift: 150, height: H.sparks, life: 0.5, grow: 0.6, ...on, dz: -120 });
           this.add({ asset: 'lf_fx_smoke_light', z, x, lift: 200, rise: 400, height: H.smoke, life: 0.9, grow: 0.8, ...on, dz: -160 });
+          // The wheels spin as the push starts: black marks and tyre smoke for a moment (author 12/12).
+          if (e.slot !== undefined) this.burn.set(e.slot, SKID.burnSeconds);
           break;
         case 'explosion':
           // The barrel's blast stays where the barrel burst (it is not on a racer).
@@ -265,6 +270,7 @@ export class FxWorld {
   /** Near-drift: tyre smoke from the rear wheels and two black lines on the road (D259). */
   private stepSkids(race: RaceState, dt: number): void {
     for (const m of this.marks) m.t += dt;
+    for (const [slot, t] of this.burn) if (t - dt <= 0) this.burn.delete(slot); else this.burn.set(slot, t - dt);
     while (this.marks.length && (this.marks[0] as SkidMark).t > SKID.markSeconds) this.marks.shift();
     this.skidSmokeT -= dt;
     this.skidMarkT -= dt;
@@ -276,7 +282,8 @@ export class FxWorld {
     const near = SPRAY_NEAR_SEGMENTS * race.track.def.segmentLength;
     const humans = race.racers.filter((r) => r.human);
     for (const r of race.racers) {
-      const k = humans.some((h) => Math.abs(h.distance - r.distance) < near) ? skidOf(race, r) : 0;
+      const burning = (this.burn.get(r.slot) ?? 0) > 0 && !r.stun && r.jetT <= 0;
+      const k = humans.some((h) => Math.abs(h.distance - r.distance) < near) ? Math.max(skidOf(race, r), burning ? SKID.burnShare : 0) : 0;
       if (k <= 0) {
         this.lastMark.set(r.slot, null);
         continue;

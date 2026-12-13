@@ -160,7 +160,8 @@
   "lf_prop_marshal_post",
   "lf_prop_flag_pole",
   "lf_prop_banking_wall",
-  "lf_prop_flag_checkered"
+  "lf_prop_flag_checkered",
+  "lf_prop_place_sign_t12"
  ],
  "props": [
   {
@@ -1424,6 +1425,12 @@
    "offset": 1.6,
    "height": 700,
    "mirrorRight": true
+  },
+  {
+   "segment": 804,
+   "asset": "lf_prop_place_sign_t12",
+   "offset": -1.5,
+   "height": 1600
   },
   {
    "segment": 811,

@@ -171,8 +171,8 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
   for (const id of [...ids]) if (FLEE_ASSET[id]) ids.add(FLEE_ASSET[id]);
   const jobs: Promise<void>[] = [];
   const anchorOf = (id: string) => store.entry(id)?.anchor?.y ?? 1;
-  const labelOf = (id: string) => {
-    const text = content.texts.signs?.[id];
+  const labelOf = (id: string, own?: string) => {
+    const text = own ?? content.texts.signs?.[id];
     const box = (R.labels as Record<string, { box: number[]; color: string } | undefined>)[id];
     return text && box ? { text, box: box.box, color: box.color, font: FONT_UI } : undefined;
   };
@@ -192,6 +192,16 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
       }),
     );
   for (const id of ids) want(id, propSize(id));
+  // A sign with its own writing (T11: one drawing, three towns) is a texture of its own, `asset#text`.
+  for (const p of track.def.props) {
+    if (!p.text || tex.sprites.has(`${p.asset}#${p.text}`)) continue;
+    const key = `${p.asset}#${p.text}`;
+    const s = propSize(p.asset);
+    jobs.push(store.rasterize(p.asset, s[0], s[1], { ...opt, label: labelOf(p.asset, p.text) }).then((t) => {
+      tex.sprites.set(key, t);
+      tex.anchors.set(t, anchorOf(p.asset));
+    }));
+  }
   for (const id of Object.values(PICKUP_ASSET)) want(id, id.includes('prop') ? propSize(id) : size2('pickup'));
   for (const id of Object.values(SHOT_ASSET)) want(id, size2('projectile'));
   for (const id of HEN_SHOTS) if (store.has(id) && !Object.values(SHOT_ASSET).includes(id)) want(id, size2('projectile'));
@@ -624,7 +634,7 @@ export class RaceView {
           offset += p.fleeDir * COMBAT.obstacles.animal.fleeDistance * Math.min(1, p.fleeT / COMBAT.obstacles.animal.fleeSeconds);
         }
         const at = placeSprite(ps, offset, p.def.height, roadW, view);
-        let still = this.tex.sprites.get(asset);
+        let still = this.tex.sprites.get(p.def.text ? `${asset}#${p.def.text}` : asset);
         const spin = still && this.tex.spins.get(still);
         if (spin) still = spin.frames[Math.floor(race.time * spin.fps) % spin.frames.length];
         this.place(still, at.x, at.y, at.height, ps.clipY, (!!p.def.mirrorRight && p.def.offset > 0) !== (p.fleeT > 0 && p.fleeDir < 0));

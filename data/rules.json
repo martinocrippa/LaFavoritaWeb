@@ -2,9 +2,9 @@
   "$note": "Master spec §3, §5, §7, §8. I valori marcati come bilanciamento sono iniziali e configurabili (spec §0).",
   "difficulties": [
     { "id": "newbie", "laps": 3, "speedScale": 0.9, "raceSeconds": [80, 110], "label": "Newbie", "racers": 8,  "autoAccelerate": true,  "fuel": false, "ai": { "pace": 0.86, "aggression": 0.15, "mistakeRate": 0.30, "weaponRate": 0.35, "rubberBand": 0.18 } },
-    { "id": "normal", "laps": 4, "speedScale": 1.0, "raceSeconds": [105, 145], "label": "Normal", "racers": 8,  "autoAccelerate": false, "fuel": false, "ai": { "pace": 0.92, "aggression": 0.40, "mistakeRate": 0.15, "weaponRate": 0.55, "rubberBand": 0.14 } },
+    { "id": "normal", "laps": 4, "speedScale": 0.97, "raceSeconds": [105, 145], "label": "Normal", "racers": 8,  "autoAccelerate": false, "fuel": false, "ai": { "pace": 0.92, "aggression": 0.40, "mistakeRate": 0.15, "weaponRate": 0.55, "rubberBand": 0.14 } },
     { "id": "hard", "laps": 5, "speedScale": 1.1, "raceSeconds": [115, 170],   "label": "Hard",   "racers": 10, "autoAccelerate": false, "fuel": true,  "ai": { "pace": 0.97, "aggression": 0.70, "mistakeRate": 0.06, "weaponRate": 0.75, "rubberBand": 0.1 } },
-    { "id": "crazy", "laps": 7, "speedScale": 1.2, "raceSeconds": [150, 210],  "label": "Crazy",  "racers": 12, "autoAccelerate": false, "fuel": true,  "ai": { "pace": 1.0,  "aggression": 0.90, "mistakeRate": 0.03, "weaponRate": 0.90, "rubberBand": 0.07 } }
+    { "id": "crazy", "laps": 7, "speedScale": 1.17, "raceSeconds": [150, 210],  "label": "Crazy",  "racers": 12, "autoAccelerate": false, "fuel": true,  "ai": { "pace": 1.0,  "aggression": 0.90, "mistakeRate": 0.03, "weaponRate": 0.90, "rubberBand": 0.07 } }
   ],
   "race": {
     "laps": 3,

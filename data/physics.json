@@ -23,7 +23,8 @@
   "steerRate": 2,
   "$steerMinShare": "D255: anche piano si sterza almeno come a questa quota della velocità massima (prima a mezzo fermo non si sterzava e fuori strada non si rientrava).",
   "steerMinShare": 0.4,
-  "centrifugal": 0.3,
+  "$centrifugal": "Autore 12/12: a tutto gas l'unico modo di fare le curve era rallentare. Spinta fuori curva da 0,3 a 0,2: a sterzo pieno si tengono le curve fino a 5 (sulla neve fino a 4 circa).",
+  "centrifugal": 0.2,
   "lateralLimit": 2.2,
   "statScale": {
     "speed":   [0.88, 0.94, 1.0, 1.06, 1.12],

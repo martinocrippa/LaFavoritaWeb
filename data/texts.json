@@ -2,7 +2,7 @@
   "$note": "Testi a schermo, in dialetto per decisione dell'autore (D204, master spec §12). Il grido di partenza è dell'autore; le altre voci, intestazioni del tabellone comprese (D219), sono proposte di Design in lombardo-brianzolo da verificare con un parlante (docs/01-character-book/DIALETTI.md). L'apostrofo è ’ (U+2019): il font delle scritte grandi non ha quello dritto (INT-040). Si correggono qui, senza toccare il codice.",
   "start": ["3", "2", "1", "FORSA!"],
   "lines": {},
-  "signs": { "lf_prop_village_sign": "CAMPOVECCHIO" },
+  "signs": { "lf_prop_village_sign": "CAMPOVECCHIO", "lf_prop_place_sign_t02": "CRETE SENESI", "lf_prop_place_sign_t03": "REGNANO", "lf_prop_place_sign_t04": "CARAVAGGIO", "lf_prop_place_sign_t05": "MONZA", "lf_prop_place_sign_t06": "BOCCA DI MAGRA", "lf_prop_place_sign_t07": "LECCO", "lf_prop_place_sign_t08": "ARTAVAGGIO", "lf_prop_place_sign_t09": "ZIBIDO SAN GIACOMO", "lf_prop_place_sign_t10": "MONTEVECCHIA", "lf_prop_place_sign_t11": "SIRTORI", "lf_prop_place_sign_t12": "LA FAVORITA" },
   "henSquawk": "Cocodè!",
   "finish": "L’È FINIDA!",
   "win": "T’HEE VINCIÜ!",

@@ -151,7 +151,8 @@
   "lf_prop_fontanile",
   "lf_prop_portale_cascina",
   "lf_prop_ponticello_roggia",
-  "lf_prop_chiusa_legno"
+  "lf_prop_chiusa_legno",
+  "lf_prop_place_sign_t09"
  ],
  "props": [
   {
@@ -494,6 +495,12 @@
    "asset": "lf_prop_willow",
    "offset": -3.45,
    "height": 4000
+  },
+  {
+   "segment": 534,
+   "asset": "lf_prop_place_sign_t09",
+   "offset": 1.5,
+   "height": 1000
   },
   {
    "segment": 540,

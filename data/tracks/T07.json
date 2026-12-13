@@ -660,7 +660,8 @@
   "lf_prop_fish_poles",
   "lf_prop_lake_lamp",
   "lf_prop_shore_wall",
-  "lf_prop_lucia"
+  "lf_prop_lucia",
+  "lf_prop_place_sign_t07"
  ],
  "props": [
   {
@@ -11811,10 +11812,10 @@
    "height": 500
   },
   {
-   "segment": 3735,
-   "asset": "lf_prop_buoy",
-   "offset": 1.3,
-   "height": 500
+   "segment": 3738,
+   "asset": "lf_prop_place_sign_t07",
+   "offset": 1.5,
+   "height": 1000
   },
   {
    "segment": 3740,

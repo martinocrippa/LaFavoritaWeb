@@ -9,11 +9,20 @@
 <style>
   html, body { margin: 0; height: 100%; background: #222222; overflow: hidden; }
   canvas { display: block; image-rendering: pixelated; touch-action: none; }
-  #boot { position: fixed; inset: 0; display: grid; place-items: center; color: #EFEBEA; font: 700 24px 'Barlow Condensed', sans-serif; letter-spacing: 2px; }
+  /* Waiting screen while the game loads (a minute on the Raspberry Pi): the menu's background and the logo,
+     never a fallback font (author 12/12: "una scrittina con un font del cazzo"). */
+  @font-face { font-family: 'Leckerli One'; font-display: block; src: url(art/fonts/leckerli-one-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: block; src: url(art/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
+  #boot { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh;
+    background: #222222 url(art/trk/main/lf_trk_main_bg.svg) center / cover no-repeat; image-rendering: pixelated; }
+  #boot b { font: 400 min(13vw, 23vh) 'Leckerli One', cursive; color: #A4232E;
+    /* Cream outline made of shadows: Chromium 92 on the Pi has no paint-order, and a text stroke there covered the letters. */
+    text-shadow: 0.045em 0 0 #EFEBEA, -0.045em 0 0 #EFEBEA, 0 0.045em 0 #EFEBEA, 0 -0.045em 0 #EFEBEA, 0.032em 0.032em 0 #EFEBEA, -0.032em 0.032em 0 #EFEBEA, 0.032em -0.032em 0 #EFEBEA, -0.032em -0.032em 0 #EFEBEA, 0.07em 0.12em 0 #222222; }
+  #boot span { font: 700 min(3.5vw, 5vh) 'Barlow Condensed', sans-serif; color: #EFEBEA; letter-spacing: 0.15em; text-shadow: 0 0.1em 0 #222222; }
 </style>
 </head>
 <body>
-<div id="boot">LA FAVORITA</div>
+<div id="boot"><b>La Favorita</b><span>CARICAMENTO…</span></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

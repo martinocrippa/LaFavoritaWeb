@@ -4,6 +4,7 @@
 // its art before it replaces the current one. Progress is saved after every change (spec §4.3),
 // never during a race.
 
+import { showLoading } from './screens/loading.ts';
 import type { Container, Renderer } from 'pixi.js';
 import { content, type Difficulty } from './core/content.ts';
 import {
@@ -57,7 +58,14 @@ export class Game {
   /** Builds the next screen, then swaps it in (a newer request wins over a slower older one). */
   private go(make: () => Promise<Screen>): void {
     const token = ++this.loading;
+    // The waiting screen when building takes more than a moment (menus are quick; a race is not, on the Pi).
+    const slow = setTimeout(() => showLoading(true), 300);
+    const done = () => {
+      clearTimeout(slow);
+      if (token === this.loading) showLoading(false);
+    };
     make()
+      .finally(done)
       .then((screen) => {
         if (token !== this.loading) {
           this.art.release(screen.root);

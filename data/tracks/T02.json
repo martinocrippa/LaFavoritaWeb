@@ -127,7 +127,8 @@
   "lf_prop_chevron",
   "lf_prop_cypress",
   "lf_prop_pieve",
-  "lf_prop_pieve_small"
+  "lf_prop_pieve_small",
+  "lf_prop_place_sign_t02"
  ],
  "props": [
   {
@@ -148,6 +149,13 @@
    "offset": 1.2,
    "height": 600,
    "mirrorRight": true
+  },
+  {
+   "$added": "INT-118 (D325): cartello CRETE SENESI",
+   "segment": 62,
+   "asset": "lf_prop_place_sign_t02",
+   "offset": -1.5,
+   "height": 1000
   },
   {
    "segment": 66,

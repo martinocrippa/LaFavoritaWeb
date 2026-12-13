@@ -693,7 +693,8 @@
   "lf_prop_jetty_rocks",
   "lf_prop_maritime_pine",
   "lf_prop_boathouse",
-  "lf_prop_marble_blocks"
+  "lf_prop_marble_blocks",
+  "lf_prop_place_sign_t06"
  ],
  "props": [
   {
@@ -4166,6 +4167,12 @@
    "asset": "lf_prop_maritime_pine",
    "offset": 3.18,
    "height": 4200
+  },
+  {
+   "segment": 4905,
+   "asset": "lf_prop_place_sign_t06",
+   "offset": -1.5,
+   "height": 1000
   },
   {
    "segment": 4950,
