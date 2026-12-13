@@ -47,19 +47,21 @@ const worker = (prefix: string, cache: string, files: string[]) => `// Generated
 const PREFIX = ${JSON.stringify(prefix)};
 const CACHE = ${JSON.stringify(cache)};
 const FILES = ${JSON.stringify(files)};
+// A new build takes over as soon as its files are stored (before, the old one served until every tab closed).
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(
-    keys.filter((k) => k.startsWith(PREFIX + '-') && k !== CACHE).map((k) => caches.delete(k)))));
+    keys.filter((k) => k.startsWith(PREFIX + '-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   const options = { ignoreSearch: true, ignoreVary: true, cacheName: CACHE };
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match('./', options)));
+    // Asked to the server every time (GitHub Pages lets browsers keep the page for 10 minutes: the old one showed).
+    e.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match('./', options)));
     return;
   }
   e.respondWith(caches.match(req, options).then((hit) => hit || fetch(req)));

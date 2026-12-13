@@ -9,7 +9,7 @@
 
 // Pixi without eval: required by the strict Content-Security-Policy in index.html.
 import 'pixi.js/unsafe-eval';
-import { Application, Container } from 'pixi.js';
+import { Application, Container, Graphics } from 'pixi.js';
 import { loadFonts } from './ui/fonts.ts';
 import { content, validateContent, type Difficulty } from './core/content.ts';
 import { InputManager } from './input/input.ts';
@@ -39,6 +39,10 @@ async function boot(): Promise<void> {
 
   const screen = new Container();
   app.stage.addChild(screen);
+  // Nothing outside the 16:9 frame: menu leaves and thrown objects flew over the dark bands (author 13/12).
+  const frame = new Graphics().rect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT).fill(0xffffff);
+  screen.addChild(frame);
+  screen.mask = frame;
   // Pixel art: drawn smaller and enlarged without smoothing it looks the same, at a fraction of the work.
   const k = Math.max(0.25, Math.min(1, Number(new URLSearchParams(location.search).get('scale')) || 1));
   if (k < 1) app.canvas.style.imageRendering = 'pixelated';

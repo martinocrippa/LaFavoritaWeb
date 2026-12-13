@@ -13,8 +13,13 @@
      never a fallback font (author 12/12: "una scrittina con un font del cazzo"). */
   @font-face { font-family: 'Leckerli One'; font-display: block; src: url(art/fonts/leckerli-one-latin-400-normal.woff2) format('woff2'); }
   @font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: block; src: url(art/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
-  #boot { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh;
-    background: #222222 url(art/trk/main/lf_trk_main_bg.svg) center / cover no-repeat; image-rendering: pixelated; }
+  /* 16:9 like the game, with the same dark bands around (author 13/12); sky and fields in flat colour while the
+     drawing loads, so the first frame is never grey. */
+  #boot { position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: auto; z-index: 10;
+    width: min(100vw, 177.78vh); height: min(100vh, 56.25vw);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh;
+    background: url(art/trk/main/lf_trk_main_bg.svg) center / cover no-repeat, linear-gradient(#6C9ED9 0 45%, #E0AE62 45% 72%, #E8D6B0 72%);
+    image-rendering: pixelated; }
   #boot b { font: 400 min(13vw, 23vh) 'Leckerli One', cursive; color: #A4232E;
     /* Cream outline made of shadows: Chromium 92 on the Pi has no paint-order, and a text stroke there covered the letters. */
     text-shadow: 0.045em 0 0 #EFEBEA, -0.045em 0 0 #EFEBEA, 0 0.045em 0 #EFEBEA, 0 -0.045em 0 #EFEBEA, 0.032em 0.032em 0 #EFEBEA, -0.032em 0.032em 0 #EFEBEA, 0.032em -0.032em 0 #EFEBEA, -0.032em -0.032em 0 #EFEBEA, 0.07em 0.12em 0 #222222; }
