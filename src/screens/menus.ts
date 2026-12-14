@@ -16,6 +16,7 @@ import { audio } from '../audio/audio.ts';
 import { CLIPS, type AnimTrack } from '../render/anim-tracks.ts';
 import { Rig } from '../render/rig.ts';
 import { FONT_COMIC } from '../ui/fonts.ts';
+import { popIn, popOut } from '../ui/pop.ts';
 
 const W = LOGICAL_WIDTH;
 const H = LOGICAL_HEIGHT;
@@ -52,6 +53,9 @@ const FACES: { who: string; x: number; y: number; dx: number; dy: number; tilt: 
   { who: 'alfonso', x: 420, y: 345, dx: -1, dy: 0.3, tilt: -0.35, t0: 3.35 },
 ];
 const FACE_SIZE = 112;
+/** Entrance and exit of the brawl faces (author 12/12): bounce in, shrink and fade out, squash at each
+ *  new expression (shown for moodSeconds). */
+const FACE_POP = { inSeconds: 0.28, overshoot: 2.2, outSeconds: 0.32, moodSeconds: 0.7, squashSeconds: 0.14, squash: 0.12 };
 /** Design's faces drawn for the brawl (D317, INT-108): head out of the dust, no cut or ring needed. */
 const RISSA_FACE_SIZE = 132;
 const rissaFace = (who: string, ex: Expression) => `lf_fx_rissa_face_${who}_${ex}`;
@@ -362,18 +366,25 @@ export class TitleScreen implements Screen {
         f.moods = this.crowd.get(who[(turn * this.faces.length + i) % who.length] as string) ?? f.moods;
       }
       const c = (t + FACE_CYCLE - f.slot.t0) % FACE_CYCLE;
-      const out = c < 0.2 ? c / 0.2 : c < FACE_OUT - 0.2 ? 1 : c < FACE_OUT ? (FACE_OUT - c) / 0.2 : 0;
-      f.s.visible = out > 0;
+      f.s.visible = c < FACE_OUT;
       if (!f.s.visible) return;
-      const mood = Math.floor(c / 0.7 + f.slot.t0 * 3) % f.moods.length;
+      const beat = c / FACE_POP.moodSeconds + f.slot.t0 * 3;
+      const mood = Math.floor(beat) % f.moods.length;
       f.face.texture = f.moods[mood]!;
-      // Pops out of the dust with a small overshoot, moving outwards, shaking while it shouts.
-      const pop = out < 1 ? out * (1 + 0.25 * Math.sin(out * Math.PI)) : 1;
+      // Comes out of the dust growing with a bounce and goes back shrinking and fading (author 12/12: they
+      // looked like cut-out photos pasted on and off), moving outwards, shaking while it shouts.
+      const going = popOut(FACE_OUT - c, FACE_POP.outSeconds);
+      const pop = c < FACE_POP.inSeconds ? popIn(c, FACE_POP.inSeconds, FACE_POP.overshoot) : going.scale;
+      const out = Math.min(1, c / FACE_POP.inSeconds, going.alpha);
       const back = (1 - out) * 30;
       const shake = Math.sin(t * 14 + f.slot.t0) * 1.5;
       f.s.position.set(f.slot.x - f.slot.dx * back + shake, f.slot.y - f.slot.dy * back);
       f.s.rotation = f.slot.tilt + Math.sin(t * 5 + f.slot.t0) * 0.08;
-      f.s.scale.set(pop);
+      f.s.alpha = Math.min(1, c / (FACE_POP.inSeconds * 0.5), going.alpha);
+      // A squash and stretch at every change of face, as if it shouted the new one out.
+      const since = (beat - Math.floor(beat)) * FACE_POP.moodSeconds;
+      const squash = since < FACE_POP.squashSeconds ? Math.sin((since / FACE_POP.squashSeconds) * Math.PI) * FACE_POP.squash : 0;
+      f.s.scale.set(pop * (1 + squash), pop * (1 - squash));
     });
   }
 

@@ -116,6 +116,8 @@ export interface Texts {
   podium: string;
   lap: string;
   pause: string;
+  /** Boards of the pause and end-of-race menus (author 12/12). */
+  raceMenu: { resume: string; retry: string; quit: string; next: string; track: string; vehicle: string };
   gameOver: string;
   pressStart: string;
   players: string;

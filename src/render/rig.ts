@@ -225,9 +225,20 @@ export class Rig {
     }
   }
 
+  /** Seconds since the rig started: the clock of the key tracks (`saw`, keyed `sine`), which take no offset. */
+  get time(): number {
+    return this.t;
+  }
+
   /** Clock of the group `id` (its own offset included): to match an event to one of its pulses. */
   clockOf(id: string): number {
     return this.t + (this.nodes.find((n) => n.el?.id === id)?.offset ?? 0);
+  }
+
+  /** How far the group `id` has moved this frame (tx, ty in drawing units): to carry its anchors along. */
+  shiftOf(id: string): [number, number] {
+    const n = this.nodes.find((m) => m.el?.id === id);
+    return n ? [n.c.position.x - n.c.pivot.x, n.c.position.y - n.c.pivot.y] : [0, 0];
   }
 
   /** Drawing height when `width` wide. */

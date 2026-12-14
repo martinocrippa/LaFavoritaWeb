@@ -14,7 +14,8 @@ import { heightAt, wrapZ, type Track } from '../engine/track.ts';
 import { COMBAT, PHYSICS, type Projectile, type RaceState, type Racer } from '../core/race.ts';
 import { content } from '../core/content.ts';
 import { WORLD_PIXEL, worldSize, type Rect } from './layout.ts';
-import { FX_ASSETS, type Fx, type FxWorld } from './fx.ts';
+import { FX_ASSETS, STOC_ASSETS, type Fx, type FxWorld } from './fx.ts';
+import { popIn } from '../ui/pop.ts';
 import type { TextureStore } from './textures.ts';
 import { FONT_UI } from '../ui/fonts.ts';
 import { Rig } from './rig.ts';
@@ -53,6 +54,24 @@ const DRIVER_FLUTTER = { frames: 6, cycle: 0.32 };
 const TURN_VIEWS = ['turn0b', 'turn1', 'turn1b', 'turn2'];
 /** Vehicle parts that do not move when the vehicle turns: the combine's header (author 11/12). */
 const STILL_GROUPS = ['header'];
+
+let shadowTex: Texture | null = null;
+/** The ground shadow under the vehicles: a soft dark ellipse, made once (R.groundShadow). */
+function groundShadow(): Texture {
+  if (shadowTex) return shadowTex;
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const g = c.getContext('2d')!;
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, R.groundShadow.color);
+  grad.addColorStop(0.55, R.groundShadow.color);
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  shadowTex = Texture.from(c);
+  return shadowTex;
+}
 
 /** Running animals and broken props use another drawing (art/props, art/characters/hen). */
 const FLEE_ASSET: Record<string, string> = {
@@ -177,8 +196,13 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
     return text && box ? { text, box: box.box, color: box.color, font: FONT_UI } : undefined;
   };
   const spins = (R.spin ?? {}) as Record<string, { frames: number; step: number; fps: number } | string>;
-  const want = (id: string, s: [number, number]) =>
-    jobs.push(
+  // What is not seen before the start (effects, shots, the computer's turn views) is rasterised after
+  // the race screen shows, one drawing after the other: on the Pi the race took about a minute to load
+  // (292 drawings for 8 racers on T02, author 13/12).
+  const later: (() => Promise<unknown>)[] = [];
+  const defer = (id: string, s: [number, number]) => later.push(() => load(id, s));
+  const want = (id: string, s: [number, number]) => jobs.push(load(id, s));
+  const load = (id: string, s: [number, number]) =>
       store.rasterize(id, s[0], s[1], { ...opt, label: labelOf(id) }).then(async (t) => {
         tex.sprites.set(id, t);
         tex.anchors.set(t, anchorOf(id));
@@ -189,8 +213,7 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
           for (const f of frames) tex.anchors.set(f, anchorOf(id));
           tex.spins.set(t, { frames, fps: spin.fps });
         }
-      }),
-    );
+      });
   for (const id of ids) want(id, propSize(id));
   // A sign with its own writing (T11: one drawing, three towns) is a texture of its own, `asset#text`.
   for (const p of track.def.props) {
@@ -203,16 +226,17 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
     }));
   }
   for (const id of Object.values(PICKUP_ASSET)) want(id, id.includes('prop') ? propSize(id) : size2('pickup'));
-  for (const id of Object.values(SHOT_ASSET)) want(id, size2('projectile'));
-  for (const id of HEN_SHOTS) if (store.has(id) && !Object.values(SHOT_ASSET).includes(id)) want(id, size2('projectile'));
-  for (const id of FX_ASSETS) want(id, size2('fx'));
+  for (const id of Object.values(SHOT_ASSET)) defer(id, size2('projectile'));
+  for (const id of HEN_SHOTS) if (store.has(id) && !Object.values(SHOT_ASSET).includes(id)) defer(id, size2('projectile'));
+  // Design's STOC! only when drawn (INT-119): no placeholder block over the player.
+  for (const id of FX_ASSETS) if (!STOC_ASSETS.includes(id) || store.has(id)) defer(id, size2('fx'));
   for (const id of EXHAUST_PUFFS) if (store.has(id)) want(id, size2('projectile'));
   for (const id of new Set(groundMarksOf(track)?.assets ?? [])) if (store.has(id)) want(id, size2('groundMark'));
   // The cloud weapon (D319 weapon_cloud): frames of the falling rain over its 0.7 s, and one with the
   // lightning lit; the cloud is drawn from the sprite pool, so frames stand in for the rig.
   const cloudTracks = CLIPS.weapon_cloud?.tracks ?? [];
   const rain = cloudTracks.filter((t) => t.target !== 'lightning');
-  jobs.push(
+  later.push(() =>
     Promise.all([
       ...Array.from({ length: CLOUD_RAIN.frames }, (_, k) =>
         store.rasterize('lf_wpn_cloud', size2('fx')[0], size2('fx')[1], { ...opt, pose: { tracks: rain, t: (k * CLOUD_RAIN.cycle) / CLOUD_RAIN.frames } }),
@@ -223,13 +247,13 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
       tex.cloud = frames;
     }),
   );
-  want('lf_wpn_agrojet_kit', size2('kit'));
-  for (const id of BOOST_FLAMES) if (store.has(id)) want(id, size2('projectile'));
+  defer('lf_wpn_agrojet_kit', size2('kit'));
+  for (const id of BOOST_FLAMES) if (store.has(id)) defer(id, size2('projectile'));
   // Speed pads (D323): the variants of the track's surface, sliced one piece per segment when drawn.
   for (const id of padAssets(track, (a) => store.has(a))) {
     jobs.push(store.rasterize(id, R.boost.padTexture[0] ?? 480, R.boost.padTexture[1] ?? 400, opt).then((t) => void tex.pads.push([id, t])));
   }
-  want('lf_fx_flame', size2('projectile'));
+  defer('lf_fx_flame', size2('projectile'));
   if (R.startArch && store.has(FINISH_ARCH)) want(FINISH_ARCH, size2('finishArch'));
   const lights: Texture[] = [];
   if (store.has(START_LIGHT)) {
@@ -273,22 +297,32 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
     const base = `lf_veh_${s}_rear`;
     const all = humans.has(s);
     const driverId = `lf_chr_${s}_rear`;
-    const [v0, turns, rights, driverFrames] = await Promise.all([
-      veh(base),
+    // The computer's drivers do not flutter (small and far, Pi budget) and their turn views come later.
+    const turnViews = () => Promise.all([
       Promise.all(TURN_VIEWS.map((view) => (store.has(`${base}_${view}`) ? veh(`${base}_${view}`, all) : null))),
       Promise.all(TURN_VIEWS.map((view) => (store.has(`${base}_${view}_right`) ? veh(`${base}_${view}_right`, all) : null))),
+    ]);
+    const [v0, views, driverFrames] = await Promise.all([
+      veh(base),
+      all ? turnViews() : null,
       store.has(driverId)
-        ? Promise.all(Array.from({ length: DRIVE_TRACKS.length ? DRIVER_FLUTTER.frames : 1 }, (_, k) => (k === 0
+        ? Promise.all(Array.from({ length: all && DRIVE_TRACKS.length ? DRIVER_FLUTTER.frames : 1 }, (_, k) => (k === 0
           ? one(driverId, [dw, dh])
           : store.rasterize(driverId, dw, dh, { ...opt, pose: { tracks: DRIVE_TRACKS, t: (k * DRIVER_FLUTTER.cycle) / DRIVER_FLUTTER.frames } }))))
         : Promise.resolve([] as Texture[]),
     ]);
     tex.anchors.set(v0, anchorOf(base));
+    // Until its turn views are there, a computer's vehicle shows the straight one (not mirrored).
+    const vehicle: Texture[] = TURN_VIEWS.map(() => v0);
+    vehicle.unshift(v0);
+    const right: (Texture | null)[] = vehicle.map((t, i) => (i ? t : null));
     // A missing view repeats the one before it (straight for the first turn view; none on the right).
-    const vehicle: Texture[] = [v0];
-    const right: (Texture | null)[] = [null];
-    turns.forEach((t, i) => vehicle.push(t ?? (vehicle[i] as Texture)));
-    rights.forEach((t, i) => right.push(t ?? right[i] ?? null));
+    const fill = ([turns, rights]: (Texture | null)[][]) => {
+      turns!.forEach((t, i) => (vehicle[i + 1] = t ?? (vehicle[i] as Texture)));
+      rights!.forEach((t, i) => (right[i + 1] = t ?? right[i] ?? null));
+    };
+    if (views) fill(views);
+    else later.push(() => turnViews().then(fill));
     tex.racers.set(s, {
       vehicle,
       right,
@@ -297,7 +331,11 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
       seat: { ...R.seat, y: driverOffset(s) },
     });
   }));
-  return tex;
+  /** Rasterises the rest, one after the other, once the race shows. */
+  const loadLater = async () => {
+    for (const job of later) await job();
+  };
+  return Object.assign(tex, { loadLater });
 }
 export type RaceTextures = Awaited<ReturnType<typeof loadRaceTextures>>;
 
@@ -318,12 +356,23 @@ const ARCH_SIZE = [1200, 560];
 const LIGHT_WIDTH = 300;
 
 /** Step of the start light: one red lamp more each countdown second, then green for the rest of the race. */
-/** Camera zoom-out factor: wide on the grid, back to 1 after the start (smoothstep). */
-export function startZoom(race: { countdown: number; time: number }): number {
+const smooth = (p: number) => {
+  const q = Math.min(1, Math.max(0, p));
+  return q * q * (3 - 2 * q);
+};
+
+/**
+ * Camera zoom-out factor (author 12/12): during the start lights the camera comes down from high above
+ * (`from`) to the grid view (`factor`), then after the start eases in to the race view (`cruise`, a little
+ * wider than the old 1 so more road shows).
+ */
+export function startZoom(race: { countdown: number; countdownTotal: number; time: number }): number {
   const z = R.startZoom;
-  if (race.countdown > 0) return z.factor;
-  const p = Math.min(1, Math.max(0, (race.time - z.holdSeconds) / z.easeSeconds));
-  return z.factor + (1 - z.factor) * p * p * (3 - 2 * p);
+  if (race.countdown > 0) {
+    const total = Math.max(0.001, race.countdownTotal);
+    return z.from + (z.factor - z.from) * smooth((total - race.countdown) / (total * z.descentShare));
+  }
+  return z.factor + (z.cruise - z.factor) * smooth((race.time - z.holdSeconds) / z.easeSeconds);
 }
 
 /**
@@ -374,6 +423,8 @@ export class RaceView {
   private readonly h: number;
   private scroll = 0;
   private roadW = 2000;
+  /** Width of the view in its 16:9 layout (world pixels): sets the horizontal scale of the road. */
+  private readonly sw: number;
   private ground2: { x: number; y: number } | null = null;
   private shown: { x: number; y: number } | null = null;
   private horizon: number | null = null;
@@ -393,13 +444,16 @@ export class RaceView {
   readonly follow: number;
   private readonly tex: RaceTextures;
 
-  constructor(rect: Rect, follow: number, tex: RaceTextures) {
+  /** `scaleWidth`: the view's width in the 16:9 layout, when it is drawn wider (INT-123): the road keeps
+   *  its proportions and the sides show more countryside. */
+  constructor(rect: Rect, follow: number, tex: RaceTextures, scaleWidth = rect.width) {
     this.rect = rect;
     this.follow = follow;
     this.tex = tex;
     const size = worldSize(rect);
     this.w = size.width;
     this.h = size.height;
+    this.sw = Math.round(scaleWidth / WORLD_PIXEL);
     this.target = RenderTexture.create({ width: this.w, height: this.h, scaleMode: 'nearest' });
     this.display = new Sprite(this.target);
     this.display.position.set(rect.x, rect.y);
@@ -409,12 +463,16 @@ export class RaceView {
     this.skyRig = tex.skyRigs[follow] ?? null;
     this.sky = tex.sky && !this.skyRig ? new Sprite(tex.sky) : null;
     if (this.skyRig) {
-      this.skyRig.root.scale.set(this.w / this.skyRig.width, this.h / this.skyRig.height);
+      // Wider than its 16:9 drawing (INT-123), the sky grows evenly from the horizon instead of stretching.
+      const k = Math.max(this.w / this.skyRig.width, this.sw / this.skyRig.width);
+      this.skyRig.root.scale.set(k, (this.h / this.skyRig.height) * (k * this.skyRig.width / this.sw));
+      this.skyRig.root.position.set((this.w - this.skyRig.width * k) / 2, this.h - this.skyRig.height * this.skyRig.root.scale.y);
       this.world.addChild(this.skyRig.root);
     }
     if (this.sky) {
       this.sky.width = this.w;
-      this.sky.height = this.h;
+      this.sky.height = this.h * (this.w / this.sw);
+      this.sky.y = this.h - this.sky.height;
       this.world.addChild(this.sky);
     }
     const layerH = this.h * R.backgroundShareOfView;
@@ -452,6 +510,10 @@ export class RaceView {
     s.alpha = 1;
     s.tint = 0xffffff;
     s.rotation = 0;
+    // Pixi keeps the sign of scale.x when the width is set: a pooled sprite mirrored last frame (a right
+    // turn, a mirrored prop) stayed mirrored, and a negative width then un-mirrored it. Baldo's auger and
+    // Oscar's exhausts jumped from side to side (author 12/12).
+    s.scale.set(1, 1);
     s.anchor.set(0.5, 1);
     s.zIndex = this.used;
     return s;
@@ -517,7 +579,7 @@ export class RaceView {
     // playerBottomShare of the view (above the gauge band, INT-004): the vehicle stays on the road.
     const playerDistance = (zoom * cam.height * cameraDepth(fov)) / (2 * R.playerBottomShare - 1);
     const camZ = me.distance - playerDistance;
-    const view = { width: this.w, height: this.h };
+    const view = { width: this.w, height: this.h, scaleWidth: this.sw };
     this.track = track;
     // The others are as big as the player's vehicle when level with it: the world height that projects,
     // at the player's distance, to playerShareOfView of the view (author's playtest 11/12: they were
@@ -820,10 +882,11 @@ export class RaceView {
     const k = at.height / f.height;
     const p = f.t / f.life;
     const centre = at.y - f.lift * k;
-    let h = at.height * (1 + f.grow * p);
+    let h = at.height * (f.pop ? popIn(f.t, R.stoc.popSeconds, R.stoc.overshoot) : 1 + f.grow * p);
     // Off-road spray stays well visible beside the wheels (D263); the rest over the vehicle is see-through.
+    // The STOC! pop is the message itself: whole and opaque.
     const rule = SPRAY_ASSETS.has(f.asset) ? R.fxOverPlayer.spray : R.fxOverPlayer;
-    if (over > 0) h = Math.min(h, over * rule.maxShareOfVehicle);
+    if (over > 0 && !f.pop) h = Math.min(h, over * rule.maxShareOfVehicle);
     const s = this.place(this.tex.sprites.get(f.asset), at.x, centre, h, ps.clipY + at.height);
     if (!s) return;
     // The effect's centre at `lift` above the road. The drawings stand on their centre (manifest
@@ -832,7 +895,7 @@ export class RaceView {
     s.anchor.set(0.5, 0.5);
     s.y = Math.round(centre);
     s.rotation = f.rotation;
-    s.alpha = (p > 0.6 ? 1 - (p - 0.6) / 0.4 : 1) * (over > 0 ? rule.alpha : 1);
+    s.alpha = (p > 0.6 ? 1 - (p - 0.6) / 0.4 : 1) * (over > 0 && !f.pop ? rule.alpha : 1);
   }
 
   /** Screen point of the road at lap position z and lateral x, interpolated inside its segment. */
@@ -843,7 +906,7 @@ export class RaceView {
       const f = rel / L;
       const s = ps.near.scale + (ps.far.scale - ps.near.scale) * f;
       return {
-        x: ps.near.x + (ps.far.x - ps.near.x) * f + s * x * roadW * (this.w / 2),
+        x: ps.near.x + (ps.far.x - ps.near.x) * f + s * x * roadW * (this.sw / 2),
         y: Math.min(this.h, ps.near.y + (ps.far.y - ps.near.y) * f),
       };
     }
@@ -957,7 +1020,7 @@ export class RaceView {
     size *= r.character.scale;
     const t = this.tex.racers.get(r.character.subject);
     if (!t || size < 2 || bottom > clipY + size * 0.5) return;
-    if (this.used + 5 > this.pool.length) return;
+    if (this.used + 6 > this.pool.length) return;
     if (r.protect > 0 && Math.floor(time * R.flash.blinkHz) % 2 === 0) return;
     // Hit: the vehicle blinks red for hitBlinkSeconds (a single short tint went unnoticed).
     const sinceHit = COMBAT.hitFlashSeconds - r.hitFlash;
@@ -980,6 +1043,18 @@ export class RaceView {
     const sway = Math.sin((time / D.swayPeriod) * Math.PI * 2 + ph) * ((D.swayDegrees * Math.PI) / 180) * moving * own;
     const y = y0 - Math.max(0, bob);
     const roll = r.speed > 0 ? Math.floor(r.distance / D.rollStep) % D.rollPhases : 0;
+
+    // Soft shadow on the ground under the vehicle (author 12/12: the vehicles looked pasted on the road);
+    // it stays on the ground when the AgroJet lifts the vehicle.
+    const gs = R.groundShadow;
+    const shade = this.sprite(groundShadow());
+    if (shade) {
+      shade.anchor.set(0.5, 0.5);
+      shade.width = Math.round(size * gs.width);
+      shade.height = Math.max(2, Math.round(size * gs.height));
+      shade.position.set(x, Math.round(bottom + (1 - (this.tex.anchors.get(t.vehicle[0] as Texture) ?? 1)) * size - size * gs.lift));
+      shade.alpha = gs.alpha;
+    }
 
     if (r.jetT > 0) {
       const kit = this.place(this.tex.sprites.get('lf_wpn_agrojet_kit'), x, y - size * 0.15, size * 0.95, clipY + size);

@@ -7,6 +7,7 @@ import { Container, Sprite, Text, type Texture } from 'pixi.js';
 import menuJson from '../../art/ui/lf_ui_menu.json' with { type: 'json' };
 import titlesJson from '../../art/ui/lf_ui_titles.json' with { type: 'json' };
 import type { TextureStore } from '../render/textures.ts';
+import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../render/layout.ts';
 import { Rig } from '../render/rig.ts';
 import { CLIPS, trackValue } from '../render/anim-tracks.ts';
 import { BREEZE_BALE, BREEZE_BALE_W, BREEZE_LEAF_W, BREEZE_LEAVES, Breeze } from './breeze.ts';
@@ -14,7 +15,9 @@ import { BREEZE_BALE, BREEZE_BALE_W, BREEZE_LEAF_W, BREEZE_LEAVES, Breeze } from
 /** Backgrounds that move (Design, D313/INT-103): drawing id → its clip in lf_anim.json. */
 const BACKDROP_CLIP: Record<string, string> = { lf_trk_menu_bg: 'menu_bg', lf_trk_main_bg: 'menu_bg', lf_trk_garage_bg: 'garage_bg' };
 /** Backgrounds with the wind over them (author 11/12; garage too, INT-114(4)): leaves, hay and a rolling bale. */
-const BREEZY = new Set(['lf_trk_menu_bg', 'lf_trk_main_bg', 'lf_trk_garage_bg']);
+// Not the garage: inside a closed barn leaves and a rolling bale crossing the room made no sense (Design and
+// author 14/12); there the wind is only what passes outside the door, in Design's drawing.
+const BREEZY = new Set(['lf_trk_menu_bg', 'lf_trk_main_bg']);
 import { FONT_TITLE, FONT_UI } from '../ui/fonts.ts';
 import { content } from '../core/content.ts';
 import type { NavPress } from '../input/menu-nav.ts';
@@ -47,6 +50,22 @@ export class ArtSet {
     return this.store;
   }
 
+  /**
+   * A full-screen background (drawn 960 wide) that Design made wider than 16:9 (INT-123: the centre is the
+   * 16:9 picture, the sides show on wider windows): its width and left edge at the frame's height.
+   */
+  private wide(id: string, w: number, h?: number): { w: number; x: number } | null {
+    const e = this.store.entry(id);
+    if (!e || w !== LOGICAL_WIDTH || (h !== undefined && h !== LOGICAL_HEIGHT) || e.width / e.height < (LOGICAL_WIDTH / LOGICAL_HEIGHT) * 1.02) return null;
+    const ww = (LOGICAL_HEIGHT * e.width) / e.height;
+    return { w: ww, x: (LOGICAL_WIDTH - ww) / 2 };
+  }
+
+  /** Design's menu backgrounds are wider than 16:9 (INT-123): the menus fill a wide window too. */
+  get wideBackdrops(): boolean {
+    return !!this.wide('lf_trk_menu_bg', LOGICAL_WIDTH);
+  }
+
   /** Height of `id` drawn `w` wide. */
   heightOf(id: string, w: number): number {
     const e = this.store.entry(id);
@@ -55,7 +74,8 @@ export class ArtSet {
 
   async load(list: [id: string, w: number, res?: number][]): Promise<this> {
     await Promise.all(
-      list.map(async ([id, w, res = UI_RES]) => {
+      list.map(async ([id, w0, res = UI_RES]) => {
+        const w = this.wide(id, w0)?.w ?? w0;
         const clip = CLIPS[BACKDROP_CLIP[id] ?? ''];
         if (clip) {
           let b = this.building.get(id);
@@ -81,6 +101,12 @@ export class ArtSet {
    * clip (menu, main page, garage and podium, D313), else the still drawing.
    */
   backdrop(id: string, x: number, y: number, w: number, h?: number): Container {
+    const wide = x === 0 && y === 0 ? this.wide(id, w, h) : null;
+    if (wide) {
+      x = wide.x;
+      w = wide.w;
+      h = LOGICAL_HEIGHT;
+    }
     const rig = this.rigs.get(id);
     const back = rig ? rig.root : this.sprite(id, x, y, w, h);
     if (rig) {
@@ -92,6 +118,13 @@ export class ArtSet {
     const both = new Container();
     both.addChild(back, breeze.root);
     return both;
+  }
+
+  /** Where `backdrop(id, 0, 0, w)` puts the background, and its moving version if it has one. */
+  placed(id: string, w: number): { x: number; y: number; w: number; h: number; rig: Rig | null } {
+    const wide = this.wide(id, w);
+    const rig = this.rigs.get(id) ?? null;
+    return wide ? { x: wide.x, y: 0, w: wide.w, h: LOGICAL_HEIGHT, rig } : { x: 0, y: 0, w, h: this.heightOf(id, w), rig };
   }
 
   /** Moves the backgrounds shown on screen. */

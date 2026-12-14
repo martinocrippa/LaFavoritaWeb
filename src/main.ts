@@ -15,7 +15,7 @@ import { content, validateContent, type Difficulty } from './core/content.ts';
 import { InputManager } from './input/input.ts';
 import { TouchPad } from './input/touch.ts';
 import { TextureStore } from './render/textures.ts';
-import { LOGICAL_HEIGHT, LOGICAL_WIDTH, fitScreen } from './render/layout.ts';
+import { LOGICAL_HEIGHT, LOGICAL_WIDTH, fitScreen, onWideContent, setStageExtra, stageExtra, wideContentShown } from './render/layout.ts';
 import { Game } from './game.ts';
 
 const RACE_PARAMS = ['players', 'racers', 'track', 'seed', 'diff', 'auto', 'skip', 'perf'];
@@ -39,7 +39,8 @@ async function boot(): Promise<void> {
 
   const screen = new Container();
   app.stage.addChild(screen);
-  // Nothing outside the 16:9 frame: menu leaves and thrown objects flew over the dark bands (author 13/12).
+  // Nothing outside the stage: menu leaves and thrown objects flew over the dark bands (author 13/12).
+  // The stage is the 16:9 frame plus what a wider window shows on its sides (INT-123).
   const frame = new Graphics().rect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT).fill(0xffffff);
   screen.addChild(frame);
   screen.mask = frame;
@@ -47,17 +48,38 @@ async function boot(): Promise<void> {
   const k = Math.max(0.25, Math.min(1, Number(new URLSearchParams(location.search).get('scale')) || 1));
   if (k < 1) app.canvas.style.imageRendering = 'pixelated';
   const resize = () => {
-    const w = Math.round(window.innerWidth * k);
-    const h = Math.round(window.innerHeight * k);
+    // The layout size of the page (on the iPhone innerWidth/innerHeight still had the old orientation
+    // when the turn's resize came: the game stayed cut, with grey boxes, author 13/12).
+    const cw = document.documentElement.clientWidth || window.innerWidth;
+    const ch = document.documentElement.clientHeight || window.innerHeight;
+    const w = Math.round(cw * k);
+    const h = Math.round(ch * k);
     app.renderer.resize(w, h);
-    app.canvas.style.width = `${window.innerWidth}px`;
-    app.canvas.style.height = `${window.innerHeight}px`;
+    app.canvas.style.width = `${cw}px`;
+    app.canvas.style.height = `${ch}px`;
     const f = fitScreen(w, h);
     screen.scale.set(f.scale);
     screen.position.set(f.x, f.y);
+    setStageExtra(f.extra);
+    mask();
   };
+  const mask = () => {
+    const e = wideContentShown() ? stageExtra() : 0;
+    frame.clear().rect(-e, 0, LOGICAL_WIDTH + 2 * e, LOGICAL_HEIGHT).fill(0xffffff);
+  };
+  onWideContent(mask);
   window.addEventListener('resize', resize);
+  window.visualViewport?.addEventListener('resize', resize);
+  // Safari settles the new size a moment after turning: measure again a few times.
+  window.addEventListener('orientationchange', () => [100, 350, 800].forEach((ms) => setTimeout(resize, ms)));
   resize();
+  // No zoom on phones (Safari ignores user-scalable=no): pinch and double tap do nothing.
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
+  let lastTap = 0;
+  document.addEventListener('touchend', (e) => {
+    if (e.timeStamp - lastTap < 350) e.preventDefault();
+    lastTap = e.timeStamp;
+  }, { passive: false });
 
   const store = await TextureStore.load(import.meta.env.BASE_URL);
   const input = new InputManager();

@@ -23,7 +23,9 @@ import { MenuScreen, ModeScreen, OptionsScreen, PasswordScreen, TitleScreen, Tra
 import { PodiumScreen, StandingsScreen, raceAwards } from './screens/podium.ts';
 import { audio } from './audio/audio.ts';
 import { ControlsScreen } from './screens/controls.ts';
+import { setWideContent } from './render/layout.ts';
 import { RaceScreen, trackBuilt, type RaceSetupOptions } from './screens/race-screen.ts';
+import type { RaceExit } from './screens/race-menu.ts';
 
 export class Game {
   private readonly stage: Container;
@@ -77,6 +79,8 @@ export class Game {
           this.current.destroy();
         }
         this.current = screen;
+        // A race fills a window wider than 16:9; the menus once Design's backgrounds are wide (INT-123).
+        setWideContent(screen instanceof RaceScreen || this.art.wideBackdrops);
         this.stage.addChildAt(screen.root, 0);
         this.nav.reset();
       })
@@ -163,9 +167,9 @@ export class Game {
 
   // ------------------------------------------------------------ races
 
-  private race(opts: RaceSetupOptions, done: (race: RaceState) => void): void {
+  private race(opts: RaceSetupOptions, done: (race: RaceState, exit: RaceExit) => void): void {
     this.go(async () => {
-      const screen = await RaceScreen.create(this.renderer, this.store, this.input, opts, done);
+      const screen = await RaceScreen.create(this.renderer, this.store, this.art, this.input, opts, done);
       if (import.meta.env.DEV) this.debug = screen.debug;
       return screen;
     });
@@ -174,9 +178,17 @@ export class Game {
   singleRace(track: string, difficulty: Difficulty): void {
     const seed = seedNow();
     const field = raceField(this.humans(), difficulty.racers, new Rng(seed));
-    this.race({ trackId: track, field, humans: this.picks.length, difficulty, seed }, (race) => {
-      updateRecords(this.save, race, track);
-      this.persist();
+    this.race({ trackId: track, field, humans: this.picks.length, difficulty, seed }, (race, exit) => {
+      // A race left from the pause has no result.
+      if (race.over) {
+        updateRecords(this.save, race, track);
+        this.persist();
+      }
+      // End-of-race and pause menus (author 12/12).
+      if (exit === 'retry') return this.singleRace(track, difficulty);
+      if (exit === 'track') return this.go(() => TrackScreen.create(this.art, this.save, trackBuilt, (t) => this.singleRace(t, difficulty), () => this.mode()));
+      if (exit === 'vehicle') return this.garage(this.players);
+      if (exit === 'quit') return this.menu();
       const top = raceResults(race).slice(0, 3).map((r) => r.character);
       this.go(() => PodiumScreen.create(this.art, track, top, raceAwards(race), () => this.menu(), this.humans()));
     });
@@ -186,7 +198,10 @@ export class Game {
     const difficulty = content.rules.difficulties.find((d) => d.id === run.difficulty) as Difficulty;
     const track = run.tracks[run.next] as string;
     // The same field for the whole championship; each race its own seed.
-    this.race({ trackId: track, field: run.field, humans: run.humans.length, difficulty, seed: run.seed + run.next * 7919 }, (race) => {
+    this.race({ trackId: track, field: run.field, humans: run.humans.length, difficulty, seed: run.seed + run.next * 7919, championship: true }, (race, exit) => {
+      // From the pause: the same race again, or the main menu (the championship stays saved to resume).
+      if (exit === 'retry') return this.championshipRace(run);
+      if (exit === 'quit') return this.menu();
       const results = raceResults(race);
       addChampionshipRace(run, results);
       updateRecords(this.save, race, track);
@@ -209,7 +224,9 @@ export class Game {
   directRace(opts: RaceSetupOptions, sources: SourceId[]): void {
     this.input.devices.length = 0;
     this.input.devices.push(...sources.map((s) => deviceOf(s, this.save.settings.controls.kb1, this.save.settings.controls.kb2, this.save.settings.controls.pad)));
-    this.race(opts, (race) => {
+    this.race(opts, (race, exit) => {
+      if (exit === 'retry') return this.directRace(opts, sources);
+      if (exit !== 'next') return this.title();
       const top = raceResults(race).slice(0, 3).map((r) => r.character);
       this.go(() => PodiumScreen.create(this.art, opts.trackId, top, raceAwards(race), () => this.title(), opts.field.slice(0, opts.humans)));
     });

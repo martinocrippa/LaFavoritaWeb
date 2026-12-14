@@ -74,14 +74,15 @@ export class TitleCard {
    * Shows `text` in the style of title `id` for `hold` seconds (Infinity: until hidden); showing the
    * same thing again does nothing.
    */
-  show(id: TitleId, text: string, hold: number): void {
-    const key = `${id}|${text}`;
+  show(id: TitleId, text: string, hold: number, cy?: number): void {
+    const key = `${id}|${text}|${cy ?? ''}`;
     if (key === this.key) return;
     this.key = key;
     this.t = 0;
     this.hold = hold;
     const spec = SPECS[id];
-    const screen = spec.screen ?? { cx: 480, cy: 200, maxWidth: 820 };
+    // `cy` moves the title up or down (the pause title over its menu), in 960×540 units.
+    const screen = { ...(spec.screen ?? { cx: 480, cy: 200, maxWidth: 820 }), ...(cy !== undefined ? { cy } : {}) };
     const k = this.k;
     this.root.position.set(this.width * (screen.cx / 960), this.height * (screen.cy / 540));
     for (const c of this.words.removeChildren()) c.destroy({ children: true });

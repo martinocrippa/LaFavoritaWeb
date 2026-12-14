@@ -12,6 +12,8 @@ import { content } from '../core/content.ts';
 import type { NavPress, SourceId } from '../input/menu-nav.ts';
 import { CLIPS, type AnimEvent } from '../render/anim-tracks.ts';
 import { LOGICAL_WIDTH } from '../render/layout.ts';
+import { audio } from '../audio/audio.ts';
+import { popIn, popOut } from '../ui/pop.ts';
 import { Rig } from '../render/rig.ts';
 import { rollTread } from '../render/textures.ts';
 import renderJson from '../../data/render.json' with { type: 'json' };
@@ -26,6 +28,15 @@ const DRIVER_CLIP = CLIPS['garage_idle'];
 /** Seconds the picked driver's line stays in the bubble (INT-114(9): at least 2.5 s); after the first
  *  second a confirm goes on at once. */
 const LINE_SECONDS = 2.5;
+const BACKDROP = 'lf_trk_garage_bg';
+const DOOR_CLIP = CLIPS['garage_bg'];
+/**
+ * The hen outside the barn door (Design D331, INT-124): every 24 s of the rig's clock it flies in clumsily
+ * and hangs in the sky, flapping, from 16 to 20 s (left of the drivers' bubble, free with every driver);
+ * then it says "Cocodè!" (texts.json henSquawk, as the menu hen) with its sound. It looks left: the word
+ * goes above and to the left of the beak (`ahead` px left, `lift` px up), away from the bubble.
+ */
+const DOOR_HEN = { group: 'door-hen', beak: 'door-hen-beak', round: 24, squawks: [16.5, 18.5], wordSeconds: 1.3, inSeconds: 0.2, outSeconds: 0.3, size: 20, ahead: 4, lift: 4, gain: 0.25, pan: 0.2 };
 
 interface Puff {
   o: Sprite | Text;
@@ -39,6 +50,8 @@ interface Puff {
   s1: number;
   fade: boolean;
   pop: number;
+  /** Degrees turned over the whole life (the hay falling through the door tumbles). */
+  spin?: number;
 }
 
 export interface PlayerPick {
@@ -58,6 +71,14 @@ export class GarageScreen implements Screen {
   private readonly line: Text;
   private readonly puffs = new Container();
   private live: Puff[] = [];
+  /** What comes in through the barn door (garage_bg events): lives on when the driver changes. */
+  private readonly door = new Container();
+  private doorLive: Puff[] = [];
+  private doorAt = -1;
+  private readonly henWord: Text;
+  /** Seconds since the hen's last "Cocodè!" (negative: none on screen). */
+  private henT = -1;
+  private henClock = -1;
   /** Next time of each group of events (events with the same rhythm go off together). */
   private timers = new Map<string, number>();
   private index = 0;
@@ -84,7 +105,7 @@ export class GarageScreen implements Screen {
       ['lf_ui_btn_left', 30],
       ['lf_ui_btn_right', 30],
       ['lf_ui_btn_a', 30],
-      ...(VEHICLE_CLIP?.events ?? []).filter((e) => e.asset).map((e) => [e.asset!, 90] as [string, number]),
+      ...[...(VEHICLE_CLIP?.events ?? []), ...(DOOR_CLIP?.events ?? [])].filter((e) => e.asset).map((e) => [e.asset!, 90] as [string, number]),
       ...[1, 2, 3, 4].map((n) => [`lf_ui_player_p${n}`, 44] as [string, number]),
     ]);
     const g = new GarageScreen(art, players, onDone, onBack);
@@ -97,7 +118,15 @@ export class GarageScreen implements Screen {
     this.players = players;
     this.onDone = onDone;
     this.onBack = onBack;
-    this.root.addChild(art.backdrop('lf_trk_garage_bg', 0, 0, LOGICAL_WIDTH));
+    this.root.addChild(art.backdrop(BACKDROP, 0, 0, LOGICAL_WIDTH));
+    this.henWord = new Text({
+      text: content.texts.henSquawk ?? '',
+      resolution: 2,
+      style: { fontFamily: FONT_COMIC, fontSize: DOOR_HEN.size, fill: '#EFEBEA', stroke: { color: '#222222', width: 4, join: 'round' } },
+    });
+    this.henWord.anchor.set(1, 1);
+    this.henWord.visible = false;
+    this.root.addChild(this.door, this.henWord);
     this.root.addChild(this.stage);
     const banner = art.sprite('lf_ui_banner', 20, 20, 250);
     this.root.addChild(banner);
@@ -207,7 +236,12 @@ export class GarageScreen implements Screen {
         } else this.timers.set(key, next);
       }
     }
-    this.live = this.live.filter((p) => {
+    this.live = this.advance(this.live, dt);
+  }
+
+  /** Moves puffs along their life; returns the ones still alive. */
+  private advance(list: Puff[], dt: number): Puff[] {
+    return list.filter((p) => {
       p.t += dt;
       const k = p.t / p.life;
       if (k >= 1) {
@@ -219,8 +253,56 @@ export class GarageScreen implements Screen {
       p.o.scale.set(p.o instanceof Text ? s : s / p.o.texture.width);
       p.o.position.set(p.x + p.dx * k, p.y - p.rise * k);
       p.o.alpha = p.fade ? 1 - k * k : 1;
+      if (p.spin) p.o.angle = p.spin * k;
       return true;
     });
+  }
+
+  /** The barn door (D331): hay that comes in and falls on the floor, the hen that stops and squawks. */
+  private stepDoor(dt: number): void {
+    const box = this.art.placed(BACKDROP, LOGICAL_WIDTH);
+    const anchors = DOOR_CLIP?.anchors?.[BACKDROP] ?? {};
+    const between = (r: number[] | undefined) => (r ? (r[0] ?? 0) + Math.random() * ((r[1] ?? 0) - (r[0] ?? 0)) : 0);
+    for (const e of DOOR_CLIP?.events ?? []) {
+      const a = anchors[e.at];
+      if (e.type !== 'fx' || !e.asset || !a) continue;
+      if (this.doorAt < 0) this.doorAt = this.t + e.every * Math.random();
+      if (this.t < this.doorAt) continue;
+      this.doorAt = this.t + e.every + (Math.random() * 2 - 1) * (e.jitter ?? 0);
+      const o = this.art.sprite(e.asset, 0, 0, 90);
+      o.anchor.set(0.5);
+      const size = Array.isArray(e.size) ? e.size : [e.size ?? 40, e.size ?? 40];
+      this.door.addChild(o);
+      this.doorLive.push({
+        o, t: 0, life: e.life, x: box.x + (a[0] ?? 0) * box.w, y: box.y + (a[1] ?? 0) * box.h,
+        dx: between(e.drift), rise: e.rise ?? 0, s0: size[0] ?? 40, s1: size[1] ?? 40, fade: !!e.fade, pop: 0, spin: between(e.rot),
+      });
+    }
+    this.doorLive = this.advance(this.doorLive, dt);
+    const rig = box.rig;
+    const beak = anchors[DOOR_HEN.beak];
+    if (!rig || !beak) return;
+    // The flight is a `saw` track, which runs on the rig's own clock (clockOf adds the group's offset, used by pulses only).
+    const clock = rig.time % DOOR_HEN.round;
+    if (this.henClock >= 0 && DOOR_HEN.squawks.some((s) => this.henClock < s && clock >= s)) {
+      this.henT = 0;
+      audio.play('fire:hen', DOOR_HEN.gain, DOOR_HEN.pan);
+    }
+    this.henClock = clock;
+    if (this.henT < 0) return;
+    this.henT += dt;
+    const left = DOOR_HEN.wordSeconds - this.henT;
+    this.henWord.visible = left > 0 && !!this.henWord.text;
+    if (!this.henWord.visible) {
+      this.henT = -1;
+      return;
+    }
+    const [tx, ty] = rig.shiftOf(DOOR_HEN.group);
+    this.henWord.position.set(box.x + ((beak[0] ?? 0) + tx / rig.width) * box.w, box.y + ((beak[1] ?? 0) + ty / rig.height) * box.h - DOOR_HEN.lift);
+    this.henWord.x -= DOOR_HEN.ahead;
+    const out = popOut(left, DOOR_HEN.outSeconds);
+    this.henWord.scale.set(popIn(this.henT, DOOR_HEN.inSeconds) * out.scale);
+    this.henWord.alpha = out.alpha;
   }
 
   private spawn(e: AnimEvent, anchors: Record<string, number[]>): void {
@@ -278,6 +360,7 @@ export class GarageScreen implements Screen {
     });
     this.driver?.update(dt);
     this.stepPuffs(dt);
+    this.stepDoor(dt);
     if (this.sayT >= 0) {
       this.sayT += dt;
       const k = Math.min(1, Math.max(0, (this.sayT - 0.25) / 0.15));

@@ -20,6 +20,9 @@ export interface Camera {
 export interface ViewSize {
   width: number;
   height: number;
+  /** Width that sets the horizontal scale (default `width`): a view widened past 16:9 shows more of the
+   *  countryside on its sides instead of a stretched road (author 14/12, INT-123). */
+  scaleWidth?: number;
 }
 
 export interface ScreenPoint {
@@ -69,14 +72,15 @@ export function projectRoad(track: Track, cam: Camera, view: ViewSize, drawDista
   const camY = heightAt(track, camZ + playerDist) + cam.height;
 
   const W2 = view.width / 2;
+  const S2 = (view.scaleWidth ?? view.width) / 2;
   const H2 = view.height / 2;
   const project = (worldX: number, worldY: number, worldZ: number): ScreenPoint => {
     const cz = worldZ;
     const scale = depth / cz;
     return {
-      x: Math.round(W2 + scale * worldX * W2),
+      x: Math.round(W2 + scale * worldX * S2),
       y: Math.round(H2 - scale * (worldY - camY) * H2),
-      w: Math.round(scale * roadW * W2),
+      w: Math.round(scale * roadW * S2),
       scale,
     };
   };
@@ -123,7 +127,7 @@ export function placeSprite(
   const s = ps.near.scale + (ps.far.scale - ps.near.scale) * a;
   const cx = ps.near.x + (ps.far.x - ps.near.x) * a;
   return {
-    x: cx + s * offset * roadHalfWidth * (view.width / 2),
+    x: cx + s * offset * roadHalfWidth * ((view.scaleWidth ?? view.width) / 2),
     y: ps.near.y + (ps.far.y - ps.near.y) * a,
     height: worldHeight * s * (view.height / 2),
   };

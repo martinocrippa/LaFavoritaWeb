@@ -33,6 +33,8 @@ export interface Fx {
   phase?: number;
   /** Coming down, the feather rocks from side to side by this angle (radians) instead of spinning. */
   rock?: number;
+  /** Comic pop (STOC!): grows in with a bounce, drawn whole over the player's own vehicle. */
+  pop?: boolean;
 }
 
 /** Design's effect drawings by kind (INT-063, D269): one of the variants at random, so they do not repeat. */
@@ -65,7 +67,10 @@ const H = renderJson.fxWorldHeight;
  *  air drag, sway and its frequency, size (world units), life (s), puff size (share of an impact), rocking
  *  angle while they flutter down (radians). */
 const HEN_BURST = { feathers: 18, rise: 1600, gravity: 2600, fallSpeed: 170, spread: 0.9, drag: 2.2, sway: 0.16, swayHz: 1.1, size: 130, life: 3.2, puff: 0.7, rock: 0.9 };
-export const FX_ASSETS = [...Object.values(KIND).flat(), 'lf_fx_explosion', 'lf_fx_impact', 'lf_fx_sparks', 'lf_fx_debris_wood', 'lf_fx_smoke_dark', 'lf_fx_smoke_light', 'lf_fx_dust', 'lf_fx_feather_white', 'lf_fx_feather_chestnut', 'lf_fx_feather_light', 'lf_fx_offroad_grass', 'lf_fx_offroad_mud', 'lf_fx_snow', 'lf_fx_splash'];
+/** Design's STOC! for the hits of an opponent (INT-119); shown only when the drawings are there. */
+export const STOC_ASSETS = n('lf_fx_stoc', 2);
+const STOC = renderJson.stoc;
+export const FX_ASSETS = [...Object.values(KIND).flat(), ...STOC_ASSETS, 'lf_fx_explosion', 'lf_fx_impact', 'lf_fx_sparks', 'lf_fx_debris_wood', 'lf_fx_smoke_dark', 'lf_fx_smoke_light', 'lf_fx_dust', 'lf_fx_feather_white', 'lf_fx_feather_chestnut', 'lf_fx_feather_light', 'lf_fx_offroad_grass', 'lf_fx_offroad_mud', 'lf_fx_snow', 'lf_fx_splash'];
 /** Off-road spray by verge terrain (INT-025). */
 const SPRAY: Record<string, string> = { dust: 'lf_fx_dust', sand: 'lf_fx_dust', gravel: 'lf_fx_dust', grass: 'lf_fx_offroad_grass', mud: 'lf_fx_offroad_mud', snow: 'lf_fx_snow', water: 'lf_fx_splash' };
 const SPRAY_EVERY = 0.12;
@@ -104,6 +109,8 @@ export class FxWorld {
   private lastMark = new Map<number, { z: number; x: number } | null>();
   /** Seconds of wheel spin left after a boost starts, per racer slot (author 12/12). */
   private burn = new Map<number, number>();
+  /** Race time of the last STOC! over each player. */
+  private stocAt = new Map<number, number>();
   private skidSmokeT = 0;
   private skidMarkT = 0;
   private smokeT = 0;
@@ -112,6 +119,18 @@ export class FxWorld {
   private add(f: Partial<Fx> & { asset: string; z: number; x: number; height: number; life: number }): void {
     if (this.list.length >= MAX_FX) this.list.shift();
     this.list.push({ lift: 0, rise: 0, grow: 0, spin: 0, rotation: 0, t: 0, dz: 0, dx: 0, ...f });
+  }
+
+  /** STOC! over a human player hit by an opponent: on the side contact either may be the one hit, on a
+   *  rear-end the one in front; at most one every STOC.cooldown seconds per player. */
+  private stoc(race: RaceState, e: RaceEvent, r: Racer | undefined): void {
+    const o = e.other !== undefined ? race.racers[e.other] : undefined;
+    const hit = e.item === 'rear' ? [o] : [r, o];
+    for (const v of hit) {
+      if (!v?.human || (this.stocAt.get(v.slot) ?? -Infinity) > race.time - STOC.cooldown) continue;
+      this.stocAt.set(v.slot, race.time);
+      this.add({ asset: pick(STOC_ASSETS), z: v.distance - 1, x: v.x, lift: STOC.lift, height: STOC.height, life: STOC.life, pop: true, follow: v.slot, dz: -1, dx: 0 });
+    }
   }
 
   /** Turns the simulation events of this frame into effects. */
@@ -165,6 +184,7 @@ export class FxWorld {
           }
           break;
         case 'bump':
+          this.stoc(race, e, r);
           // Contacts must be seen (author's playtest 11/12, D258): a comic impact star with sparks
           // where the two vehicles touch; on a rear-end also the skid of the one that brakes.
           if (e.item !== 'rear') {

@@ -6,6 +6,7 @@
 // The portrait always moves (D: "deve far sentire sforzo e colpi"): engine tremble, shake on hits.
 
 import { Container, Graphics, Sprite, Text, type Texture, type TextStyleOptions } from 'pixi.js';
+import { popIn, popOut } from './pop.ts';
 import { FONT_BUBBLE, FONT_UI } from './fonts.ts';
 import { climbOf, engineRpm } from '../audio/audio.ts';
 import { COMBAT, PHYSICS, lapLabel, maxSpeedOf, type RaceEvent, type RaceState, type Racer } from '../core/race.ts';
@@ -67,7 +68,7 @@ const TOUCH_MAP_Y = 76;
 /** Race titles (countdown, start cry, finish, win/lose) at this share of Design's size. */
 const RACE_TITLE_SCALE = 0.7;
 const RED_FLASH = { color: '#FF2A1A', alpha: 0.38, seconds: 0.35 };
-const HIT_LINE = { seconds: 1.8, every: 6 };
+const HIT_LINE = { seconds: 1.8, every: 6, inSeconds: 0.22, outSeconds: 0.3 };
 
 export function formatTime(t: number): string {
   const m = Math.floor(t / 60);
@@ -205,6 +206,9 @@ export class RaceHud {
     this.saidText.anchor.set(0.5);
     this.saidText.position.set(bubble.x + bubble.width / 2, bubble.y + bubble.height * 0.45);
     this.said.addChild(bubble, this.saidText);
+    // It grows from its tail corner, by the portrait (pop in, shrink out).
+    this.said.pivot.set(bubble.x, bubble.y);
+    this.said.position.set(bubble.x, bubble.y);
     this.said.visible = false;
     this.root.addChild(this.said);
 
@@ -437,6 +441,12 @@ export class RaceHud {
     this.flash.alpha = (this.flashT / RED_FLASH.seconds) * RED_FLASH.alpha;
     this.saidT = Math.max(0, this.saidT - dt);
     this.said.visible = this.saidT > 0;
+    if (this.said.visible) {
+      // Pops in with a bounce and shrinks away fading (author 12/12: it was switched on and off).
+      const going = popOut(this.saidT, HIT_LINE.outSeconds);
+      this.said.scale.set(popIn(HIT_LINE.seconds - this.saidT, HIT_LINE.inSeconds) * going.scale);
+      this.said.alpha = going.alpha;
+    }
 
     // Feathers while blinded.
     const blind = r.blindT > 0 && r.human;

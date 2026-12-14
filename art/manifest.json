@@ -4465,6 +4465,36 @@
       "contractVersion": 1
     },
     {
+      "id": "lf_fx_stoc_1",
+      "path": "art/fx/lf_fx_stoc_1.svg",
+      "family": "fx",
+      "subject": "stoc",
+      "view": "1",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_fx_stoc_2",
+      "path": "art/fx/lf_fx_stoc_2.svg",
+      "family": "fx",
+      "subject": "stoc",
+      "view": "2",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1
+    },
+    {
       "id": "lf_fx_thrown_bolt",
       "path": "art/fx/lf_fx_thrown_bolt.svg",
       "family": "fx",
@@ -8475,7 +8505,7 @@
       "family": "trk",
       "subject": "garage",
       "view": "bg",
-      "width": 960,
+      "width": 1280,
       "height": 540,
       "anchor": {
         "x": 0.5,
@@ -8490,7 +8520,7 @@
       "family": "trk",
       "subject": "main",
       "view": "bg",
-      "width": 1280,
+      "width": 1706,
       "height": 720,
       "anchor": {
         "x": 0.5,
@@ -8505,7 +8535,7 @@
       "family": "trk",
       "subject": "menu",
       "view": "bg",
-      "width": 1280,
+      "width": 1706,
       "height": 720,
       "anchor": {
         "x": 0.5,

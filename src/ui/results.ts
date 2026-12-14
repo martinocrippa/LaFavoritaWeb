@@ -9,7 +9,7 @@ import { FONT_UI } from './fonts.ts';
 import { content } from '../core/content.ts';
 import { combatPoints, lapLabel, standings, type RaceState, type Racer } from '../core/race.ts';
 import { formatTime, PLAYER_COLORS, type HudArt } from './race-hud.ts';
-import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../render/layout.ts';
+import { LOGICAL_HEIGHT, LOGICAL_WIDTH, stageExtra } from '../render/layout.ts';
 
 type Column = 'pos' | 'name' | 'time' | 'combat';
 const B = boardJson;
@@ -45,7 +45,7 @@ export type BoardRow = Record<Column, [string, string]>;
 /** The chalk board with its four columns: race results, and the championship table between races. */
 export function showBoard(parent: Container, texture: Texture | undefined, headers: Record<Column, string>, rows: BoardRow[], frame?: { x: number; y: number; w: number }): Container {
   const root = new Container();
-  root.addChild(new Graphics().rect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT).fill({ color: '#222222', alpha: 0.55 }));
+  root.addChild(new Graphics().rect(-stageExtra(), 0, LOGICAL_WIDTH + 2 * stageExtra(), LOGICAL_HEIGHT).fill({ color: '#222222', alpha: 0.55 }));
   const [bw, bh] = B.viewBox as [number, number];
   // The board fits the logical screen (960×540) with a small margin, or the frame given (top-left and
   // width, under a title); k converts board units.

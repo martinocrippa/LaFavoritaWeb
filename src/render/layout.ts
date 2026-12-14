@@ -57,8 +57,49 @@ export function worldSize(view: Rect): { width: number; height: number } {
   return { width: Math.round(view.width / WORLD_PIXEL), height: Math.round(view.height / WORLD_PIXEL) };
 }
 
-/** Uniform scale and offset that fit the logical screen in a window, keeping 16:9 (letterbox). */
-export function fitScreen(windowWidth: number, windowHeight: number): { scale: number; x: number; y: number } {
-  const scale = Math.min(windowWidth / LOGICAL_WIDTH, windowHeight / LOGICAL_HEIGHT);
-  return { scale, x: Math.round((windowWidth - LOGICAL_WIDTH * scale) / 2), y: Math.round((windowHeight - LOGICAL_HEIGHT * scale) / 2) };
+/**
+ * Widest logical stage (21:9, author 14/12, INT-123): on a window wider than 16:9 the stage grows on the
+ * sides up to this width (no side bands); on a taller one it keeps 540 high with dark bands above and
+ * below (the author wants them, like a cinema screen). Menus, buttons and texts stay in the 960×540 frame.
+ */
+export const MAX_LOGICAL_WIDTH = 1280;
+
+/**
+ * Uniform scale and offset that fit the logical 960×540 frame in a window, and `extra`: logical pixels
+ * shown on each side of it (0 up to (MAX_LOGICAL_WIDTH - 960) / 2) when the window is wider than 16:9.
+ */
+export function fitScreen(windowWidth: number, windowHeight: number): { scale: number; x: number; y: number; extra: number } {
+  const scale = Math.min(windowHeight / LOGICAL_HEIGHT, windowWidth / LOGICAL_WIDTH);
+  const shown = Math.min(MAX_LOGICAL_WIDTH, windowWidth / scale);
+  return {
+    scale,
+    x: Math.round((windowWidth - LOGICAL_WIDTH * scale) / 2),
+    y: Math.round((windowHeight - LOGICAL_HEIGHT * scale) / 2),
+    extra: Math.max(0, Math.floor((shown - LOGICAL_WIDTH) / 2)),
+  };
+}
+
+let sideExtra = 0;
+let wideContent = false;
+let onWide: (() => void) | null = null;
+/** Whether the screen shown has something for the sides (a race, a menu on a wide background): otherwise
+ *  the sides stay dark, and the menu's leaves do not fly over them (author 13/12). */
+export function setWideContent(on: boolean): void {
+  if (on === wideContent) return;
+  wideContent = on;
+  onWide?.();
+}
+export function wideContentShown(): boolean {
+  return wideContent;
+}
+/** Called when the shown screen switches between 16:9 and wide content (main redraws the stage mask). */
+export function onWideContent(f: () => void): void {
+  onWide = f;
+}
+/** Logical pixels shown on each side of the 960×540 frame now (set on every resize). */
+export function stageExtra(): number {
+  return sideExtra;
+}
+export function setStageExtra(extra: number): void {
+  sideExtra = extra;
 }

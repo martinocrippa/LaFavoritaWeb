@@ -2393,7 +2393,7 @@
     },
     "menu_bg": {
       "appliesTo": "lf_trk_menu_bg + lf_trk_main_bg",
-      "note": "Design (D313): mini movimenti degli sfondi del menu e della pagina principale. Oggi Code li disegna come immagini ferme: servono come rig (rig.ts), come il garage.",
+      "note": "Design (D313): mini movimenti degli sfondi del menu e della pagina principale. Oggi Code li disegna come immagini ferme: servono come rig (rig.ts), come il garage. D330 (INT-123): i due fondali sono larghi 1706×720 (21:9); il centro 16:9 di prima è x 213–1493. Gli ancoraggi del vento restano al bordo sinistro del disegno largo.",
       "tracks": [
         {
           "target": "cloud-1",
@@ -2600,6 +2600,43 @@
           ]
         },
         {
+          "target": "olive-12",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 4.32,
+          "phase": 0.08,
+          "origin": [
+            0.5,
+            1
+          ],
+          "note": "D330: tre ulivi nelle fasce laterali dei fondali larghi (olive-12, 13 a sinistra, 14 a destra)"
+        },
+        {
+          "target": "olive-13",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 4.43,
+          "phase": 0.17,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "target": "olive-14",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 1.0,
+          "period": 4.54,
+          "phase": 0.26,
+          "origin": [
+            0.5,
+            1
+          ]
+        },
+        {
           "target": "chimney-smoke",
           "prop": "ty",
           "wave": "sine",
@@ -2764,7 +2801,7 @@
     },
     "garage_bg": {
       "appliesTo": "lf_trk_garage_bg",
-      "note": "Design (D313): mini movimenti del fienile del garage. Oggi è un'immagine ferma: serve come rig.",
+      "note": "Design (D313): mini movimenti del fienile del garage. Oggi è un'immagine ferma: serve come rig. D330 (INT-123): il fondale è largo 1280×540 (21:9); il centro 16:9 di prima è x 160–1120; l'ancoraggio della porta è ricalcolato sul disegno largo (0,62 → 0,59). D331 (approvato dall'autore 14/12): fuori dalla porta passano nuvole, foglie, un filo di fieno e ogni tanto la gallina door-hen che vola goffa (gruppi door-*, dietro la parete col buco della porta); dentro lampada, luce, polvere e il filo di fieno che entra e cade (evento door).",
       "tracks": [
         {
           "target": "lamp",
@@ -2859,13 +2896,236 @@
             0.5,
             1
           ]
+        },
+        {
+          "target": "door-cloud-1",
+          "prop": "x",
+          "wave": "sine",
+          "every": 50,
+          "keys": [
+            0,
+            90,
+            0
+          ],
+          "note": "D331: nuvole nel cielo fuori dalla porta"
+        },
+        {
+          "target": "door-cloud-2",
+          "prop": "x",
+          "wave": "sine",
+          "every": 70,
+          "phase": 0.4,
+          "keys": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "target": "door-leaf-1",
+          "prop": "tx",
+          "wave": "saw",
+          "every": 8,
+          "phase": 0,
+          "keys": [
+            0,
+            0,
+            0,
+            660
+          ],
+          "note": "D331: foglie portate dal vento che passano fuori dalla porta, da sinistra a destra; a riposo e fuori dal vano sono dietro la parete"
+        },
+        {
+          "target": "door-leaf-1",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 10,
+          "period": 1.3,
+          "phase": 0
+        },
+        {
+          "target": "door-leaf-1",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 45,
+          "period": 0.9,
+          "phase": 0,
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "door-leaf-2",
+          "prop": "tx",
+          "wave": "saw",
+          "every": 10,
+          "phase": 0.35,
+          "keys": [
+            0,
+            0,
+            0,
+            660
+          ]
+        },
+        {
+          "target": "door-leaf-2",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 8,
+          "period": 1.1,
+          "phase": 0.3
+        },
+        {
+          "target": "door-leaf-2",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 50,
+          "period": 0.8,
+          "phase": 0.2,
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "door-leaf-3",
+          "prop": "tx",
+          "wave": "saw",
+          "every": 13,
+          "phase": 0.7,
+          "keys": [
+            0,
+            0,
+            0,
+            660
+          ]
+        },
+        {
+          "target": "door-leaf-3",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 12,
+          "period": 1.5,
+          "phase": 0.6
+        },
+        {
+          "target": "door-leaf-3",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 40,
+          "period": 1.0,
+          "phase": 0.5,
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "door-hay-1",
+          "prop": "tx",
+          "wave": "saw",
+          "every": 15,
+          "phase": 0.55,
+          "keys": [
+            0,
+            0,
+            0,
+            660
+          ],
+          "note": "filo di fieno"
+        },
+        {
+          "target": "door-hay-1",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 6,
+          "period": 1.7,
+          "phase": 0
+        },
+        {
+          "target": "door-hay-1",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 15,
+          "period": 1.4,
+          "phase": 0,
+          "origin": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "target": "door-hen",
+          "prop": "tx",
+          "wave": "saw",
+          "every": 24,
+          "phase": 0,
+          "keys": [
+            0,
+            0,
+            0,
+            0,
+            -380,
+            -380,
+            -760
+          ],
+          "note": "D331 (autore 14/12, rivisto): la gallina vola goffa nel cielo fuori dalla porta, da destra a sinistra, ogni 24 s del suo orologio (Rig.clockOf('door-hen')): 0–12 s nascosta dietro la parete a destra, 12–16 entra in volo (passa dietro al fumetto del pilota), 16–20 sta ferma a mezz'aria sbattendo le ali nel cielo libero a sinistra del fumetto (schermo 960: x 599–681, y 90–148, libero con tutti i 12 piloti e mezzi), 20–24 riparte ed esce a sinistra dietro la parete. Guarda a sinistra. Punto del becco: ancoraggio door-hen-beak (a riposo), da spostare con tx e ty del gruppo; ferma è a x 0,594."
+        },
+        {
+          "target": "door-hen",
+          "prop": "ty",
+          "wave": "sine",
+          "amp": 4,
+          "period": 0.44,
+          "note": "sobbalzi a ogni battito d'ali"
+        },
+        {
+          "target": "door-hen",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 6,
+          "period": 0.9,
+          "origin": [
+            0.5,
+            0.5
+          ],
+          "note": "volo goffo"
+        },
+        {
+          "target": "door-hen-wing",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 35,
+          "period": 0.22,
+          "origin": [
+            0,
+            1
+          ],
+          "note": "ala davanti che sbatte"
+        },
+        {
+          "target": "door-hen-wing-back",
+          "prop": "rot",
+          "wave": "sine",
+          "amp": 30,
+          "period": 0.22,
+          "phase": 0.15,
+          "origin": [
+            0,
+            1
+          ]
         }
       ],
       "anchors": {
         "lf_trk_garage_bg": {
           "door": [
-            0.62,
+            0.59,
             0.55
+          ],
+          "door-hen-beak": [
+            0.891,
+            0.203
           ]
         }
       },
@@ -2873,24 +3133,25 @@
         {
           "type": "fx",
           "asset": "lf_fx_hay_wisp_2",
-          "every": 6,
-          "jitter": 3,
+          "every": 9,
+          "jitter": 4,
           "at": "door",
           "size": [
             40,
             36
           ],
           "drift": [
-            -260,
-            40
+            -200,
+            -90
           ],
-          "rise": -10,
-          "life": 5,
+          "rise": -140,
+          "life": 4.5,
           "rot": [
-            -20,
-            20
+            -90,
+            90
           ],
-          "note": "D319: un filo di fieno entra dalla porta nella luce"
+          "note": "D319, D331: ogni tanto un filo di fieno entra dalla porta e cade sul pavimento del fienile (scende di 140, va verso sinistra di 90–200, svanisce alla fine)",
+          "fade": true
         }
       ]
     },

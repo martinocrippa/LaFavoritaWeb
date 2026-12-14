@@ -27,3 +27,14 @@ test('screen fit keeps 16:9 and centres it', () => {
   assert.equal(f.x, 0);
   assert.equal(f.y, 60);
 });
+
+test('a window wider than 16:9 shows up to 160 logical pixels on each side (21:9), a taller one none', () => {
+  assert.equal(fitScreen(1920, 1080).extra, 0);
+  assert.equal(fitScreen(1920, 1200).extra, 0);
+  const wide = fitScreen(1600, 700);
+  assert.equal(wide.scale, 700 / 540);
+  assert.equal(wide.extra, 137);
+  assert.equal(fitScreen(3440, 1080).extra, 160);
+  // The 16:9 frame stays centred.
+  assert.equal(fitScreen(3440, 1080).x, Math.round((3440 - 960 * 2) / 2));
+});
