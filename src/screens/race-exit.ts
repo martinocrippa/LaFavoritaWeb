@@ -13,5 +13,5 @@ export function pauseItems(championship: boolean): RaceMenuItem[] {
 
 /** In a championship the race only goes on (the next race is the championship's). */
 export function endItems(championship: boolean): RaceMenuItem[] {
-  return championship ? ['next'] : ['next', 'retry', 'track', 'vehicle'];
+  return championship ? ['next', 'quit'] : ['next', 'retry', 'track', 'vehicle', 'quit'];
 }

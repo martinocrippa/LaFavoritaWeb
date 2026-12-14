@@ -3070,7 +3070,7 @@
             -380,
             -760
           ],
-          "note": "D331 (autore 14/12, rivisto): la gallina vola goffa nel cielo fuori dalla porta, da destra a sinistra, ogni 24 s del suo orologio (Rig.clockOf('door-hen')): 0–12 s nascosta dietro la parete a destra, 12–16 entra in volo (passa dietro al fumetto del pilota), 16–20 sta ferma a mezz'aria sbattendo le ali nel cielo libero a sinistra del fumetto (schermo 960: x 599–681, y 90–148, libero con tutti i 12 piloti e mezzi), 20–24 riparte ed esce a sinistra dietro la parete. Guarda a sinistra. Punto del becco: ancoraggio door-hen-beak (a riposo), da spostare con tx e ty del gruppo; ferma è a x 0,594."
+          "note": "D331 (autore 14/12, rivisto): la gallina vola goffa nel cielo fuori dalla porta, da destra a sinistra, ogni 24 s dell'orologio del rig (Rig.time: le tracce saw non hanno sfasamento): 0–12 s nascosta dietro la parete a destra, 12–16 entra in volo (passa dietro al fumetto del pilota), 16–20 sta ferma a mezz'aria sbattendo le ali nel cielo libero a sinistra del fumetto (schermo 960: x 599–681, y 90–148, libero con tutti i 12 piloti e mezzi), 20–24 riparte ed esce a sinistra dietro la parete. Guarda a sinistra. Punto del becco: ancoraggio door-hen-beak (a riposo), da spostare con tx e ty del gruppo (Rig.shiftOf); ferma è a x 0,594."
         },
         {
           "target": "door-hen",

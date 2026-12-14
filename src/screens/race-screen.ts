@@ -41,7 +41,12 @@ export async function loadTrack(id: string): Promise<Track> {
 const PAUSE_MENU_TOP = 190;
 /** The pause title moves up over its menu (960×540 units). */
 const PAUSE_TITLE_CY = 110;
-const END_MENU_TOP = 160;
+/**
+ * End of a race (author 14/12: the board had no buttons, the choices came only after a confirm nobody
+ * knew about): the board on the left, the choices beside it at once.
+ */
+const END_BOARD = { x: 20, y: 34, w: 580 };
+const END_MENU_CX = 784;
 
 export interface RaceSetupOptions {
   trackId: string;
@@ -220,17 +225,18 @@ export class RaceScreen implements Screen {
       if (winner) audio.voice(winner.character.subject);
     }
     if (race.over) this.overFor += elapsed;
-    if (this.overFor > 2.2 && !this.results) this.results = showResults(this.root, race, this.hudArt);
-    if (this.menu && !this.paused) {
-      const pick = this.menu.update(elapsed, presses);
-      if (pick && pick !== 'resume') return this.end(pick);
-    } else if (this.results && this.overFor > 3 && !this.done && presses.some((p) => p.nav === 'confirm')) {
-      const items = endItems(!!this.opts.championship);
-      if (items.length === 1) return this.end('next');
-      // The board and the HUD (with the win/lose title) make room for the menu.
-      this.results.visible = false;
+    if (this.overFor > 2.2 && !this.results) {
+      this.results = showResults(this.root, race, this.hudArt, END_BOARD);
+      // The HUD (with the win/lose title) makes room; the choices go over the board's shade.
       for (const v of this.views) v.hud.visible = false;
-      this.openMenu(new RaceMenu(this.art, items, 'next', END_MENU_TOP));
+      this.root.addChild(this.menuLayer);
+      const items = endItems(!!this.opts.championship);
+      this.openMenu(new RaceMenu(this.art, items, 'next', -1, END_MENU_CX, false));
+    }
+    if (this.menu && !this.paused) {
+      // A moment before the choices answer: a press still held from the race must not pick one.
+      const pick = this.menu.update(elapsed, this.overFor > 3 || !race.over ? presses : []);
+      if (pick && pick !== 'resume') return this.end(pick);
     }
     const t2 = performance.now();
     this.measure(elapsed, t1 - t0, t2 - t1);

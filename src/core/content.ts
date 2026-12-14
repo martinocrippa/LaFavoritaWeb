@@ -9,6 +9,21 @@ import textsJson from '../../data/texts.json' with { type: 'json' };
 
 export type Stat = 1 | 2 | 3 | 4 | 5;
 
+/**
+ * The situations a driver speaks in (master spec §12, INT-125): waiting and picked in the garage, overtaking,
+ * hitting, being hit, flipped or blown up, picking up a weapon, winning and losing (podium).
+ */
+export const LINE_SITUATIONS = ['garage', 'overtake', 'hitGiven', 'hit', 'flip', 'pickup', 'win', 'lose'] as const;
+export type LineSituation = (typeof LINE_SITUATIONS)[number];
+/** Longest line, characters: in a race the bubble is read at a glance (INT-125). */
+export const LINE_MAX: Record<LineSituation, number> = { garage: 45, overtake: 30, hitGiven: 30, hit: 30, flip: 30, pickup: 30, win: 45, lose: 45 };
+
+/** One of the driver's lines for a situation, at random (`roll` 0..1, default Math.random()). */
+export function lineOf(ch: Character, situation: LineSituation, roll = Math.random()): string {
+  const list = ch.lines[situation];
+  return list[Math.min(list.length - 1, Math.floor(roll * list.length))] ?? '';
+}
+
 export interface Character {
   id: string;
   subject: string;
@@ -16,8 +31,8 @@ export interface Character {
   species: string;
   origin: string;
   vehicle: string;
-  /** What the driver says, in the bubble (Character Book, D229): picked in the garage, winning, hit. */
-  lines: { garage: string; win: string; hit: string };
+  /** What the driver says, in the bubble: two lines per situation (docs/01-character-book/BATTUTE.md, D337). */
+  lines: Record<LineSituation, string[]>;
   stats: { speed: number; agility: number; robustness: number };
   /** Size of vehicle and driver in a race against the others, 1 = average (D258: each pair its own
    * size). Only the drawing: the collision box stays the common one (D145). */
@@ -177,8 +192,10 @@ export function validateContent(c: Content): string[] {
     if (!/^[a-z]+$/.test(ch.subject)) err(`${ch.id}: subject "${ch.subject}" must be lowercase letters (asset naming)`);
     if (subjects.has(ch.subject)) err(`${ch.id}: duplicate subject ${ch.subject}`);
     subjects.add(ch.subject);
-    for (const k of ['garage', 'win', 'hit'] as const) {
-      if (typeof ch.lines?.[k] !== 'string' || !ch.lines[k].trim()) err(`${ch.id}: missing line "${k}"`);
+    for (const k of LINE_SITUATIONS) {
+      const list = ch.lines?.[k];
+      if (!Array.isArray(list) || !list.length || list.some((l) => typeof l !== 'string' || !l.trim())) err(`${ch.id}: missing line "${k}"`);
+      else for (const l of list) if (l.length > LINE_MAX[k]) err(`${ch.id}: line "${l}" longer than ${LINE_MAX[k]} (${k})`);
     }
     if (!(ch.scale >= 0.7 && ch.scale <= 1.3)) err(`${ch.id}: scale ${ch.scale} outside 0.7–1.3`);
     if (!/^#[0-9A-Fa-f]{6}$/.test(ch.color ?? '')) err(`${ch.id}: color "${ch.color}" must be #RRGGBB`);

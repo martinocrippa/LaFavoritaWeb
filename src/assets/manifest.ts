@@ -137,3 +137,51 @@ export function stripMetadata(svg: string): string {
     .replace(/<c2pa:manifest[\s\S]*?<\/c2pa:manifest>/g, '')
     .replace(/\s+xmlns:c2pa="[^"]*"/g, '');
 }
+
+/** The parts of an animation clip (art/anim/lf_anim.json) that hook into the drawings. */
+export interface AnimHooks {
+  appliesTo: string;
+  tracks: { target: string }[];
+  events?: { at?: string }[];
+  anchors?: Record<string, Record<string, number[]>>;
+}
+
+/** Asset ids matched by a clip's `appliesTo` ("lf_veh_*_rear* + lf_chr_*_rear"). */
+export function clipAssets(appliesTo: string, ids: string[]): string[] {
+  const res = appliesTo.split('+').map((p) => new RegExp('^' + p.trim().replace(/\*/g, '[a-z0-9_]*') + '$'));
+  return ids.filter((id) => res.some((re) => re.test(id)));
+}
+
+/**
+ * Hooks between the animation file and the drawings (Asset Contract «Animazione», INT-001): every group
+ * a track moves exists in at least one drawing of the clip ('@…' are whole parts moved by the code), every drawing with anchors exists, and
+ * every anchor an event appears at is given for at least one drawing. `groupsOf` gives the group ids of a drawing.
+ */
+export function validateAnim(clips: Record<string, AnimHooks>, ids: string[], groupsOf: (id: string) => Set<string>): Issue[] {
+  const issues: Issue[] = [];
+  for (const [name, clip] of Object.entries(clips)) {
+    const drawings = clipAssets(clip.appliesTo, ids);
+    if (!drawings.length) {
+      issues.push({ level: 'error', id: name, message: `appliesTo "${clip.appliesTo}" matches no drawing` });
+      continue;
+    }
+    const groups = new Set(drawings.flatMap((d) => [...groupsOf(d)]));
+    for (const t of new Set(clip.tracks.map((tr) => tr.target))) {
+      if (!t.startsWith('@') && !groups.has(t)) issues.push({ level: 'error', id: name, message: `track target "${t}" is in none of its drawings` });
+    }
+    const anchors = clip.anchors ?? {};
+    for (const d of Object.keys(anchors)) {
+      if (!ids.includes(d)) issues.push({ level: 'error', id: name, message: `anchors for unknown drawing ${d}` });
+    }
+    const named = new Set(Object.values(anchors).flatMap((a) => Object.keys(a)));
+    for (const at of new Set((clip.events ?? []).flatMap((e) => (e.at ? [e.at] : [])))) {
+      if (!named.has(at)) issues.push({ level: 'error', id: name, message: `event anchor "${at}" is given for no drawing` });
+    }
+  }
+  return issues;
+}
+
+/** Ids of the elements of an SVG (the groups the animation can move). */
+export function svgIds(svg: string): Set<string> {
+  return new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1] as string));
+}

@@ -8,7 +8,7 @@
 // now and then, an engine word; the picked driver says their line (Character Book, D229).
 
 import { Container, Sprite, Text } from 'pixi.js';
-import { content } from '../core/content.ts';
+import { content, lineOf } from '../core/content.ts';
 import type { NavPress, SourceId } from '../input/menu-nav.ts';
 import { CLIPS, type AnimEvent } from '../render/anim-tracks.ts';
 import { LOGICAL_WIDTH } from '../render/layout.ts';
@@ -93,6 +93,8 @@ export class GarageScreen implements Screen {
   private bubbleH = 0;
   /** Seconds since the shown driver started talking (the bubble pops in after the slide). */
   private sayT = -1;
+  /** The line the shown driver said when it slid in (the pick says the other one). */
+  private shownLine = '';
   private token = 0;
   private readonly onDone: (picks: PlayerPick[]) => void;
   private readonly onBack: () => void;
@@ -204,8 +206,9 @@ export class GarageScreen implements Screen {
     d.root.position.set(DRIVER.x, DRIVER.y);
     this.stage.addChild(v.root, ...rolls.map((r) => r.root), d.root, this.puffs);
     this.slide = dir;
-    // Every driver talks while shown (author 11/12: the animals' bubbles were missing).
-    this.say(ch.lines.garage);
+    // Every driver talks while shown (author 11/12: the animals' bubbles were missing), one of their two lines.
+    this.shownLine = lineOf(ch, 'garage');
+    this.say(this.shownLine);
     this.sayT = 0;
   }
 
@@ -396,8 +399,8 @@ export class GarageScreen implements Screen {
       else if (p.nav === 'confirm' && this.veh) {
         const ch = content.characters[this.index]!;
         this.picks.push({ character: ch.id, source: p.source });
-        // Picked: the driver says the line again, with a pop, and makes their noise.
-        this.say(ch.lines.garage);
+        // Picked: the driver says their other line, with a pop, and makes their noise.
+        this.say(ch.lines.garage.find((l) => l !== this.shownLine) ?? this.shownLine);
         audio.voice(ch.subject, 1, 0.2);
         this.sayT = 0.25;
         this.bubbleT = LINE_SECONDS;

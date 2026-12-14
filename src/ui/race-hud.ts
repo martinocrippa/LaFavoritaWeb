@@ -10,7 +10,8 @@ import { popIn, popOut } from './pop.ts';
 import { FONT_BUBBLE, FONT_UI } from './fonts.ts';
 import { climbOf, engineRpm } from '../audio/audio.ts';
 import { COMBAT, PHYSICS, lapLabel, maxSpeedOf, type RaceEvent, type RaceState, type Racer } from '../core/race.ts';
-import { content } from '../core/content.ts';
+import { content, lineOf, type LineSituation } from '../core/content.ts';
+import { SAY_ORDER, lineSituation } from '../core/lines.ts';
 import { EXPRESSIONS, portraitId, type Expression } from '../assets/manifest.ts';
 import { segmentAt, type Track } from '../engine/track.ts';
 import { outlineAt, trackOutline, type Outline } from './minimap.ts';
@@ -426,15 +427,19 @@ export class RaceHud {
     } else if (race.time < 1) this.title.show('lf_ui_title_go', words[numbers] ?? '', 1.2);
     this.title.update(dt);
 
-    // Hit: red flash on the view and, now and then, the driver's line in a bubble under the life.
+    // Hit: red flash on the view. Now and then the driver says a line in a bubble under the life: hit,
+    // flipped, hitting someone, overtaking, a weapon picked up (INT-125), the most important of the frame.
+    let say: LineSituation | null = null;
     for (const e of events) {
-      if (e.slot !== r.slot || !HIT_EVENTS.has(e.type) || !r.human) continue;
-      this.flashT = RED_FLASH.seconds;
-      if (race.time >= this.saidNext && !r.finished) {
-        this.saidText.text = r.character.lines.hit;
-        this.saidT = HIT_LINE.seconds;
-        this.saidNext = race.time + HIT_LINE.every;
-      }
+      if (!r.human) break;
+      if (e.slot === r.slot && HIT_EVENTS.has(e.type)) this.flashT = RED_FLASH.seconds;
+      const s = lineSituation(e, r.slot);
+      if (s && (!say || SAY_ORDER.indexOf(s) < SAY_ORDER.indexOf(say))) say = s;
+    }
+    if (say && race.time >= this.saidNext && !r.finished) {
+      this.saidText.text = lineOf(r.character, say);
+      this.saidT = HIT_LINE.seconds;
+      this.saidNext = race.time + HIT_LINE.every;
     }
     this.flashT = Math.max(0, this.flashT - dt);
     this.flash.alpha = (this.flashT / RED_FLASH.seconds) * RED_FLASH.alpha;

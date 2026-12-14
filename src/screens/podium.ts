@@ -6,7 +6,7 @@
 import { Container, Graphics, Sprite, Text } from 'pixi.js';
 import titlesJson from '../../art/ui/lf_ui_titles.json' with { type: 'json' };
 import boardJson from '../../art/ui/lf_ui_results_board.json' with { type: 'json' };
-import { content } from '../core/content.ts';
+import { content, lineOf } from '../core/content.ts';
 import { championshipOrder, type ChampionshipRun } from '../core/progress.ts';
 import type { RaceState, RacerStats } from '../core/race.ts';
 import type { NavPress } from '../input/menu-nav.ts';
@@ -191,7 +191,7 @@ export class PodiumScreen implements Screen {
         return Rig.build(art.textures, id, w, DRIVER_CLIP?.tracks ?? [], 2).then((rig) => ({ rig, w, bottom, place: i }));
       }),
     );
-    return new PodiumScreen(art, own ? t : null, rigs, awards, onNext, who[0]?.lines.win ?? '', winner, loser);
+    return new PodiumScreen(art, own ? t : null, rigs, awards, onNext, who[0] ? lineOf(who[0], 'win') : '', winner, loser);
   }
 
   /** t: track whose landscape to show, null for the main page's countryside. */
@@ -309,7 +309,9 @@ export class PodiumScreen implements Screen {
     } else if (loser && words?.lose) {
       const c = new Container();
       c.addChild(art.sprite(`lf_chr_${loser.subject}_portrait_afraid`, 40, 420, 90));
-      c.addChild(bubble(110, 340, 160, words.lose, 32));
+      // The driver's own line when they have one (INT-125), else the shout.
+      const line = lineOf(loser, 'lose');
+      c.addChild(line ? bubble(110, 320, 230, line, 20) : bubble(110, 340, 160, words.lose, 32));
       this.shout = c;
     }
     if (this.shout) {

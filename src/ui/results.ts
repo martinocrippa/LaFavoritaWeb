@@ -33,11 +33,11 @@ export function resultRow(race: RaceState, r: Racer, i: number, winner: Racer | 
   };
 }
 
-export function showResults(parent: Container, race: RaceState, art: HudArt): Container {
+export function showResults(parent: Container, race: RaceState, art: HudArt, frame?: { x: number; y: number; w: number }): Container {
   const order = standings(race);
   const winner = order[0]?.finished ? order[0] : undefined;
   const rows = order.slice(0, B.rows.count).map((r, i) => resultRow(race, r, i, winner));
-  return showBoard(parent, art.tex.get('lf_ui_results_board'), content.texts.results, rows);
+  return showBoard(parent, art.tex.get('lf_ui_results_board'), content.texts.results, rows, frame);
 }
 
 export type BoardRow = Record<Column, [string, string]>;

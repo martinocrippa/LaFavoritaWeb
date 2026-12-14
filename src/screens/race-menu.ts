@@ -30,19 +30,23 @@ export class RaceMenu {
   /** The press that opened the menu is in this frame's presses too: it must not choose at once. */
   private fresh = true;
 
-  /** `top`: where the first board goes (under the pause title). */
-  constructor(art: ArtSet, items: RaceMenuItem[], onBack: RaceMenuItem, top: number) {
+  /**
+   * `top`: where the first board goes (under the pause title; negative: the column centred on screen); `cx`: the column's centre (default the
+   * screen's); `dim`: false when something behind already darkens the race (the results board).
+   */
+  constructor(art: ArtSet, items: RaceMenuItem[], onBack: RaceMenuItem, top: number, cx = LOGICAL_WIDTH / 2, dim = true) {
     this.items = items;
     this.onBack = onBack;
     const words = content.texts.raceMenu;
-    this.root.addChild(new Graphics().rect(-stageExtra(), 0, LOGICAL_WIDTH + 2 * stageExtra(), LOGICAL_HEIGHT).fill({ color: '#222222', alpha: 0.45 }));
+    if (dim) this.root.addChild(new Graphics().rect(-stageExtra(), 0, LOGICAL_WIDTH + 2 * stageExtra(), LOGICAL_HEIGHT).fill({ color: '#222222', alpha: 0.45 }));
     // Five boards (the pause of a single race) are a little smaller, to stay under the title.
     const many = items.length > 4;
     const bw = many ? BOARD_W_MANY : BOARD_W;
     const step = many ? STEP_MANY : STEP;
     const h = art.heightOf('lf_ui_menu_item_default', bw);
-    const y = Math.min(top, LOGICAL_HEIGHT - 12 - (items.length - 1) * step - h);
-    this.list = new MenuList(art, items.map((i) => ({ text: words[i], enabled: true })), (LOGICAL_WIDTH - bw) / 2, y, bw, step, 1, 0, 0.06);
+    const span = (items.length - 1) * step + h;
+    const y = top < 0 ? (LOGICAL_HEIGHT - span) / 2 : Math.min(top, LOGICAL_HEIGHT - 12 - span);
+    this.list = new MenuList(art, items.map((i) => ({ text: words[i], enabled: true })), cx - bw / 2, y, bw, step, 1, 0, 0.06);
     this.root.addChild(this.list.root);
   }
 

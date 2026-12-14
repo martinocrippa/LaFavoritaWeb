@@ -71,3 +71,18 @@ test('the Design manifest in art/ is valid (no errors)', { skip: !existsSync(new
   const errors = validateManifest(m).filter((i) => i.level === 'error');
   assert.deepEqual(errors, []);
 });
+
+test('anim hooks: moved groups and event anchors must exist in the drawings', async () => {
+  const { validateAnim, clipAssets, svgIds } = await import('../src/assets/manifest.ts');
+  const ids = ['lf_veh_baldo_rear', 'lf_veh_baldo_rear_turn1', 'lf_chr_baldo_rear', 'lf_chr_hen_idle'];
+  assert.deepEqual(clipAssets('lf_veh_*_rear* + lf_chr_*_rear', ids), ids.slice(0, 3));
+  assert.deepEqual([...svgIds('<svg><g id="ears"/><g data-layer="x" id="drive-hat"/></svg>')], ['ears', 'drive-hat']);
+  const groups = (id: string) => new Set(id === 'lf_chr_baldo_rear' ? ['ears'] : ['beak']);
+  const ok = { a: { appliesTo: 'lf_chr_*_rear', tracks: [{ target: 'ears' }, { target: '@driver' }] },
+    h: { appliesTo: 'lf_chr_hen_idle', tracks: [], events: [{ at: 'beak-tip' }, {}], anchors: { lf_chr_hen_idle: { 'beak-tip': [0.8, 0.4] } } } };
+  assert.deepEqual(validateAnim(ok, ids, groups), []);
+  const bad = { a: { appliesTo: 'lf_chr_*_rear', tracks: [{ target: 'tail' }] }, b: { appliesTo: 'lf_nope_*', tracks: [] },
+    h: { appliesTo: 'lf_chr_hen_idle', tracks: [], events: [{ at: 'wing' }], anchors: { lf_chr_gone: { wing: [0, 0] } } } };
+  const msgs = validateAnim(bad, ids, groups).map((i) => i.message).join('\n');
+  for (const want of ['"tail"', 'matches no drawing', 'unknown drawing lf_chr_gone']) assert.ok(msgs.includes(want), want);
+});

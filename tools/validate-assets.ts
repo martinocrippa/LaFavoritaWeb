@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { validateManifest, validateSvg, portraitId, EXPRESSIONS, type Issue, type Manifest } from '../src/assets/manifest.ts';
+import { validateManifest, validateSvg, validateAnim, svgIds, portraitId, EXPRESSIONS, type AnimHooks, type Issue, type Manifest } from '../src/assets/manifest.ts';
 import { content } from '../src/core/content.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -26,6 +26,19 @@ for (const a of manifest.assets) {
     continue;
   }
   if (a.path.endsWith('.svg')) issues.push(...validateSvg(a.id, readFileSync(file, 'utf8'), a));
+}
+
+// Hooks between art/anim/lf_anim.json and the drawings: moved groups and event anchors exist.
+const animPath = join(root, 'art', 'anim', 'lf_anim.json');
+if (existsSync(animPath)) {
+  const clips = (JSON.parse(readFileSync(animPath, 'utf8')) as { clips: Record<string, AnimHooks> }).clips;
+  const byId = new Map(manifest.assets.map((a) => [a.id, a]));
+  const groupsOf = (id: string): Set<string> => {
+    const a = byId.get(id);
+    const file = a && join(root, a.path);
+    return file && a.path.endsWith('.svg') && existsSync(file) ? svgIds(readFileSync(file, 'utf8')) : new Set();
+  };
+  issues.push(...validateAnim(clips, [...byId.keys()], groupsOf));
 }
 
 // Coverage report for the characters that already have art (informational).
