@@ -181,7 +181,7 @@ export class GarageScreen implements Screen {
       Rig.build(this.art.textures, veh, VEH.w, VEHICLE_CLIP?.tracks ?? [], 1),
       Rig.build(this.art.textures, stand, DRIVER.w, DRIVER_CLIP?.tracks ?? [], 2),
       ...Array.from({ length: phases - 1 }, (_, k) =>
-        Rig.build(this.art.textures, veh, VEH.w, VEHICLE_CLIP?.tracks ?? [], 1, (svg) => rollTread(svg, (k + 1) / phases)),
+        Rig.build(this.art.textures, veh, VEH.w, VEHICLE_CLIP?.tracks ?? [], 1, (svg) => rollTread(svg, (k + 1) / phases), `roll${k + 1}/${phases}`),
       ),
     ]);
     if (token !== this.token) {

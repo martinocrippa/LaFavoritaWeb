@@ -6,6 +6,7 @@
 //   ?auto=1         humans driven by the AI (unattended runs)
 //   ?skip=N         simulate N seconds before showing the race (checks mid-race)
 //   ?scale=0.5      draws at this share of the window and enlarges it (the Raspberry Pi: 1080p was too slow)
+//   ?live=1         rasterises all the art in the browser instead of the baked files (?baked=1: baked in dev)
 
 // Pixi without eval: required by the strict Content-Security-Policy in index.html.
 import 'pixi.js/unsafe-eval';
@@ -81,7 +82,10 @@ async function boot(): Promise<void> {
     lastTap = e.timeStamp;
   }, { passive: false });
 
-  const store = await TextureStore.load(import.meta.env.BASE_URL);
+  // The published game uses the art baked by the build (COD-014); ?live=1 rasterises it all, ?baked=1 tries the
+  // baked files in development (after a build).
+  const q = new URLSearchParams(location.search);
+  const store = await TextureStore.load(import.meta.env.BASE_URL, q.get('live') !== '1' && (import.meta.env.PROD || q.get('baked') === '1'));
   const input = new InputManager();
   input.touch = new TouchPad({ ...content.texts.controls, ...content.texts.touch }, (id) => store.urlOf(id));
   const game = new Game(screen, app.renderer, store, input);
@@ -89,9 +93,10 @@ async function boot(): Promise<void> {
   if (import.meta.env.DEV) {
     Object.defineProperty(window, 'lf', { configurable: true, get: () => game.debug });
     (window as unknown as { game: Game }).game = game;
+    // The bake check (tools/bake.ts) reads what was asked for and not baked.
+    (window as unknown as { lfStore: TextureStore }).lfStore = store;
   }
 
-  const q = new URLSearchParams(location.search);
   if (RACE_PARAMS.some((p) => q.has(p))) {
     const players = param('players', 1, 1, 4);
     const difficulty: Difficulty = content.rules.difficulties.find((d) => d.id === q.get('diff')) ?? (content.rules.difficulties[1] as Difficulty);

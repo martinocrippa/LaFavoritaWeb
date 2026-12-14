@@ -8,6 +8,13 @@
 import { Texture } from 'pixi.js';
 import type { Manifest } from '../assets/manifest.ts';
 import { trackValue, type AnimTrack } from './anim-tracks.ts';
+import { loadBakedIndex, type BakedIndex, type BakedRig, type RigSpec } from './baked.ts';
+
+/** Receives what the store rasterises live: the build's bake page (tools/bake) keeps it as PNG files. */
+export interface BakeRecorder {
+  tex(key: string, canvas: HTMLCanvasElement): void;
+  rig(key: string, spec: RigSpec, canvases: HTMLCanvasElement[]): void;
+}
 
 export interface RasterOptions {
   /** No antialiasing in the SVG rasterisation (world art). Default true. */
@@ -48,17 +55,38 @@ export class TextureStore {
   private readonly base: string;
   /** Bytes of RGBA texture memory allocated (for the Pi budget). */
   bytes = 0;
+  /** Art baked by the build (COD-014), or null: everything is rasterised live. */
+  private readonly baked: BakedIndex | null;
+  /** Keys asked for that were not baked, each once (checked by the bake run, tools/bake.ts). */
+  readonly unbaked = new Set<string>();
+  /** Set by the bake page: gets every texture and rig rasterised live. */
+  recorder: BakeRecorder | null = null;
 
-  constructor(manifest: Manifest, base: string) {
+  constructor(manifest: Manifest, base: string, baked: BakedIndex | null = null) {
     this.manifest = manifest;
     this.ids = new Set(manifest.assets.map((a) => a.id));
     this.base = base;
+    this.baked = baked;
   }
 
-  static async load(base = './'): Promise<TextureStore> {
-    const res = await fetch(`${base}art/manifest.json`);
+  /** `baked`: use the build's baked art if there is one (the published game; development draws live). */
+  static async load(base = './', baked = false): Promise<TextureStore> {
+    const [res, index] = await Promise.all([fetch(`${base}art/manifest.json`), baked ? loadBakedIndex(base) : Promise.resolve(null)]);
     if (!res.ok) throw new Error(`art/manifest.json: HTTP ${res.status}`);
-    return new TextureStore((await res.json()) as Manifest, base);
+    return new TextureStore((await res.json()) as Manifest, base, index);
+  }
+
+  /** The baked layers of a rig, or null (then it is rasterised live). */
+  bakedRig(key: string): BakedRig | null {
+    if (!this.baked) return null;
+    const r = this.baked.rigs[key];
+    if (!r) this.unbaked.add(`rig ${key}`);
+    return r ?? null;
+  }
+
+  /** URL of a baked file. */
+  bakedUrl(path: string): string {
+    return `${this.base}${path}`;
   }
 
   get data(): Manifest {
@@ -82,15 +110,31 @@ export class TextureStore {
     const show = [...(opts.show ?? []), ...(opts.hide ?? []).map((g) => `!${g}`), ...(opts.still ?? []).map((g) => `=${g}`)];
     const key = `${id}@${Math.round(maxWidth)}x${Math.round(maxHeight)}${crisp ? 'c' : 's'}${filter[0]}p${padX}${show.length ? '+' + show.join('+') : ''}${opts.label ? '#' + opts.label.text : ''}${opts.roll ? 'r' + opts.roll.toFixed(3) : ''}${opts.turn ? 't' + opts.turn.toFixed(2) : ''}${opts.tint ? '~' + opts.tint : ''}${opts.pose ? '@' + opts.pose.t.toFixed(3) : ''}`;
     let hit = this.cache.get(key);
+    if (!hit && this.baked) {
+      const file = this.baked.tex[key];
+      if (file) {
+        hit = loadImage(this.bakedUrl(file)).then(
+          (img) => {
+            const tex = Texture.from(img);
+            tex.source.scaleMode = filter;
+            this.bytes += img.width * img.height * 4;
+            return tex;
+          },
+          // A baked file that does not load: the drawing is rasterised as before.
+          () => this.make(key, id, Math.max(1, Math.round(maxWidth)), Math.max(1, Math.round(maxHeight)), crisp, filter, padX, show, opts.label, opts.roll ?? 0, opts.turn ?? 0, opts.tint, opts.pose),
+        );
+        this.cache.set(key, hit);
+      } else this.unbaked.add(key);
+    }
     if (!hit) {
-      hit = this.make(id, Math.max(1, Math.round(maxWidth)), Math.max(1, Math.round(maxHeight)), crisp, filter, padX, show, opts.label, opts.roll ?? 0, opts.turn ?? 0, opts.tint, opts.pose);
+      hit = this.make(key, id, Math.max(1, Math.round(maxWidth)), Math.max(1, Math.round(maxHeight)), crisp, filter, padX, show, opts.label, opts.roll ?? 0, opts.turn ?? 0, opts.tint, opts.pose);
       this.cache.set(key, hit);
     }
     return hit;
   }
 
   private async make(
-    id: string, maxWidth: number, maxHeight: number, crisp: boolean, filter: 'nearest' | 'linear', padX = 0, show: string[] = [],
+    key: string, id: string, maxWidth: number, maxHeight: number, crisp: boolean, filter: 'nearest' | 'linear', padX = 0, show: string[] = [],
     label?: RasterOptions['label'], roll = 0, turn = 0, tint?: string, pose?: RasterOptions['pose'],
   ): Promise<Texture> {
     const entry = this.entry(id);
@@ -112,6 +156,7 @@ export class TextureStore {
         g.imageSmoothingEnabled = !crisp;
         g.drawImage(img, 0, 0, w, h);
         if (label) drawLabel(g, label, w, h);
+        this.recorder?.tex(key, canvas);
       } catch {
         this.missing.push(id);
         canvas = placeholder(w, h);

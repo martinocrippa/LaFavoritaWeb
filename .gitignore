@@ -3,6 +3,8 @@ dist/
 .vite/
 *.log
 .npm-cache/
+# Drawings baked by `npm run build` (tools/bake.ts): regenerated on every build, never committed
+baked/
 # Private material of the source project: never here (the export copies only the public part)
 docs/
 canvas/

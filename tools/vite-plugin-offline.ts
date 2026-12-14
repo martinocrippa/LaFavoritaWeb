@@ -64,6 +64,8 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match('./', options)));
     return;
   }
-  e.respondWith(caches.match(req, options).then((hit) => hit || fetch(req)));
+  // The files are asked for by their exact address: ignoreSearch makes Chromium read every entry of the cache
+  // for each request, and on the Pi (Chromium 92, SD card) 125 baked pictures with 1916 entries took 100 s.
+  e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreVary: true })).then((hit) => hit || fetch(req)));
 });
 `;
