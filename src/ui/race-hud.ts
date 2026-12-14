@@ -68,7 +68,9 @@ const TOUCH_MAP_Y = 76;
 /** Race titles (countdown, start cry, finish, win/lose) at this share of Design's size. */
 const RACE_TITLE_SCALE = 0.7;
 const RED_FLASH = { color: '#FF2A1A', alpha: 0.38, seconds: 0.35 };
-const HIT_LINE = { seconds: 1.8, every: 6, inSeconds: 0.22, outSeconds: 0.3 };
+/** The driver's line: on screen this long, at most once every `every` s. In split screen the bubble and
+ *  its words do not shrink below `minWidth` and `minFont` (logical px; author 14/12: readable with 4 players). */
+const HIT_LINE = { seconds: 3, every: 6, inSeconds: 0.22, outSeconds: 0.3, minWidth: 140, minFont: 14 };
 
 export function formatTime(t: number): string {
   const m = Math.floor(t / 60);
@@ -158,6 +160,8 @@ export class RaceHud {
   private flashT = 0;
   private readonly said = new Container();
   private readonly saidText: Text;
+  private readonly saidBubble: Sprite;
+  private readonly saidBubbleH: number;
   private saidT = 0;
   private saidNext = 0;
   private shownLife = -1;
@@ -196,12 +200,16 @@ export class RaceHud {
     }
 
     // The driver's line when hit: bubble under the life bar.
-    const bubble = this.put('lf_ui_bubble', K(100 + lifeX), K(34), K(170));
+    const bubbleW = Math.max(K(170), HIT_LINE.minWidth);
+    const bubble = this.put('lf_ui_bubble', K(100 + lifeX), K(34), bubbleW);
     this.root.removeChild(bubble);
+    this.saidBubble = bubble;
+    this.saidBubbleH = bubble.height;
+    const font = Math.round(Math.max(K(16), HIT_LINE.minFont));
     this.saidText = new Text({
       text: '',
       resolution: 2,
-      style: { fontFamily: FONT_BUBBLE, fontSize: Math.round(K(16)), fill: '#222222', align: 'center', wordWrap: true, wordWrapWidth: K(136), lineHeight: K(16) },
+      style: { fontFamily: FONT_BUBBLE, fontSize: font, fill: '#222222', align: 'center', wordWrap: true, wordWrapWidth: bubbleW * 0.8, lineHeight: font },
     });
     this.saidText.anchor.set(0.5);
     this.saidText.position.set(bubble.x + bubble.width / 2, bubble.y + bubble.height * 0.45);
@@ -438,6 +446,9 @@ export class RaceHud {
     }
     if (say && race.time >= this.saidNext && !r.finished) {
       this.saidText.text = lineOf(r.character, say);
+      // Three lines need a taller bubble: the words fill at most 60% of its height.
+      this.saidBubble.height = Math.max(this.saidBubbleH, this.saidText.height / 0.6);
+      this.saidText.y = this.saidBubble.y + this.saidBubble.height * 0.45;
       this.saidT = HIT_LINE.seconds;
       this.saidNext = race.time + HIT_LINE.every;
     }

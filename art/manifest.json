@@ -9918,6 +9918,23 @@
       "contractVersion": 1
     },
     {
+      "id": "lf_ui_portrait_medal",
+      "path": "art/ui/lf_ui_portrait_medal.svg",
+      "family": "ui",
+      "subject": "portrait",
+      "view": "medal",
+      "width": 200,
+      "height": 200,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
       "id": "lf_ui_results_board",
       "path": "art/ui/lf_ui_results_board.svg",
       "family": "ui",
@@ -9938,7 +9955,7 @@
       "family": "ui",
       "subject": "ribbon",
       "view": "podium",
-      "width": 900,
+      "width": 1620,
       "height": 220,
       "anchor": {
         "x": 0.5,

@@ -117,6 +117,9 @@ const SPOTS = [
   { pose: 'victory', x: 233, y: 172, w: 130 },
   { pose: 'stand', x: 583, y: 204, w: 125 },
 ] as const;
+/** The title ribbon (canvas 220 high), this high and centred: its width follows the drawing, so the
+ *  canvas widened with the ropes to the poles (INT-126) keeps the ribbon and the words as before. */
+const RIBBON_H = (400 / 900) * 220;
 /** Lower edge of the ribbon with the title: nobody's head goes higher. */
 const RIBBON_BOTTOM = 96;
 const TROPHY = { x: 540, y: 228, w: 70 };
@@ -128,8 +131,16 @@ const WIND = ['lf_fx_leaf_1', 'lf_fx_leaf_2', 'lf_fx_leaf_3', 'lf_fx_leaf_4', 'l
 const GUSTS = 4;
 /** The cloud of confetti under the ribbon (D321), falling at 40 px/s. */
 const CONFETTI = { x: 300, y: 40, w: 360, speed: 40 };
-/** The players' shout (INT-114(8)) shows this long. */
+/** The players' shout over the winner (INT-114(8)) shows this long; the line of a player off the podium
+ *  stays for the whole podium (INT-126). */
 const SHOUT_SECONDS = 1.8;
+/** Finish arch standing on the ground behind the fence (INT-126): x, y, width. */
+const ARCH = { x: 40, y: 45, w: 880 };
+/** Player off the podium (INT-126): the face cut round inside Design's medal (inner radius 0.35 of its
+ *  width), the bubble's tip touching the medal. Without the medal, the face and bubble of before. */
+const MEDAL_ID = 'lf_ui_portrait_medal';
+const MEDAL = { x: 12, y: 396, w: 110, inner: 0.35 };
+const LOSE_BUBBLE = { x: 14, y: 296, w: 230 };
 
 interface Gust { s: Sprite; speed: number; phase: number; spin: number; y: number }
 type Character = (typeof content.characters)[number];
@@ -166,18 +177,19 @@ export class PodiumScreen implements Screen {
             [`lf_trk_${t}_bg_near`, 1920, 0.5],
           ] as [string, number, number][])
         : ([['lf_trk_main_bg', W, 1]] as [string, number, number][])),
-      ['lf_prop_finish_arch', 760],
+      ['lf_prop_finish_arch', ARCH.w],
       ['lf_prop_fence', 170],
       ['lf_prop_bale', 100],
       ['lf_prop_strawpile', 140],
       ['lf_ui_podium', PODIUM.w],
-      ['lf_ui_ribbon_podium', 450],
+      ['lf_ui_ribbon_podium', art.widthOf('lf_ui_ribbon_podium', RIBBON_H) * 1.1],
       ['lf_ui_trophy', TROPHY.w],
       ['lf_ui_bubble', 220],
       ['lf_fx_confetti', CONFETTI.w],
       ...WIND.map((id) => [id, 40] as [string, number]),
       ...awards.map((w) => [`lf_ui_award_${w.id}`, AWARD_W] as [string, number]),
-      ...(loser ? [[`lf_chr_${loser.subject}_portrait_afraid`, 90] as [string, number]] : []),
+      ...(loser ? [[`lf_chr_${loser.subject}_portrait_afraid`, art.textures.has(MEDAL_ID) ? 2.5 * MEDAL.inner * MEDAL.w : 90] as [string, number]] : []),
+      ...(loser && art.textures.has(MEDAL_ID) ? [[MEDAL_ID, MEDAL.w] as [string, number]] : []),
     ]);
     // The three move like in the garage (garage_idle), each at their own size and standing on their step.
     const rigs = await Promise.all(
@@ -217,7 +229,7 @@ export class PodiumScreen implements Screen {
     } else this.root.addChild(art.backdrop('lf_trk_main_bg', 0, 0, W, H));
     // The prize-giving, lighter (D321, author: "filled too much, a bit less"): the finish arch, the fence
     // the whole way behind, a bale at each side.
-    this.root.addChild(art.sprite('lf_prop_finish_arch', 100, 40, 760));
+    this.root.addChild(art.sprite('lf_prop_finish_arch', ARCH.x, ARCH.y, ARCH.w));
     for (let i = 0; i < 7; i++) this.root.addChild(art.sprite('lf_prop_fence', -30 + i * 150, 372, 170));
     this.root.addChild(art.sprite('lf_prop_bale', 30, 352, 100), art.sprite('lf_prop_bale', 830, 352, 100));
     this.root.addChild(new Graphics().ellipse(W / 2, 512, 330, 22).fill({ color: 0x222222, alpha: 0.18 }));
@@ -264,12 +276,12 @@ export class PodiumScreen implements Screen {
       this.root.addChild(this.line);
     }
 
-    const RX = 280;
-    const RW = 400;
+    const RW = art.widthOf('lf_ui_ribbon_podium', RIBBON_H);
+    const RX = W / 2 - RW / 2;
     const ribbon = art.sprite('lf_ui_ribbon_podium', RX, 6, RW);
     this.root.addChild(ribbon);
     const [bx, by, bw] = RIBBON.box as [number, number, number];
-    const k = RW / 900;
+    const k = RIBBON_H / 220;
     const title = new Text({
       text: content.texts.podium,
       resolution: 2,
@@ -308,10 +320,22 @@ export class PodiumScreen implements Screen {
       this.shoutOverWinner = true;
     } else if (loser && words?.lose) {
       const c = new Container();
-      c.addChild(art.sprite(`lf_chr_${loser.subject}_portrait_afraid`, 40, 420, 90));
+      const face = `lf_chr_${loser.subject}_portrait_afraid`;
       // The driver's own line when they have one (INT-125), else the shout.
       const line = lineOf(loser, 'lose');
-      c.addChild(line ? bubble(110, 320, 230, line, 20) : bubble(110, 340, 160, words.lose, 32));
+      if (art.textures.has(MEDAL_ID)) {
+        const r = MEDAL.inner * MEDAL.w;
+        const cx = MEDAL.x + MEDAL.w / 2;
+        const cy = MEDAL.y + MEDAL.w / 2;
+        const portrait = art.sprite(face, cx - 1.25 * r, cy - 1.2 * r, 2.5 * r);
+        const round = new Graphics().circle(cx, cy, r).fill(0xffffff);
+        portrait.mask = round;
+        c.addChild(art.sprite(MEDAL_ID, MEDAL.x, MEDAL.y, MEDAL.w), portrait, round);
+        c.addChild(line ? bubble(LOSE_BUBBLE.x, LOSE_BUBBLE.y, LOSE_BUBBLE.w, line, 20) : bubble(LOSE_BUBBLE.x, LOSE_BUBBLE.y + 20, 160, words.lose, 32));
+      } else {
+        c.addChild(art.sprite(face, 40, 420, 90));
+        c.addChild(line ? bubble(110, 320, 230, line, 20) : bubble(110, 340, 160, words.lose, 32));
+      }
       this.shout = c;
     }
     if (this.shout) {
@@ -341,10 +365,11 @@ export class PodiumScreen implements Screen {
       g.s.y = g.y + Math.sin((2 * Math.PI * t) / 1.5 + g.phase * 2 * Math.PI) * 12;
       g.s.rotation += g.spin * dt;
     }
-    // The shout pops in after half a second and stays SHOUT_SECONDS; the winner's line comes after it.
+    // The shout pops in after half a second and stays SHOUT_SECONDS (the winner's line comes after it);
+    // the line of a player off the podium stays to the end (INT-126).
     if (this.shout) {
       const since = t - 0.5;
-      this.shout.visible = since >= 0 && since < SHOUT_SECONDS;
+      this.shout.visible = since >= 0 && (!this.shoutOverWinner || since < SHOUT_SECONDS);
       const pop = Math.min(1, Math.max(0, since * 5));
       this.shout.alpha = pop;
     }

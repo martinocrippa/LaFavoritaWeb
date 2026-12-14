@@ -66,6 +66,12 @@ export class ArtSet {
     return !!this.wide('lf_trk_menu_bg', LOGICAL_WIDTH);
   }
 
+  /** Width of `id` drawn `h` high. */
+  widthOf(id: string, h: number): number {
+    const e = this.store.entry(id);
+    return e ? (h * e.width) / e.height : h;
+  }
+
   /** Height of `id` drawn `w` wide. */
   heightOf(id: string, w: number): number {
     const e = this.store.entry(id);
