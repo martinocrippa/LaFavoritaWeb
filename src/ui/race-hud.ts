@@ -18,6 +18,7 @@ import { outlineAt, trackOutline, type Outline } from './minimap.ts';
 import type { Rect } from '../render/layout.ts';
 import type { TextureStore } from '../render/textures.ts';
 import { TitleCard } from './titles.ts';
+import renderJson from '../../data/render.json' with { type: 'json' };
 
 const INK = '#222222';
 const POSITION_RED = '#A4232E';
@@ -45,7 +46,7 @@ const ART: Record<string, number> = {
   lf_ui_hud_gauges: 200, lf_ui_hud_needle: 100, lf_ui_hud_fuel_gauge: 70, lf_ui_hud_minimap_frame: 74,
   lf_ui_player_p1: 22, lf_ui_player_p2: 22, lf_ui_player_p3: 22, lf_ui_player_p4: 22,
   lf_fx_feather_white: 120, lf_fx_feather_chestnut: 120, lf_fx_feather_light: 120, lf_ui_results_board: 640,
-  lf_ui_bubble: 170,
+  lf_ui_bubble_left: 170,
 };
 
 /** Hits that flash the view red and make the driver speak (author, D224; line from D229). */
@@ -71,6 +72,9 @@ const RED_FLASH = { color: '#FF2A1A', alpha: 0.38, seconds: 0.35 };
 /** The driver's line: on screen this long, at most once every `every` s. In split screen the bubble and
  *  its words do not shrink below `minWidth` and `minFont` (logical px; author 14/12: readable with 4 players). */
 const HIT_LINE = { seconds: 3, every: 6, inSeconds: 0.22, outSeconds: 0.3, minWidth: 140, minFont: 14 };
+/** Design's bubble with the tip on the left (INT-127): tip and text box in fractions of the canvas. */
+const SAID_BUBBLE = 'lf_ui_bubble_left';
+const SAID_SHAPE = renderJson.bubbles[SAID_BUBBLE] as { tip: number[]; box: number[] };
 
 export function formatTime(t: number): string {
   const m = Math.floor(t / 60);
@@ -162,6 +166,8 @@ export class RaceHud {
   private readonly saidText: Text;
   private readonly saidBubble: Sprite;
   private readonly saidBubbleH: number;
+  /** Where the bubble's tip touches the portrait frame: the bubble grows from there. */
+  private readonly saidTip: { x: number; y: number };
   private saidT = 0;
   private saidNext = 0;
   private shownLife = -1;
@@ -193,30 +199,35 @@ export class RaceHud {
     this.root.addChild(this.portraitBox);
     this.put('lf_ui_hud_portrait_frame', K(10), K(10), K(88 * B));
     this.put(`lf_ui_player_p${opts.player + 1}`, K(10 + 72 * B), K(10 + 68 * B), K(22));
-    this.put('lf_ui_hud_life_frame', K(104 + lifeX), K(14), K(150));
+    const lifeFrame = this.put('lf_ui_hud_life_frame', K(104 + lifeX), K(14), K(150));
     for (let i = 0; i < 10; i++) {
       const s = this.put('lf_ui_hud_life_segment_ok', K(109 + lifeX + i * 14), K(19), K(13));
       this.segments.push(s);
     }
 
-    // The driver's line when hit: bubble under the life bar.
+    // The driver's line: bubble out of the portrait frame, its tip on the frame's right edge (INT-127),
+    // as high as the portrait's middle but always under the life bar.
     const bubbleW = Math.max(K(170), HIT_LINE.minWidth);
-    const bubble = this.put('lf_ui_bubble', K(100 + lifeX), K(34), bubbleW);
+    const bubble = this.put(SAID_BUBBLE, 0, 0, bubbleW);
     this.root.removeChild(bubble);
+    const [tx, ty] = SAID_SHAPE.tip as [number, number];
+    const tipY = Math.max(K(10 + 44 * B), lifeFrame.y + lifeFrame.height + K(3) + ty * bubble.height);
+    this.saidTip = { x: K(10 + 88 * B) - K(1), y: tipY };
+    bubble.x = this.saidTip.x - tx * bubbleW;
     this.saidBubble = bubble;
     this.saidBubbleH = bubble.height;
     const font = Math.round(Math.max(K(16), HIT_LINE.minFont));
     this.saidText = new Text({
       text: '',
       resolution: 2,
-      style: { fontFamily: FONT_BUBBLE, fontSize: font, fill: '#222222', align: 'center', wordWrap: true, wordWrapWidth: bubbleW * 0.8, lineHeight: font },
+      style: { fontFamily: FONT_BUBBLE, fontSize: font, fill: '#222222', align: 'center', wordWrap: true, wordWrapWidth: bubbleW * (SAID_SHAPE.box[2] as number), lineHeight: font },
     });
     this.saidText.anchor.set(0.5);
-    this.saidText.position.set(bubble.x + bubble.width / 2, bubble.y + bubble.height * 0.45);
+    this.fitSaid();
     this.said.addChild(bubble, this.saidText);
-    // It grows from its tail corner, by the portrait (pop in, shrink out).
-    this.said.pivot.set(bubble.x, bubble.y);
-    this.said.position.set(bubble.x, bubble.y);
+    // It grows from its tip, by the portrait (pop in, shrink out).
+    this.said.pivot.set(this.saidTip.x, this.saidTip.y);
+    this.said.position.set(this.saidTip.x, this.saidTip.y);
     this.said.visible = false;
     this.root.addChild(this.said);
 
@@ -307,6 +318,15 @@ export class RaceHud {
       f.visible = false;
       this.feathers.push(f);
     }
+  }
+
+  /** Bubble as tall as the words need (three lines: taller), tip still on the portrait, words in its box. */
+  private fitSaid(): void {
+    const b = this.saidBubble;
+    const [bx, by, bw, bh] = SAID_SHAPE.box as [number, number, number, number];
+    b.height = Math.max(this.saidBubbleH, this.saidText.height / (bh * 0.9));
+    b.y = this.saidTip.y - (SAID_SHAPE.tip[1] as number) * b.height;
+    this.saidText.position.set(b.x + (bx + bw / 2) * b.width, b.y + (by + bh / 2) * b.height);
   }
 
   private put(id: string, x: number, y: number, w: number): Sprite {
@@ -446,9 +466,7 @@ export class RaceHud {
     }
     if (say && race.time >= this.saidNext && !r.finished) {
       this.saidText.text = lineOf(r.character, say);
-      // Three lines need a taller bubble: the words fill at most 60% of its height.
-      this.saidBubble.height = Math.max(this.saidBubbleH, this.saidText.height / 0.6);
-      this.saidText.y = this.saidBubble.y + this.saidBubble.height * 0.45;
+      this.fitSaid();
       this.saidT = HIT_LINE.seconds;
       this.saidNext = race.time + HIT_LINE.every;
     }

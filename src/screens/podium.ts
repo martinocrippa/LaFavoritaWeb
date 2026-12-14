@@ -13,6 +13,7 @@ import type { NavPress } from '../input/menu-nav.ts';
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../render/layout.ts';
 import { FONT_BUBBLE, FONT_TITLE } from '../ui/fonts.ts';
 import { PLAYER_COLORS } from '../ui/race-hud.ts';
+import renderJson from '../../data/render.json' with { type: 'json' };
 import { showBoard, type BoardRow } from '../ui/results.ts';
 import { TitleCard } from '../ui/titles.ts';
 import { ArtSet, MenuTitle, label, type Screen } from './kit.ts';
@@ -137,10 +138,11 @@ const SHOUT_SECONDS = 1.8;
 /** Finish arch standing on the ground behind the fence (INT-126): x, y, width. */
 const ARCH = { x: 40, y: 45, w: 880 };
 /** Player off the podium (INT-126): the face cut round inside Design's medal (inner radius 0.35 of its
- *  width), the bubble's tip touching the medal. Without the medal, the face and bubble of before. */
+ *  width). Above it Design's bubble with the tip in the middle (INT-127), the tip on the medal's top:
+ *  the medal stands far enough from the edge for the bubble, centred on it, to stay on screen. */
 const MEDAL_ID = 'lf_ui_portrait_medal';
-const MEDAL = { x: 12, y: 396, w: 110, inner: 0.35 };
-const LOSE_BUBBLE = { x: 14, y: 296, w: 230 };
+const MEDAL = { x: 66, y: 396, w: 110, inner: 0.35 };
+const LOSE_BUBBLE = { id: 'lf_ui_bubble_down', w: 230, ...(renderJson.bubbles.lf_ui_bubble_down as { tip: number[]; box: number[] }) };
 
 interface Gust { s: Sprite; speed: number; phase: number; spin: number; y: number }
 type Character = (typeof content.characters)[number];
@@ -188,8 +190,13 @@ export class PodiumScreen implements Screen {
       ['lf_fx_confetti', CONFETTI.w],
       ...WIND.map((id) => [id, 40] as [string, number]),
       ...awards.map((w) => [`lf_ui_award_${w.id}`, AWARD_W] as [string, number]),
-      ...(loser ? [[`lf_chr_${loser.subject}_portrait_afraid`, art.textures.has(MEDAL_ID) ? 2.5 * MEDAL.inner * MEDAL.w : 90] as [string, number]] : []),
-      ...(loser && art.textures.has(MEDAL_ID) ? [[MEDAL_ID, MEDAL.w] as [string, number]] : []),
+      ...(loser
+        ? ([
+            [`lf_chr_${loser.subject}_portrait_afraid`, 2.5 * MEDAL.inner * MEDAL.w],
+            [MEDAL_ID, MEDAL.w],
+            [LOSE_BUBBLE.id, LOSE_BUBBLE.w],
+          ] as [string, number][])
+        : []),
     ]);
     // The three move like in the garage (garage_idle), each at their own size and standing on their step.
     const rigs = await Promise.all(
@@ -323,19 +330,28 @@ export class PodiumScreen implements Screen {
       const face = `lf_chr_${loser.subject}_portrait_afraid`;
       // The driver's own line when they have one (INT-125), else the shout.
       const line = lineOf(loser, 'lose');
-      if (art.textures.has(MEDAL_ID)) {
-        const r = MEDAL.inner * MEDAL.w;
-        const cx = MEDAL.x + MEDAL.w / 2;
-        const cy = MEDAL.y + MEDAL.w / 2;
-        const portrait = art.sprite(face, cx - 1.25 * r, cy - 1.2 * r, 2.5 * r);
-        const round = new Graphics().circle(cx, cy, r).fill(0xffffff);
-        portrait.mask = round;
-        c.addChild(art.sprite(MEDAL_ID, MEDAL.x, MEDAL.y, MEDAL.w), portrait, round);
-        c.addChild(line ? bubble(LOSE_BUBBLE.x, LOSE_BUBBLE.y, LOSE_BUBBLE.w, line, 20) : bubble(LOSE_BUBBLE.x, LOSE_BUBBLE.y + 20, 160, words.lose, 32));
-      } else {
-        c.addChild(art.sprite(face, 40, 420, 90));
-        c.addChild(line ? bubble(110, 320, 230, line, 20) : bubble(110, 340, 160, words.lose, 32));
-      }
+      const r = MEDAL.inner * MEDAL.w;
+      const cx = MEDAL.x + MEDAL.w / 2;
+      const cy = MEDAL.y + MEDAL.w / 2;
+      const portrait = art.sprite(face, cx - 1.25 * r, cy - 1.2 * r, 2.5 * r);
+      const round = new Graphics().circle(cx, cy, r).fill(0xffffff);
+      portrait.mask = round;
+      c.addChild(art.sprite(MEDAL_ID, MEDAL.x, MEDAL.y, MEDAL.w), portrait, round);
+      // The bubble's tip on the top of the medal, the words in Design's box.
+      const [tx, ty] = LOSE_BUBBLE.tip as [number, number];
+      const [bx, by, bw, bh] = LOSE_BUBBLE.box as [number, number, number, number];
+      const b = art.sprite(LOSE_BUBBLE.id, 0, 0, LOSE_BUBBLE.w);
+      b.position.set(cx - tx * b.width, MEDAL.y + 2 - ty * b.height);
+      const size = line ? 20 : 32;
+      const words2 = new Text({
+        text: line || words.lose,
+        resolution: 2,
+        style: { fontFamily: FONT_BUBBLE, fontSize: size, fill: '#222222', align: 'center', wordWrap: true, wordWrapWidth: b.width * bw, lineHeight: size },
+      });
+      words2.anchor.set(0.5);
+      words2.position.set(b.x + (bx + bw / 2) * b.width, b.y + (by + bh / 2) * b.height);
+      words2.scale.set(Math.min(1, (b.height * bh) / words2.height, (b.width * bw) / words2.width));
+      c.addChild(b, words2);
       this.shout = c;
     }
     if (this.shout) {

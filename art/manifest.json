@@ -9466,6 +9466,36 @@
       "contractVersion": 1
     },
     {
+      "id": "lf_ui_bubble_down",
+      "path": "art/ui/lf_ui_bubble_down.svg",
+      "family": "ui",
+      "subject": "bubble",
+      "view": "down",
+      "width": 364,
+      "height": 170,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_bubble_left",
+      "path": "art/ui/lf_ui_bubble_left.svg",
+      "family": "ui",
+      "subject": "bubble",
+      "view": "left",
+      "width": 398,
+      "height": 138,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1
+    },
+    {
       "id": "lf_ui_hud_fuel_gauge",
       "path": "art/ui/lf_ui_hud_fuel_gauge.svg",
       "family": "ui",

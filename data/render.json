@@ -21,6 +21,11 @@
   "exhaust": { "puffs": 2, "hzIdle": 1.2, "hzFull": 3.5, "size": 0.36, "rise": 0.4, "drift": 0.06, "alpha": 0.85, "playerSize": 0.7, "playerAlpha": 0.45, "minSize": 28 },
   "$poseBlend": "D264: il pilota si piega con continuità tra le pose del mezzo: leanPerPose = inclinazione dello sterzo che vale una posa intera.",
   "stoc": { "$note": "STOC! negli scontri (autore 12/12, INT-119): disegno di Design sopra il giocatore colpito di fianco o da dietro da un avversario; entra con un rimbalzo (popSeconds, overshoot) e svanisce. lift e height in unità del mondo; cooldown = secondi minimi fra due STOC sullo stesso giocatore.", "lift": 1250, "height": 900, "life": 0.8, "popSeconds": 0.18, "overshoot": 1.6, "cooldown": 1.2 },
+  "$bubbles": "Fumetti di Design (INT-127, D343): punta (tip) e riquadro del testo (box: x, y, larghezza, altezza) in frazioni della tela. bubble_left in gara (punta al ritratto), bubble_down sul podio (punta al medaglione).",
+  "bubbles": {
+    "lf_ui_bubble_left": { "tip": [0.0151, 0.5217], "box": [0.1457, 0.1594, 0.799, 0.6957] },
+    "lf_ui_bubble_down": { "tip": [0.5027, 0.9529], "box": [0.0824, 0.1294, 0.8407, 0.5647] }
+  },
   "groundShadow": { "$note": "Ombra sotto i mezzi (autore 12/12: sembravano incollati): ellisse sfumata scura disegnata dal codice al punto di terra, sotto il disegno del mezzo; misure in quote dell'altezza del mezzo. Col turbo AgroJet resta a terra.", "width": 0.8, "height": 0.13, "alpha": 0.52, "color": "#2A2418", "lift": 0.01 },
   "poseBlend": { "leanPerPose": 0.38, "hysteresis": 0.7 },
   "$skyTracks": "D267 (D314: fiocchi di T08 che cadono, onda saw, tre gruppi sfasati che compaiono e svaniscono; D318: aironi di T09 e uccelli di T10 che passano, arcobaleno di T11 che respira, mongolfiere di T12 che salgono e scendono): movimenti leggeri di Code per i cieli senza clip di Design (nuvole che passano piano, sole e alone che respirano), in aggiunta alla clip race_sky di art/anim/lf_anim.json. Stesso formato delle tracce di Design; si applicano solo ai gruppi che il cielo ha.",
