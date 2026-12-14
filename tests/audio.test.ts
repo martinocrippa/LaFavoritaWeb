@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AUDIO, cuesFor, engineRpm, viewPans } from '../src/audio/audio.ts';
+import { existsSync } from 'node:fs';
+import { AUDIO, cuesFor, engineRpm, musicFor, viewPans } from '../src/audio/audio.ts';
+import { MUSIC, arrange, chordOf, midiOf } from '../src/audio/music.ts';
 import { content } from '../src/core/content.ts';
 import type { RaceEvent, RaceEventType } from '../src/core/state.ts';
 
@@ -44,4 +46,41 @@ test('audio: flat out at the own top speed the engine revs high (author 11/12, D
   assert.ok(engineRpm(1, false, false) >= 0.95);
   assert.ok(engineRpm(0.99, false, false) >= 0.9);
   assert.ok(engineRpm(1.2, false, false) >= 0.95);
+});
+
+test('audio: every moment and every track has a piece in the music catalogue', () => {
+  for (const kind of ['title', 'menu', 'garage'] as const) assert.ok(AUDIO.music[musicFor({ kind })], kind);
+  for (const humanWon of [true, false]) assert.ok(AUDIO.music[musicFor({ kind: 'raceOver', humanWon })]);
+  for (const t of content.tracks) assert.ok(AUDIO.music[musicFor({ kind: 'race', track: t.music })], `${t.id} ${t.music}`);
+});
+
+test('audio: every recording named in data/audio.json is in public/', () => {
+  const files = [...Object.values(AUDIO.sounds).map((s) => s.file), ...Object.values(AUDIO.music).map((m) => m.file)].filter((f): f is string => !!f);
+  for (const f of files) assert.ok(existsSync(new URL(`../public/${f}`, import.meta.url)), f);
+});
+
+test('music: every piece of the catalogue has a recording or a chiptune, and every chiptune plays', () => {
+  for (const [id, piece] of Object.entries(AUDIO.music)) assert.ok(piece.file || MUSIC.songs[id], id);
+  for (const [id, song] of Object.entries(MUSIC.songs)) {
+    const { hits, length } = arrange(song);
+    assert.ok(hits.length > 0 && length > 0, id);
+    for (const [name, sec] of Object.entries(song.sections)) {
+      const bars = sec.lead?.split('|') ?? [];
+      if (sec.lead) assert.equal(bars.length, sec.chords.length, `${id} ${name}: one bar of lead per chord`);
+      bars.forEach((b, i) => assert.equal(b.trim().split(/\s+/).length, 8, `${id} ${name} bar ${i + 1}: 8 eighths`));
+      for (const bar of sec.chords) for (const c of bar.split(/\s+/)) assert.ok(chordOf(c), `${id} ${name}: chord ${c}`);
+    }
+  }
+});
+
+test('music: note names', () => {
+  assert.equal(midiOf('A4'), 69);
+  assert.equal(midiOf('C4'), 60);
+  assert.equal(midiOf('F#5'), 78);
+  assert.equal(midiOf('Bb3'), 58);
+  assert.equal(midiOf('H2'), null);
+});
+
+test('audio: every driver has a voice', () => {
+  for (const c of content.characters) assert.ok(AUDIO.sounds[`voice:${c.subject}`], c.subject);
 });

@@ -1,0 +1,163 @@
+{
+  "$note": "Musica chiptune composta da Code (autore 14/12: un misto di folk, punk e rock; D334). Melodie originali. Ogni pezzo: bpm, sezioni con stile (folk, punk, folkpunk, rock, half), un accordo per battuta (\"G D\" = mezza battuta ciascuno; m minore, 5 bicordo) e la melodia in crome (8 per battuta: nota, - tiene, . pausa, | separa le battute). order: le sezioni in fila, \"nome:stile\" suona la sezione in un altro stile. Se in data/audio.json un pezzo ha un file, suona il file al posto di questo.",
+  "songs": {
+    "main_theme": {
+      "bpm": 164,
+      "order": ["A:folk", "A", "B", "B:rock", "C", "A", "B"],
+      "sections": {
+        "A": {
+          "style": "folkpunk",
+          "chords": ["Em", "C", "G", "D", "Em", "C", "D", "Em"],
+          "lead": "E5 - E5 F#5 G5 - E5 . | G5 - G5 A5 B5 - G5 . | D5 - D5 E5 D5 C5 B4 . | A4 - B4 C5 D5 - - . | E5 - E5 F#5 G5 - B5 . | C6 - B5 A5 G5 - E5 . | F#5 - G5 A5 F#5 - D5 . | E5 - - - - - . .",
+          "fill": true
+        },
+        "B": {
+          "style": "punk",
+          "chords": ["C", "D", "Em", "Em", "C", "D", "G", "B"],
+          "lead": "G5 G5 G5 - A5 - G5 - | F#5 F#5 F#5 - A5 - F#5 - | E5 - B4 - E5 - G5 - | B5 - - - A5 - G5 - | G5 G5 G5 - A5 - B5 - | A5 A5 A5 - B5 - A5 - | G5 - D5 - G5 - B5 - | D#5 - F#5 - B5 - - -",
+          "fill": true
+        },
+        "C": {
+          "style": "half",
+          "chords": ["Em", "Em", "C", "D"],
+          "fill": true
+        }
+      }
+    },
+    "garage_theme": {
+      "bpm": 116,
+      "mix": { "lead": 0.13, "accordion": 0.07 },
+      "order": ["A", "A", "B", "A:folkpunk"],
+      "sections": {
+        "A": {
+          "style": "folk",
+          "chords": ["G", "C", "G", "D", "G", "C", "D", "G"],
+          "lead": "B4 - D5 - G5 - D5 - | E5 - G5 - E5 - C5 - | D5 - B4 - G4 - B4 - | A4 - - - F#4 - A4 - | B4 - D5 - G5 - B5 - | C6 - B5 - A5 - G5 - | F#5 - A5 - D5 - F#5 - | G5 - - - . . . ."
+        },
+        "B": {
+          "style": "folk",
+          "chords": ["Em", "C", "D", "G", "Em", "C", "D", "D"],
+          "lead": "E5 - - F#5 G5 - E5 - | C5 - - D5 E5 - C5 - | D5 - - E5 F#5 - D5 - | B4 - - - G4 - - - | E5 - - F#5 G5 - B5 - | A5 - G5 - E5 - C5 - | D5 - F#5 - A5 - F#5 - | D5 - - - - - . .",
+          "fill": true
+        }
+      }
+    },
+    "agro_punk": {
+      "bpm": 180,
+      "order": ["V", "R", "V:punk", "R", "X", "R:rock", "R"],
+      "sections": {
+        "V": {
+          "style": "folkpunk",
+          "chords": ["A", "A", "D", "E", "A", "A", "D", "E"],
+          "lead": "A5 - A5 - C#6 - A5 - | E5 - - - . . E5 F#5 | F#5 - A5 - F#5 - D5 - | E5 - - - B4 - - - | A5 - A5 - C#6 - E6 - | C#6 - B5 - A5 - - - | F#5 - A5 - B5 - A5 - | G#5 - - - E5 - - -",
+          "fill": true
+        },
+        "R": {
+          "style": "punk",
+          "chords": ["D", "A", "E", "F#m", "D", "A", "E", "A"],
+          "lead": "F#5 - F#5 - A5 - F#5 - | E5 - E5 - C#5 - A4 - | B4 - B4 - E5 - G#5 - | A5 - - - F#5 - - - | F#5 - F#5 - A5 - D6 - | C#6 - - - A5 - - - | B5 - G#5 - E5 - B5 - | A5 - - - - - . .",
+          "fill": true
+        },
+        "X": {
+          "style": "half",
+          "chords": ["D", "E", "A", "A"],
+          "fill": true
+        }
+      }
+    },
+    "mountain_punk": {
+      "bpm": 152,
+      "order": ["A:folk", "A", "B", "B", "C", "A", "B"],
+      "sections": {
+        "A": {
+          "style": "folkpunk",
+          "chords": ["Dm", "C", "Dm", "C", "Dm", "C", "Am", "Dm"],
+          "lead": "D5 - F5 - A5 - F5 - | E5 - G5 - C6 - G5 - | A5 - - G5 F5 - D5 - | E5 - C5 - E5 - G5 - | D5 - F5 - A5 - D6 - | C6 - - B5 A5 - G5 - | A5 - E5 - C5 - E5 - | D5 - - - . . . .",
+          "fill": true
+        },
+        "B": {
+          "style": "punk",
+          "chords": ["F", "C", "G", "Dm", "F", "C", "G", "A"],
+          "lead": "A5 A5 - A5 C6 - A5 - | G5 G5 - G5 E5 - C5 - | D5 D5 - B4 D5 - G5 - | F5 - - - D5 - - - | A5 A5 - A5 C6 - F6 - | E6 - - - C6 - - - | D6 - B5 - G5 - B5 - | C#6 - - - A5 - - -",
+          "fill": true
+        },
+        "C": {
+          "style": "half",
+          "chords": ["Dm", "C", "Dm", "A"],
+          "fill": true
+        }
+      }
+    },
+    "water_punk": {
+      "bpm": 142,
+      "order": ["A:rock", "A", "B:rock", "B:punk", "C", "A:rock", "B"],
+      "sections": {
+        "A": {
+          "style": "folkpunk",
+          "chords": ["C", "Am", "F", "G", "C", "Am", "F", "G"],
+          "lead": "E5 - G5 - C6 - G5 - | A5 - - - E5 - C5 - | F5 - A5 - C6 - A5 - | G5 - - - D5 - B4 - | E5 - G5 - C6 - E6 - | D6 - C6 - A5 - - - | F5 - G5 - A5 - C6 - | B5 - - - G5 - - -",
+          "fill": true
+        },
+        "B": {
+          "style": "folkpunk",
+          "chords": ["F", "G", "Em", "Am", "F", "G", "C", "C"],
+          "lead": "A5 - - C6 A5 - F5 - | B5 - - D6 B5 - G5 - | G5 - - B5 G5 - E5 - | A5 - - - E5 - - - | A5 - - C6 F6 - C6 - | D6 - - B5 G5 - D6 - | C6 - - - G5 - E5 - | C5 - - - . . . .",
+          "fill": true
+        },
+        "C": {
+          "style": "half",
+          "chords": ["Am", "F", "C", "G"],
+          "fill": true
+        }
+      }
+    },
+    "final_race": {
+      "bpm": 170,
+      "order": ["A", "A:punk", "B", "B:folkpunk", "C", "A:punk", "B"],
+      "sections": {
+        "A": {
+          "style": "rock",
+          "chords": ["Em", "Em", "C", "D", "Em", "Em", "C", "B"],
+          "lead": "E5 - - - B4 - E5 - | G5 - F#5 - E5 - D5 - | E5 - - - C5 - E5 - | F#5 - - - A5 - - - | B5 - - - G5 - B5 - | E6 - D6 - B5 - G5 - | A5 - G5 - E5 - C5 - | D#5 - - - F#5 - B5 -",
+          "fill": true
+        },
+        "B": {
+          "style": "rock",
+          "chords": ["C", "D", "G", "Em", "C", "D", "B", "B"],
+          "lead": "G5 - G5 - E6 - D6 - | A5 - A5 - F#6 - E6 - | D6 - - - B5 - - - | E6 - - - G5 - - - | G5 - G5 - E6 - D6 - | A5 - A5 - D6 - F#6 - | D#6 - - - F#6 - - - | B5 - - - - - . .",
+          "fill": true
+        },
+        "C": {
+          "style": "half",
+          "chords": ["Em", "C", "D", "B"],
+          "fill": true
+        }
+      }
+    },
+    "victory": {
+      "bpm": 150,
+      "loop": false,
+      "order": ["A"],
+      "sections": {
+        "A": {
+          "style": "rock",
+          "chords": ["C", "F", "G", "C"],
+          "lead": "C5 E5 G5 C6 - - E6 - | F5 A5 C6 F6 - - E6 - | D6 - D6 - B5 - G5 - | C6 - - - - - - -",
+          "fill": true
+        }
+      }
+    },
+    "defeat": {
+      "bpm": 96,
+      "loop": false,
+      "order": ["A"],
+      "sections": {
+        "A": {
+          "style": "half",
+          "chords": ["Am", "Dm", "E", "Am"],
+          "lead": "E5 - - - D5 - - - | C5 - - - B4 - - - | B4 - - - G#4 - - - | A4 - - - - - - -"
+        }
+      }
+    }
+  }
+}

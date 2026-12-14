@@ -1,5 +1,7 @@
 // Sound (audio spec, COD-009): engines whose pitch follows the rev counter, race and menu effects,
-// all synthesised from the recipes in data/audio.json until real recordings replace them. Effects of
+// synthesised from the recipes in data/audio.json until real recordings replace them: a recipe with a `file`
+// plays that file once it is loaded (the synthesis is heard until then, or if the file fails), and the music
+// of each moment is a file in `music` (silence while it has none). Files sit in public/audio/. Effects of
 // the human players come first; AI-only events are heard only when loud, and attenuated; at most
 // `maxVoices` play together. Each player's sounds are panned towards their view of the split screen.
 // The browser opens the audio only after a key or a click: until then everything is silent.
@@ -8,6 +10,7 @@ import audioJson from '../../data/audio.json' with { type: 'json' };
 import { maxSpeedOf, type RaceEvent, type RaceState, type Racer } from '../core/state.ts';
 import { LOGICAL_WIDTH, splitLayout } from '../render/layout.ts';
 import { climbOf, segmentAt } from '../engine/track.ts';
+import { MUSIC, SongPlayer } from './music.ts';
 
 export interface SoundLayer {
   wave: OscillatorType | 'noise';
@@ -17,10 +20,23 @@ export interface SoundLayer {
   gain: number;
   delay?: number;
   filter?: { type: BiquadFilterType; freq: number };
+  /** Vibrato: `rate` times a second, `depth` cents (bleats, whinnies). */
+  vib?: { rate: number; depth: number };
 }
 export interface SoundRecipe {
   priority: number;
   layers: SoundLayer[];
+  /** A recording that replaces the layers, path from the site root (e.g. `audio/sfx/hit.ogg`). */
+  file?: string;
+  /** Volume of the recording (default 1). */
+  gain?: number;
+}
+/** A piece of the audio spec's music catalogue: its file (empty = silence for now). */
+export interface MusicPiece {
+  file: string;
+  gain?: number;
+  /** false for the jingles: played once. */
+  loop?: boolean;
 }
 export interface EngineFamily {
   base: number;
@@ -37,6 +53,7 @@ export interface AudioData {
   engineOf: Record<string, string>;
   opponentEngine: { range: number; gain: number };
   sounds: Record<string, SoundRecipe>;
+  music: Record<string, MusicPiece>;
 }
 
 export const AUDIO = audioJson as unknown as AudioData;
@@ -61,6 +78,29 @@ export function engineRpm(pct: number, countdown: boolean, stunned: boolean, cli
 
 export { climbOf } from '../engine/track.ts';
 
+/** Where the game is, for the music (audio spec, "Catalogo musicale"). */
+export type MusicMoment =
+  | { kind: 'title' | 'menu' | 'garage' }
+  | { kind: 'race'; track: string }
+  | { kind: 'raceOver'; humanWon: boolean };
+
+/**
+ * The piece for a moment: the main theme on the title, the garage theme in menus and garage, the track's
+ * own in a race (data/tracks.json `music`), a jingle when it ends.
+ */
+export function musicFor(m: MusicMoment): string {
+  switch (m.kind) {
+    case 'title':
+      return 'main_theme';
+    case 'race':
+      return m.track;
+    case 'raceOver':
+      return m.humanWon ? 'victory' : 'defeat';
+    default:
+      return 'garage_theme';
+  }
+}
+
 export interface Cue {
   /** Recipe key in data/audio.json. */
   sound: string;
@@ -76,6 +116,8 @@ export function viewPans(humans: number): number[] {
 }
 
 const AI_HEARD = new Set(['boom', 'explosion']);
+/** Seconds between two complaints of the same driver. */
+const VOICE_GAP = 3;
 
 /**
  * The sounds of a frame's race events, loudest priority first, at most `max`. An event belongs to
@@ -132,12 +174,19 @@ interface EngineVoice {
 class Audio {
   private ctx: AudioContext | null = null;
   private sfx: GainNode | null = null;
-  private music: GainNode | null = null;
+  private musicBus: GainNode | null = null;
   private noise: AudioBuffer | null = null;
   private engines: EngineVoice[] = [];
   private opponent: EngineVoice | null = null;
   private active = 0;
   private volumes = { music: 0.8, sfx: 0.8 };
+  /** Decoded recordings by path; null while loading or when the file could not be read. */
+  private readonly buffers = new Map<string, AudioBuffer | null>();
+  /** The piece wanted now (kept before the audio opens) and the one playing. */
+  private wanted = '';
+  private playing: { id: string; stop: () => void } | null = null;
+  /** When each human's driver last made their noise (not on every knock). */
+  private voiceAt: number[] = [];
 
   constructor() {
     if (typeof window === 'undefined') return;
@@ -165,21 +214,88 @@ class Audio {
     const master = ctx.createDynamicsCompressor();
     master.connect(ctx.destination);
     this.sfx = ctx.createGain();
-    this.music = ctx.createGain();
+    this.musicBus = ctx.createGain();
     this.sfx.connect(master);
-    this.music.connect(master);
+    this.musicBus.connect(master);
     this.setVolumes(this.volumes.music, this.volumes.sfx);
     const n = ctx.sampleRate;
     this.noise = ctx.createBuffer(1, n, n);
     const d = this.noise.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    // The effects' recordings load now (short); each piece of music when it is first needed.
+    for (const r of Object.values(AUDIO.sounds)) if (r.file) void this.load(r.file);
+    this.applyMusic();
+  }
+
+  /** Loads and decodes a recording once; null if it is missing or unreadable (the synthesis stays). */
+  private async load(file: string): Promise<AudioBuffer | null> {
+    const ctx = this.ctx;
+    if (!ctx) return null;
+    if (this.buffers.has(file)) return this.buffers.get(file) ?? null;
+    this.buffers.set(file, null);
+    try {
+      const res = await fetch(`./${file}`);
+      if (!res.ok) throw new Error(`${res.status}`);
+      const data = await res.arrayBuffer();
+      // The callback form: Safari before 14.1 has no promise from decodeAudioData.
+      const buf = await new Promise<AudioBuffer>((ok, ko) => void ctx.decodeAudioData(data, ok, ko));
+      this.buffers.set(file, buf);
+      return buf;
+    } catch (err) {
+      console.warn(`audio: ${file} not loaded`, err);
+      return null;
+    }
+  }
+
+  /** The music of the moment: fades the old piece out and the new one in; the same piece goes on. */
+  music(id: string): void {
+    this.wanted = id;
+    this.applyMusic();
+  }
+
+  private applyMusic(): void {
+    const ctx = this.ctx;
+    if (!ctx || this.playing?.id === this.wanted) return;
+    this.playing?.stop();
+    this.playing = null;
+    const id = this.wanted;
+    const piece = AUDIO.music[id];
+    if (!piece) return;
+    // Without a recording, Code's chiptune of the same name (data/music.json, D334).
+    const song = MUSIC.songs[id];
+    if (!piece.file) {
+      if (!song) return;
+      const player = new SongPlayer(ctx, this.musicBus!, this.noise!, song, piece.gain ?? 1);
+      this.playing = { id, stop: () => player.stop() };
+      return;
+    }
+    void this.load(piece.file).then((buf) => {
+      if (!buf || this.wanted !== id || this.playing || !this.ctx) return;
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = piece.loop !== false;
+      const gain = this.ctx.createGain();
+      gain.gain.value = 0;
+      gain.gain.setTargetAtTime(piece.gain ?? 1, this.ctx.currentTime, 0.3);
+      src.connect(gain);
+      gain.connect(this.musicBus!);
+      src.start();
+      this.playing = {
+        id,
+        stop: () => {
+          const now = this.ctx!.currentTime;
+          gain.gain.setTargetAtTime(0, now, 0.25);
+          src.stop(now + 1.5);
+        },
+      };
+    });
   }
 
   /** Volumes 0..1 from the options (saved). */
   setVolumes(music: number, sfx: number): void {
     this.volumes = { music, sfx };
     if (!this.ctx) return;
-    this.music!.gain.value = music * music;
+    this.musicBus!.gain.value = music * music;
     this.sfx!.gain.value = sfx * sfx;
   }
 
@@ -197,7 +313,19 @@ class Audio {
     gain *= 1 + (Math.random() * 2 - 1) * V.gain;
     const t0 = ctx.currentTime + 0.005;
     let end = t0;
-    for (const l of recipe.layers) {
+    const recorded = recipe.file ? this.buffers.get(recipe.file) : null;
+    if (recorded) {
+      const b = ctx.createBufferSource();
+      b.buffer = recorded;
+      b.playbackRate.value = rate;
+      const g = ctx.createGain();
+      g.gain.value = gain * (recipe.gain ?? 1);
+      b.connect(g);
+      g.connect(out);
+      b.start(t0);
+      end = t0 + recorded.duration / rate;
+    }
+    for (const l of recorded ? [] : recipe.layers) {
       const start = t0 + (l.delay ?? 0);
       const stop = start + l.dur;
       end = Math.max(end, stop);
@@ -226,6 +354,16 @@ class Audio {
         node.connect(f);
         node = f;
       }
+      if (l.vib && src instanceof OscillatorNode) {
+        const lfo = ctx.createOscillator();
+        lfo.frequency.value = l.vib.rate;
+        const depth = ctx.createGain();
+        depth.gain.value = l.vib.depth;
+        lfo.connect(depth);
+        depth.connect(src.detune);
+        lfo.start(start);
+        lfo.stop(stop + 0.02);
+      }
       node.connect(g);
       g.connect(out);
       src.start(start);
@@ -238,7 +376,7 @@ class Audio {
     }, (end - ctx.currentTime) * 1000 + 60);
   }
 
-  private voice(wave: OscillatorType): EngineVoice | null {
+  private engineVoice(wave: OscillatorType): EngineVoice | null {
     const ctx = this.ctx;
     if (!ctx) return null;
     const osc = ctx.createOscillator();
@@ -285,6 +423,11 @@ class Audio {
     v.pan.pan.value = pan;
   }
 
+  /** The driver's own noise (audio spec, "Vocalizzi"): bray, whinny, crow, laugh… */
+  voice(subject: string, gain = 1, pan = 0): void {
+    if (AUDIO.sounds[`voice:${subject}`]) this.play(`voice:${subject}`, gain, pan);
+  }
+
   /** One frame of a race: engines of the humans and of the nearest opponent, then the events. */
   race(race: RaceState, events: RaceEvent[], paused: boolean): void {
     if (!this.ctx || this.ctx.state !== 'running') return;
@@ -293,7 +436,7 @@ class Audio {
     const share = 1 / Math.sqrt(humans.length);
     humans.forEach((r, i) => {
       const fam = AUDIO.engines[AUDIO.engineOf[r.character.id] ?? 'classic'];
-      this.engines[i] ??= this.voice(fam?.wave ?? 'sawtooth')!;
+      this.engines[i] ??= this.engineVoice(fam?.wave ?? 'sawtooth')!;
       this.tune(this.engines[i]!, engineTone(r, race), paused ? 0 : share, pans[i] ?? 0, r.speed);
     });
     // The opponent nearest to any human, quieter as it gets further.
@@ -309,13 +452,22 @@ class Audio {
         }
       }
     }
-    this.opponent ??= this.voice('sawtooth');
+    this.opponent ??= this.engineVoice('sawtooth');
     if (this.opponent) {
       const near = best ? 1 - gap / AUDIO.opponentEngine.range : 0;
       this.tune(this.opponent, best ? engineTone(best, race) : { freq: 50, filter: 300, gain: 0 }, paused ? 0 : near * AUDIO.opponentEngine.gain, 0, best?.speed ?? 0);
     }
     if (paused) return;
     for (const c of cuesFor(events, humans.map((r) => r.slot))) this.play(c.sound, c.gain, c.pan);
+    // A human driver hit, flipped or blown up complains, at most every few seconds.
+    const now = this.ctx.currentTime;
+    for (const e of events) {
+      if (e.type !== 'hit' && e.type !== 'flip' && e.type !== 'boom') continue;
+      const i = humans.findIndex((r) => r.slot === e.slot);
+      if (i < 0 || now - (this.voiceAt[i] ?? -99) < VOICE_GAP) continue;
+      this.voiceAt[i] = now;
+      this.voice(humans[i]!.character.subject, 0.9, pans[i] ?? 0);
+    }
   }
 
   /** Silences and frees the engines (end of the race screen). */

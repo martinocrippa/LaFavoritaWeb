@@ -19,7 +19,7 @@ import { TitleCard } from '../ui/titles.ts';
 import { FONT_UI } from '../ui/fonts.ts';
 import type { ArtSet, Screen } from './kit.ts';
 import { RaceMenu, pauseItems, endItems, loadRaceMenuArt, type RaceExit } from './race-menu.ts';
-import { audio } from '../audio/audio.ts';
+import { audio, musicFor } from '../audio/audio.ts';
 
 const trackFiles = import.meta.glob<TrackDef>('../../data/tracks/*.json', { import: 'default' });
 
@@ -155,6 +155,11 @@ export class RaceScreen implements Screen {
     return this.opts.difficulty.autoAccelerate;
   }
 
+  /** The piece of music of this race's track (data/tracks.json). */
+  get music(): string {
+    return musicFor({ kind: 'race', track: content.tracks.find((t) => t.id === this.opts.trackId)?.music ?? '' });
+  }
+
   /** Development only: race state and views for inspection from the console and automated checks. */
   get debug(): unknown {
     return { race: this.race, views: this.views, huds: this.huds };
@@ -209,6 +214,11 @@ export class RaceScreen implements Screen {
     this.shared?.update(race, humans);
     // The win/lose title shows first, then the results board; confirm opens the end menu (author 12/12:
     // go on, race again, another track, another vehicle; a championship only goes on).
+    if (race.over && this.overFor === 0) {
+      const winner = race.racers.find((o) => o.human && o.place === 1);
+      audio.music(musicFor({ kind: 'raceOver', humanWon: !!winner }));
+      if (winner) audio.voice(winner.character.subject);
+    }
     if (race.over) this.overFor += elapsed;
     if (this.overFor > 2.2 && !this.results) this.results = showResults(this.root, race, this.hudArt);
     if (this.menu && !this.paused) {

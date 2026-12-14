@@ -6,9 +6,9 @@ import { boost, padsBySegment, placeBoostPads, stepBoostPads } from './boost.ts'
 import { Rng } from './rng.ts';
 import { content, type Character, type Difficulty } from './content.ts';
 import type { PlayerInput } from '../input/bindings.ts';
-import { climbOf, lapLength, segmentAt, startSegmentOf, surfaceOf, wrapZ, type Track } from '../engine/track.ts';
+import { climbOf, lapLength, segmentAt, startSegmentOf, surfaceOf, type Track } from '../engine/track.ts';
 import {
-  COMBAT, PHYSICS, agilityOf, surfaceGrip, emit, loopDelta, maxSpeedOf,
+  COMBAT, PHYSICS, agilityOf, surfaceGrip, emit, maxSpeedOf,
   type Physics, type PropState, type RaceState, type Racer,
 } from './state.ts';
 import { collectPickups, obstacleContacts, racerContacts, stepBurst, stepProjectiles, stepProps, useWeapon } from './combat.ts';
@@ -380,11 +380,6 @@ export function lapLabel(state: RaceState, r: Racer, lapWord: string): string {
     return `${Math.floor(done * 100)}%`;
   }
   return `${lapWord} ${Math.min(Math.max(r.lap, 1), state.laps)}/${state.laps}`;
-}
-
-/** Position of a racer along the lap, in [0, length). */
-export function lapZ(state: RaceState, r: Racer): number {
-  return wrapZ(state.track, r.distance);
 }
 
 /** Drains the events of the last steps (HUD, effects, audio read them once per frame). */

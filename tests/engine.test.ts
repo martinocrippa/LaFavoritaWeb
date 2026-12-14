@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { buildTrack, heightAt, segmentAt, validateTrack, type TrackDef } from '../src/engine/track.ts';
-import { projectRoad } from '../src/engine/projection.ts';
+import { projectRoad, projectionPool } from '../src/engine/projection.ts';
 
 const root = new URL('../', import.meta.url);
 const t02def = JSON.parse(readFileSync(new URL('data/tracks/T02.json', root), 'utf8')) as TrackDef;
@@ -87,4 +87,16 @@ test('projection: hills hide the road behind them', () => {
   const p = projectRoad(t02, { x: 0, z: 75 * 200, height: 1000, fov: 100 }, { width: 960, height: 540 }, 170);
   assert.equal(p.scanned.length, 170);
   assert.ok(p.visible.length < p.scanned.length);
+});
+
+test('projection: a reused pool gives the same road as fresh objects, frame after frame', () => {
+  const pool = projectionPool();
+  const view = { width: 960, height: 540 };
+  for (const [z, x, dd] of [[75 * 200, 0, 170], [300 * 200, 0.4, 120], [940 * 200, -0.3, 170]] as const) {
+    const cam = { x, z, height: 1000, fov: 100 };
+    const fresh = projectRoad(t02, cam, view, dd);
+    const reused = projectRoad(t02, cam, view, dd, pool);
+    assert.deepEqual(reused, fresh);
+    assert.equal(reused.scanned, pool.scanned);
+  }
 });

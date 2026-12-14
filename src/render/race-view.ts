@@ -9,7 +9,7 @@ import lightJson from '../../art/props/lf_prop_start_light.json' with { type: 'j
 import renderJson from '../../data/render.json' with { type: 'json' };
 // Design's light animation data (INT-017/INT-021): driver height per subject on its vehicle.
 import animJson from '../../art/anim/lf_anim.json' with { type: 'json' };
-import { projectRoad, cameraDepth, placeSprite, type ProjectedSegment } from '../engine/projection.ts';
+import { projectRoad, projectionPool, cameraDepth, placeSprite, type ProjectedSegment } from '../engine/projection.ts';
 import { heightAt, wrapZ, type Track } from '../engine/track.ts';
 import { COMBAT, PHYSICS, type Projectile, type RaceState, type Racer } from '../core/race.ts';
 import { content } from '../core/content.ts';
@@ -446,6 +446,9 @@ export class RaceView {
 
   /** `scaleWidth`: the view's width in the 16:9 layout, when it is drawn wider (INT-123): the road keeps
    *  its proportions and the sides show more countryside. */
+  /** The road strips of this view, rewritten every frame (no garbage on the Pi). */
+  private readonly roadPool = projectionPool();
+
   constructor(rect: Rect, follow: number, tex: RaceTextures, scaleWidth = rect.width) {
     this.rect = rect;
     this.follow = follow;
@@ -585,7 +588,7 @@ export class RaceView {
     // at the player's distance, to playerShareOfView of the view (author's playtest 11/12: they were
     // nearly twice as big since the player's vehicle shrank, D256).
     const racerWorldHeight = (R.playerShareOfView * 2 * cam.height) / (2 * R.playerBottomShare - 1);
-    const proj = projectRoad(track, { x: me.x, z: camZ, height: cam.height * zoom, fov, playerDistance }, view, cam.drawDistance);
+    const proj = projectRoad(track, { x: me.x, z: camZ, height: cam.height * zoom, fov, playerDistance }, view, cam.drawDistance, this.roadPool);
 
     const [cMin, cMax] = R.horizonClamp as [number, number];
     // The horizon is where the visible road ends: at a crest it moves by several pixels in one frame (the
@@ -837,12 +840,13 @@ export class RaceView {
     if (!fx.marks.length) return;
     const L = track.def.segmentLength;
     const n = track.segments.length;
-    const byIndex = new Map<number, ProjectedSegment>();
-    for (const ps of scanned) if (ps.near.scale > 0 && !byIndex.has(ps.segment.index)) byIndex.set(ps.segment.index, ps);
+    // The scan runs segment after segment from the camera's: a segment's strip is found by its distance
+    // from the first one (a lookup table built every frame for every view showed up on the Pi profile).
+    const first = scanned[0]?.segment.index ?? 0;
     const at = (z: number, x: number) => {
       const w = wrapZ(track, z);
-      const ps = byIndex.get(Math.floor(w / L) % n);
-      if (!ps) return null;
+      const ps = scanned[(((Math.floor(w / L) % n) - first) % n + n) % n];
+      if (!ps || ps.near.scale <= 0) return null;
       const f = (w - Math.floor(w / L) * L) / L;
       const half = ps.near.w + (ps.far.w - ps.near.w) * f;
       const y = ps.near.y + (ps.far.y - ps.near.y) * f;
@@ -1199,11 +1203,13 @@ export class RaceView {
 
   destroy(): void {
     // The sky's layers are textures of their own (rasterised for this race): freed with it.
-    this.skyRig?.destroy();
-    this.roadMesh?.destroy();
-    this.target.destroy(true);
-    this.world.destroy({ children: true });
+    // Whatever shows a texture goes first, the texture after (the other way round Pixi warned that a
+    // texture was destroyed while still bound to a shader).
     this.display.destroy();
     this.hud.destroy({ children: true });
+    this.skyRig?.destroy();
+    this.roadMesh?.destroy();
+    this.world.destroy({ children: true });
+    this.target.destroy(true);
   }
 }

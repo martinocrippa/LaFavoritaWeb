@@ -19,7 +19,6 @@ import type { TextureStore } from '../render/textures.ts';
 import { TitleCard } from './titles.ts';
 
 const INK = '#222222';
-const PAPER = '#F4EEE2';
 const POSITION_RED = '#A4232E';
 const TRACK_LINE = '#8F6C65';
 /** HUD art is rasterised at twice the logical size: sharp on a 1920×1080 output. */

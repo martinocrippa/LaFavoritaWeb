@@ -88,6 +88,72 @@
       { "wave": "square", "f0": 660, "f1": 660, "dur": 0.05, "gain": 0.08 },
       { "wave": "square", "f0": 990, "f1": 990, "dur": 0.08, "gain": 0.08, "delay": 0.05 } ] },
     "ui:back":   { "priority": 5, "layers": [
-      { "wave": "square", "f0": 500, "f1": 300, "dur": 0.1, "gain": 0.07 } ] }
+      { "wave": "square", "f0": 500, "f1": 300, "dur": 0.1, "gain": 0.07 } ] },
+    "voice:baldo":   { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 950, "f1": 1150, "dur": 0.22, "gain": 0.12, "filter": { "type": "bandpass", "freq": 1200 } },
+      { "wave": "sawtooth", "f0": 320, "f1": 230, "dur": 0.3, "gain": 0.16, "delay": 0.22, "filter": { "type": "bandpass", "freq": 700 }, "vib": { "rate": 22, "depth": 60 } },
+      { "wave": "sawtooth", "f0": 1000, "f1": 1200, "dur": 0.2, "gain": 0.11, "delay": 0.55, "filter": { "type": "bandpass", "freq": 1200 } },
+      { "wave": "sawtooth", "f0": 300, "f1": 200, "dur": 0.34, "gain": 0.15, "delay": 0.75, "filter": { "type": "bandpass", "freq": 650 }, "vib": { "rate": 22, "depth": 60 } } ] },
+    "voice:alfonso": { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 1500, "f1": 850, "dur": 0.65, "gain": 0.12, "filter": { "type": "bandpass", "freq": 1500 }, "vib": { "rate": 17, "depth": 140 } },
+      { "wave": "noise", "dur": 0.16, "gain": 0.12, "delay": 0.7, "filter": { "type": "bandpass", "freq": 600 } },
+      { "wave": "noise", "dur": 0.12, "gain": 0.1, "delay": 0.9, "filter": { "type": "bandpass", "freq": 500 } } ] },
+    "voice:peppino": { "priority": 7, "layers": [
+      { "wave": "noise", "dur": 0.07, "gain": 0.12, "filter": { "type": "bandpass", "freq": 1500 } },
+      { "wave": "noise", "dur": 0.07, "gain": 0.12, "delay": 0.11, "filter": { "type": "bandpass", "freq": 1300 } },
+      { "wave": "square", "f0": 1150, "f1": 1350, "dur": 0.05, "gain": 0.06, "delay": 0.3, "filter": { "type": "lowpass", "freq": 2500 } },
+      { "wave": "square", "f0": 1200, "f1": 1400, "dur": 0.05, "gain": 0.06, "delay": 0.39, "filter": { "type": "lowpass", "freq": 2500 } },
+      { "wave": "square", "f0": 1250, "f1": 1450, "dur": 0.06, "gain": 0.06, "delay": 0.48, "filter": { "type": "lowpass", "freq": 2500 } } ] },
+    "voice:armando": { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 150, "f1": 125, "dur": 0.45, "gain": 0.18, "filter": { "type": "bandpass", "freq": 500 }, "vib": { "rate": 7, "depth": 70 } },
+      { "wave": "sawtooth", "f0": 170, "f1": 115, "dur": 0.4, "gain": 0.16, "delay": 0.5, "filter": { "type": "bandpass", "freq": 480 }, "vib": { "rate": 6, "depth": 60 } } ] },
+    "voice:pietro":  { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 180, "f1": 195, "dur": 0.11, "gain": 0.15, "filter": { "type": "bandpass", "freq": 650 } },
+      { "wave": "sawtooth", "f0": 150, "f1": 140, "dur": 0.11, "gain": 0.15, "delay": 0.14, "filter": { "type": "bandpass", "freq": 600 } },
+      { "wave": "sawtooth", "f0": 200, "f1": 185, "dur": 0.11, "gain": 0.15, "delay": 0.28, "filter": { "type": "bandpass", "freq": 650 } },
+      { "wave": "sawtooth", "f0": 145, "f1": 120, "dur": 0.18, "gain": 0.15, "delay": 0.42, "filter": { "type": "bandpass", "freq": 560 } } ] },
+    "voice:vito":    { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 125, "f1": 90, "dur": 0.18, "gain": 0.2, "filter": { "type": "bandpass", "freq": 420 } },
+      { "wave": "sawtooth", "f0": 270, "f1": 225, "dur": 0.09, "gain": 0.15, "delay": 0.3, "filter": { "type": "bandpass", "freq": 800 } },
+      { "wave": "sawtooth", "f0": 265, "f1": 220, "dur": 0.09, "gain": 0.15, "delay": 0.42, "filter": { "type": "bandpass", "freq": 800 } },
+      { "wave": "sawtooth", "f0": 260, "f1": 200, "dur": 0.13, "gain": 0.15, "delay": 0.54, "filter": { "type": "bandpass", "freq": 780 } } ] },
+    "voice:duccio":  { "priority": 7, "layers": [
+      { "wave": "square", "f0": 700, "f1": 720, "dur": 0.1, "gain": 0.08, "filter": { "type": "bandpass", "freq": 1500 } },
+      { "wave": "square", "f0": 900, "f1": 920, "dur": 0.1, "gain": 0.08, "delay": 0.12, "filter": { "type": "bandpass", "freq": 1500 } },
+      { "wave": "square", "f0": 1100, "f1": 1060, "dur": 0.12, "gain": 0.08, "delay": 0.24, "filter": { "type": "bandpass", "freq": 1600 } },
+      { "wave": "square", "f0": 1350, "f1": 780, "dur": 0.5, "gain": 0.09, "delay": 0.38, "filter": { "type": "bandpass", "freq": 1600 }, "vib": { "rate": 9, "depth": 45 } } ] },
+    "voice:giangy":  { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 115, "f1": 98, "dur": 0.12, "gain": 0.2, "filter": { "type": "bandpass", "freq": 360 } },
+      { "wave": "sawtooth", "f0": 112, "f1": 96, "dur": 0.12, "gain": 0.2, "delay": 0.17, "filter": { "type": "bandpass", "freq": 360 } },
+      { "wave": "sawtooth", "f0": 108, "f1": 94, "dur": 0.12, "gain": 0.2, "delay": 0.34, "filter": { "type": "bandpass", "freq": 350 } },
+      { "wave": "sawtooth", "f0": 105, "f1": 80, "dur": 0.28, "gain": 0.2, "delay": 0.51, "filter": { "type": "bandpass", "freq": 340 } } ] },
+    "voice:agenore": { "priority": 7, "layers": [
+      { "wave": "square", "f0": 1000, "f1": 1200, "dur": 0.06, "gain": 0.06, "filter": { "type": "bandpass", "freq": 1800 } },
+      { "wave": "square", "f0": 1050, "f1": 1250, "dur": 0.06, "gain": 0.06, "delay": 0.08, "filter": { "type": "bandpass", "freq": 1800 } },
+      { "wave": "square", "f0": 1100, "f1": 1300, "dur": 0.06, "gain": 0.06, "delay": 0.16, "filter": { "type": "bandpass", "freq": 1800 } },
+      { "wave": "square", "f0": 1150, "f1": 1350, "dur": 0.06, "gain": 0.06, "delay": 0.24, "filter": { "type": "bandpass", "freq": 1800 } },
+      { "wave": "square", "f0": 1200, "f1": 1000, "dur": 0.1, "gain": 0.06, "delay": 0.32, "filter": { "type": "bandpass", "freq": 1800 } } ] },
+    "voice:gianni":  { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 165, "f1": 110, "dur": 0.9, "gain": 0.18, "filter": { "type": "bandpass", "freq": 450 }, "vib": { "rate": 4, "depth": 90 } },
+      { "wave": "sawtooth", "f0": 330, "f1": 220, "dur": 0.9, "gain": 0.05, "filter": { "type": "bandpass", "freq": 900 }, "vib": { "rate": 4, "depth": 90 } } ] },
+    "voice:abele":   { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 520, "f1": 480, "dur": 0.55, "gain": 0.13, "filter": { "type": "bandpass", "freq": 1100 }, "vib": { "rate": 9, "depth": 100 } },
+      { "wave": "sawtooth", "f0": 610, "f1": 520, "dur": 0.42, "gain": 0.13, "delay": 0.62, "filter": { "type": "bandpass", "freq": 1200 }, "vib": { "rate": 10, "depth": 110 } } ] },
+    "voice:oscar":   { "priority": 7, "layers": [
+      { "wave": "sawtooth", "f0": 300, "f1": 430, "dur": 0.26, "gain": 0.18, "filter": { "type": "bandpass", "freq": 900 } },
+      { "wave": "noise", "dur": 0.26, "gain": 0.05, "filter": { "type": "bandpass", "freq": 1200 } },
+      { "wave": "sawtooth", "f0": 145, "f1": 100, "dur": 0.2, "gain": 0.2, "delay": 0.32, "filter": { "type": "bandpass", "freq": 420 } } ] }
+  },
+  "$voices": "Versi dei piloti (audio spec, Vocalizzi; D334): sintetizzati da Code. Si sentono quando il pilota di un giocatore viene colpito, si ribalta o esplode (al massimo ogni 3 s), quando lo si sceglie nel garage e quando vince.",
+  "$files": "File veri (D333): un effetto con \"file\" (es. \"audio/sfx/hit.ogg\") suona la registrazione al posto degli strati, che restano finché il file non è caricato o se manca. La musica: un pezzo per voce del catalogo dell'audio spec, file vuoto = silenzio. I file stanno in public/audio/ (si pubblicano così come sono); formati: .ogg e .m4a non vanno bene ovunque, meglio .mp3 (Chromium 92 sul Pi e Safari). Le piste scelgono il pezzo in data/tracks.json (music).",
+  "music": {
+    "main_theme":    { "file": "", "gain": 0.7 },
+    "garage_theme":  { "file": "", "gain": 0.7 },
+    "agro_punk":     { "file": "", "gain": 0.6 },
+    "mountain_punk": { "file": "", "gain": 0.6 },
+    "water_punk":    { "file": "", "gain": 0.6 },
+    "final_race":    { "file": "", "gain": 0.6 },
+    "victory":       { "file": "", "gain": 0.8, "loop": false },
+    "defeat":        { "file": "", "gain": 0.8, "loop": false }
   }
 }

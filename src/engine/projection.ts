@@ -56,8 +56,25 @@ export function cameraDepth(fov: number): number {
   return 1 / Math.tan(((fov / 2) * Math.PI) / 180);
 }
 
-/** Projects the road ahead of the camera, scanning `drawDistance` segments. */
-export function projectRoad(track: Track, cam: Camera, view: ViewSize, drawDistance: number): Projection {
+/**
+ * Objects a view hands back to `projectRoad` every frame: the strips are rewritten in place instead of
+ * made anew (about 900 objects a frame for each view were left to the garbage collector, which on the
+ * Pi's Chromium stops the game for a moment now and then). What it returns is valid until the next call.
+ */
+export interface ProjectionPool {
+  strips: ProjectedSegment[];
+  visible: ProjectedSegment[];
+  scanned: ProjectedSegment[];
+}
+
+export function projectionPool(): ProjectionPool {
+  return { strips: [], visible: [], scanned: [] };
+}
+
+const point = (): ScreenPoint => ({ x: 0, y: 0, w: 0, scale: 0 });
+
+/** Projects the road ahead of the camera, scanning `drawDistance` segments (reusing `pool` if given). */
+export function projectRoad(track: Track, cam: Camera, view: ViewSize, drawDistance: number, pool?: ProjectionPool): Projection {
   const { segments } = track;
   const L = track.def.segmentLength;
   const roadW = track.def.roadHalfWidth;
@@ -74,19 +91,19 @@ export function projectRoad(track: Track, cam: Camera, view: ViewSize, drawDista
   const W2 = view.width / 2;
   const S2 = (view.scaleWidth ?? view.width) / 2;
   const H2 = view.height / 2;
-  const project = (worldX: number, worldY: number, worldZ: number): ScreenPoint => {
-    const cz = worldZ;
-    const scale = depth / cz;
-    return {
-      x: Math.round(W2 + scale * worldX * S2),
-      y: Math.round(H2 - scale * (worldY - camY) * H2),
-      w: Math.round(scale * roadW * S2),
-      scale,
-    };
+  const project = (out: ScreenPoint, worldX: number, worldY: number, worldZ: number): ScreenPoint => {
+    const scale = depth / worldZ;
+    out.x = Math.round(W2 + scale * worldX * S2);
+    out.y = Math.round(H2 - scale * (worldY - camY) * H2);
+    out.w = Math.round(scale * roadW * S2);
+    out.scale = scale;
+    return out;
   };
 
-  const visible: ProjectedSegment[] = [];
-  const scanned: ProjectedSegment[] = [];
+  const visible: ProjectedSegment[] = pool ? pool.visible : [];
+  const scanned: ProjectedSegment[] = pool ? pool.scanned : [];
+  visible.length = 0;
+  scanned.length = 0;
   let maxY = view.height;
   let x = 0;
   let dx = -(base.curve * basePct);
@@ -98,11 +115,18 @@ export function projectRoad(track: Track, cam: Camera, view: ViewSize, drawDista
     const zOffset = looped ? track.length : 0;
     const zNear = seg.z1 + zOffset - camZ;
     const zFar = seg.z2 + zOffset - camZ;
-    const near = project(x - camX, seg.y1, zNear);
-    const far = project(x + dx - camX, seg.y2, zFar);
+    let ps = pool?.strips[n];
+    if (!ps) {
+      ps = { segment: seg, near: point(), far: point(), clipY: 0, n };
+      pool?.strips.push(ps);
+    }
+    ps.segment = seg;
+    ps.clipY = maxY;
+    ps.n = n;
+    const near = project(ps.near, x - camX, seg.y1, zNear);
+    const far = project(ps.far, x + dx - camX, seg.y2, zFar);
     x += dx;
     dx += seg.curve;
-    const ps: ProjectedSegment = { segment: seg, near, far, clipY: maxY, n };
     scanned.push(ps);
     if (zNear <= depth || far.y >= near.y || far.y >= maxY) continue;
     visible.push(ps);

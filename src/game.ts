@@ -21,7 +21,7 @@ import { ArtSet, type Screen } from './screens/kit.ts';
 import { GarageScreen, type PlayerPick } from './screens/garage.ts';
 import { MenuScreen, ModeScreen, OptionsScreen, PasswordScreen, TitleScreen, TrackScreen, type ModeChoice } from './screens/menus.ts';
 import { PodiumScreen, StandingsScreen, raceAwards } from './screens/podium.ts';
-import { audio } from './audio/audio.ts';
+import { audio, musicFor } from './audio/audio.ts';
 import { ControlsScreen } from './screens/controls.ts';
 import { setWideContent } from './render/layout.ts';
 import { RaceScreen, trackBuilt, type RaceSetupOptions } from './screens/race-screen.ts';
@@ -83,6 +83,11 @@ export class Game {
         setWideContent(screen instanceof RaceScreen || this.art.wideBackdrops);
         this.stage.addChildAt(screen.root, 0);
         this.nav.reset();
+        // The music of the moment (audio spec): the same piece goes on from one menu to the next.
+        audio.music(
+          screen instanceof RaceScreen ? screen.music
+          : musicFor({ kind: screen instanceof TitleScreen ? 'title' : screen instanceof GarageScreen ? 'garage' : 'menu' }),
+        );
       })
       .catch((err: unknown) => console.error(err));
   }

@@ -9,6 +9,10 @@ import type { Plugin } from 'vite';
 import { stripMetadata, type Manifest } from '../src/assets/manifest.ts';
 
 const FONT_LICENSES = ['leckerli-one', 'barlow-condensed', 'permanent-marker'];
+const OTHER_LICENSES: [name: string, path: string][] = [
+  ['font-patrick-hand', 'art/fonts/LICENSE-PatrickHand-OFL.txt'],
+  ['pixi.js', 'node_modules/pixi.js/LICENSE'],
+];
 
 export function artPlugin(root: string): Plugin {
   return {
@@ -37,6 +41,13 @@ export function artPlugin(root: string): Plugin {
         const lic = join(root, 'node_modules', '@fontsource', f, 'LICENSE');
         if (existsSync(lic)) this.emitFile({ type: 'asset', fileName: `licenses/font-${f}.txt`, source: readFileSync(lic, 'utf8') });
         else this.error(`font license missing for ${f}`);
+      }
+      // The other licences that travel with the published game (INT-008): Patrick Hand from Design's
+      // copy in art/fonts (D322), PixiJS from its package.
+      for (const [name, path] of OTHER_LICENSES) {
+        const lic = join(root, path);
+        if (existsSync(lic)) this.emitFile({ type: 'asset', fileName: `licenses/${name}.txt`, source: readFileSync(lic, 'utf8') });
+        else this.error(`license missing: ${path}`);
       }
       console.log(`art: ${manifest.assets.length} assets, ${Math.round(before / 1024)} KB → ${Math.round(after / 1024)} KB without provenance metadata`);
     },

@@ -5,33 +5,52 @@
 // default mesh shader is enough (no vertex colours needed).
 import { MeshSimple, Texture } from 'pixi.js';
 
+/**
+ * Palettes by colour list, made once and kept (a few pixels each, one per track): destroying them with
+ * the race made Pixi warn that a texture was destroyed while still bound to its batch shader.
+ */
+const PALETTES = new Map<string, { texture: Texture; index: Map<string, number>; width: number }>();
+
+function paletteOf(colors: string[]): { texture: Texture; index: Map<string, number>; width: number } {
+  const unique = [...new Set(colors.map((c) => c.toLowerCase()))];
+  const key = unique.join(',');
+  let p = PALETTES.get(key);
+  if (!p) {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, unique.length);
+    canvas.height = 1;
+    const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+    const index = new Map<string, number>();
+    unique.forEach((c, i) => {
+      ctx.fillStyle = c;
+      ctx.fillRect(i, 0, 1, 1);
+      index.set(c, i);
+    });
+    const texture = Texture.from(canvas);
+    texture.source.scaleMode = 'nearest';
+    p = { texture, index, width: canvas.width };
+    PALETTES.set(key, p);
+  }
+  return p;
+}
+
 export class RoadMesh {
   readonly mesh: MeshSimple;
-  private readonly colors = new Map<string, number>();
-  private readonly palette: HTMLCanvasElement;
-  private readonly texture: Texture;
+  private readonly colors: Map<string, number>;
+  private readonly paletteWidth: number;
   private vertices: Float32Array;
   private uvs: Float32Array;
   private capacity: number;
   private quads = 0;
 
   constructor(colors: string[], capacity = 2048) {
-    const unique = [...new Set(colors.map((c) => c.toLowerCase()))];
-    this.palette = document.createElement('canvas');
-    this.palette.width = Math.max(1, unique.length);
-    this.palette.height = 1;
-    const ctx = this.palette.getContext('2d') as CanvasRenderingContext2D;
-    unique.forEach((c, i) => {
-      ctx.fillStyle = c;
-      ctx.fillRect(i, 0, 1, 1);
-      this.colors.set(c, i);
-    });
-    this.texture = Texture.from(this.palette);
-    this.texture.source.scaleMode = 'nearest';
+    const palette = paletteOf(colors);
+    this.colors = palette.index;
+    this.paletteWidth = palette.width;
     this.capacity = capacity;
     this.vertices = new Float32Array(capacity * 8);
     this.uvs = new Float32Array(capacity * 8);
-    this.mesh = new MeshSimple({ texture: this.texture, vertices: this.vertices, uvs: this.uvs, indices: RoadMesh.indices(capacity) });
+    this.mesh = new MeshSimple({ texture: palette.texture, vertices: this.vertices, uvs: this.uvs, indices: RoadMesh.indices(capacity) });
   }
 
   private static indices(capacity: number): Uint32Array {
@@ -56,7 +75,7 @@ export class RoadMesh {
     v[i + 4] = x2; v[i + 5] = y2; v[i + 6] = x3; v[i + 7] = y3;
     const k = this.colors.get(color.toLowerCase()) ?? 0;
     // The centre of the colour's pixel, for every corner.
-    const u = (k + 0.5) / this.palette.width;
+    const u = (k + 0.5) / this.paletteWidth;
     const uv = this.uvs;
     for (let c = 0; c < 8; c += 2) {
       uv[i + c] = u;
@@ -91,7 +110,7 @@ export class RoadMesh {
   }
 
   destroy(): void {
+    // The palette stays for the next race on the same track (see PALETTES).
     this.mesh.destroy();
-    this.texture.destroy(true);
   }
 }

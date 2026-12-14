@@ -396,8 +396,9 @@ export class GarageScreen implements Screen {
       else if (p.nav === 'confirm' && this.veh) {
         const ch = content.characters[this.index]!;
         this.picks.push({ character: ch.id, source: p.source });
-        // Picked: the driver says the line again, with a pop.
+        // Picked: the driver says the line again, with a pop, and makes their noise.
         this.say(ch.lines.garage);
+        audio.voice(ch.subject, 1, 0.2);
         this.sayT = 0.25;
         this.bubbleT = LINE_SECONDS;
         return;
