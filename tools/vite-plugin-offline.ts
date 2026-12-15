@@ -54,9 +54,9 @@ const SAME = /^\\.\\/(baked\\/(t|r)\\/|assets\\/)/;
 const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 const CORE = LOCAL ? FILES : FILES.filter((f) => !LATER.test(f));
 const OF_BUILD = new Set(FILES);
-// Stored by fill: all but the drawings, only a fallback of the baked pictures (fetched if ever asked for),
-// except the touch buttons, which the phone shows as they are.
-const FILL = FILES.filter((f) => !/^\\.\\/art\\/.*\\.svg$/.test(f) || /lf_ui_touch_/.test(f));
+// Stored by fill: the whole build. The drawings too, though baked: the race still reads the sky's SVG to know
+// what moves (race-view.ts), and without them a sky came pink offline (published site, 15/12).
+const FILL = FILES;
 const pathOf = (url) => './' + url.slice(self.registration.scope.length);
 const old = () => caches.keys().then((keys) => keys.filter((k) => k.startsWith(PREFIX + '-') && k !== CACHE));
 
