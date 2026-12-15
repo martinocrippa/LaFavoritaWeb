@@ -157,9 +157,12 @@ export class TextureStore {
         g.drawImage(img, 0, 0, w, h);
         if (label) drawLabel(g, label, w, h);
         this.recorder?.tex(key, canvas);
-      } catch {
+      } catch (err) {
         this.missing.push(id);
         canvas = placeholder(w, h);
+        // Not kept: the next screen that asks for this drawing tries again (on a phone the network comes back).
+        this.cache.delete(key);
+        console.warn(`placeholder for ${id}:`, err instanceof Error ? err.message : err);
       }
     }
     const tex = Texture.from(canvas);
@@ -188,10 +191,12 @@ export class TextureStore {
   private fetchText(url: string): Promise<string> {
     let text = this.svgs.get(url);
     if (!text) {
-      text = fetch(url).then((r) => {
+      text = retry((n) => netSlot(() => fetch(n ? bust(url, n) : url).then((r) => {
         if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
         return r.text();
-      });
+      })));
+      // A drawing that could not be fetched is asked for again next time, not remembered as failed.
+      text.catch(() => this.svgs.delete(url));
       this.svgs.set(url, text);
     }
     return text;
@@ -375,13 +380,58 @@ export function stillGroup(svg: string, id: string): string {
   return svg.replace(new RegExp(`<g([^>]*\\sid="${id}"[^>]*?)\\stransform="[^"]*"`), '<g$1');
 }
 
+/**
+ * Loads a picture. From the network it waits for a free slot and is tried three times: a race asks for
+ * some 300 baked pictures at once, and on a phone over 4G (author's iPhone 15/12) a few failed and stayed
+ * as the pink placeholder for the whole race (the drivers' bubble most visible).
+ */
 export function loadImage(url: string): Promise<HTMLImageElement> {
+  if (url.startsWith('blob:') || url.startsWith('data:')) return loadImageOnce(url);
+  return retry((n) => netSlot(() => loadImageOnce(n ? bust(url, n) : url)));
+}
+
+function loadImageOnce(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => reject(new Error(`image failed: ${url}`));
     img.src = url;
   });
+}
+
+/** Requests to the network at the same time, at most (pictures and drawings). */
+const NET_SLOTS = 24;
+let netBusy = 0;
+const netQueue: (() => void)[] = [];
+
+async function netSlot<T>(job: () => Promise<T>): Promise<T> {
+  if (netBusy >= NET_SLOTS) await new Promise<void>((go) => netQueue.push(go));
+  netBusy++;
+  try {
+    return await job();
+  } finally {
+    netBusy--;
+    netQueue.shift()?.();
+  }
+}
+
+/** Pause before each new try, in ms: three tries in all. */
+const RETRY_WAIT = [400, 1500];
+
+async function retry<T>(job: (attempt: number) => Promise<T>): Promise<T> {
+  for (let n = 0; ; n++) {
+    try {
+      return await job(n);
+    } catch (err) {
+      if (n >= RETRY_WAIT.length) throw err;
+      await new Promise((r) => setTimeout(r, RETRY_WAIT[n]));
+    }
+  }
+}
+
+/** The address of a new try: the browser must not answer with the failure it remembers. */
+function bust(url: string, n: number): string {
+  return `${url}${url.includes('?') ? '&' : '?'}retry=${n}`;
 }
 
 export function placeholder(w: number, h: number): HTMLCanvasElement {
