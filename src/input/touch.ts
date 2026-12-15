@@ -11,6 +11,14 @@ export type TouchMode = 'menu' | 'race' | 'raceAuto';
 
 /** Side of the area a finger can hit, in vmin, whatever the drawing's size (INT-114(1)). */
 const TOUCH_AREA = 12;
+/**
+ * Steering in a race: the whole lower left of the screen steers, split halfway between the two arrows
+ * (author's phone test 15/12: a thumb held on a small arrow slid off it and the tractor stopped turning).
+ * Height in vmin from the bottom; the drawn arrows stay where and as big as Design drew them.
+ */
+const STEER_ZONE_HEIGHT = 45;
+/** No system gesture on the buttons: no loupe or callout on a long press, no double-tap zoom, no selection. */
+const NO_GESTURE = 'touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent';
 
 interface ButtonSpec {
   key: string;
@@ -87,6 +95,12 @@ export class TouchPad {
     };
     root.addEventListener('pointerup', lift);
     root.addEventListener('pointercancel', lift);
+    // A held button is a long press for the phone: Safari would open the loupe or select, Android the
+    // long-press menu, and either takes the finger away (pointercancel). Pointer events still arrive.
+    const hold = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.('[data-k]')) e.preventDefault();
+    };
+    for (const type of ['touchstart', 'touchmove', 'touchend', 'contextmenu', 'selectstart']) root.addEventListener(type, hold, { passive: false });
     window.addEventListener('blur', () => this.pointers.clear());
   }
 
@@ -123,6 +137,21 @@ export class TouchPad {
     this.root.replaceChildren();
     this.drawn.length = 0;
     const specs = mode === 'menu' ? MENU : raceButtons(this.labels, mode === 'raceAuto');
+    if (mode !== 'menu') {
+      // The steering zones, under the drawn arrows (same keys): from the left edge to halfway between the
+      // arrows' centres, and as wide again to the right of it.
+      const l = specs.find((b) => b.key === 'left');
+      const r = specs.find((b) => b.key === 'right');
+      if (l && r) {
+        const mid = `calc(${(l.x + r.x) / 2}% + ${(l.size + r.size) / 4}vmin)`;
+        for (const [key, left] of [['left', '0px'], ['right', mid]] as const) {
+          const zone = document.createElement('div');
+          zone.dataset.k = key;
+          zone.style.cssText = `position:absolute;left:${left};bottom:0;width:${mid};height:${STEER_ZONE_HEIGHT}vmin;pointer-events:auto;${NO_GESTURE}`;
+          this.root.appendChild(zone);
+        }
+      }
+    }
     for (const b of specs) {
       const el = document.createElement('div');
       el.dataset.k = b.key;
@@ -138,14 +167,14 @@ export class TouchPad {
         const pad = Math.max(0, (TOUCH_AREA - b.size) / 2);
         const at = `${b.side}:calc(${b.x}% - ${pad}vmin);${b.bottom !== undefined ? `bottom:calc(${b.bottom}% - ${pad}vmin)` : `top:calc(${b.top}% - ${pad}vmin)`}`;
         el.style.cssText = `position:absolute;${at};width:${b.size + 2 * pad}vmin;height:${b.size + 2 * pad}vmin;pointer-events:auto;
-          background:center/${b.size}vmin ${b.size}vmin no-repeat;opacity:${ART_ALPHA}`;
+          background:center/${b.size}vmin ${b.size}vmin no-repeat;opacity:${ART_ALPHA};${NO_GESTURE}`;
         this.drawn.push({ el, key: b.key, up, down });
         this.root.appendChild(el);
         continue;
       }
       el.style.cssText = `position:absolute;${pos};width:${b.size}vmin;height:${b.size}vmin;border-radius:50%;pointer-events:auto;
         display:grid;place-items:center;background:rgba(34,34,34,.38);border:.6vmin solid rgba(244,238,226,.75);color:#F4EEE2;
-        font:italic 700 ${Math.max(2.2, b.size / 4.2)}vmin 'Barlow Condensed',sans-serif;text-align:center;line-height:1`;
+        font:italic 700 ${Math.max(2.2, b.size / 4.2)}vmin 'Barlow Condensed',sans-serif;text-align:center;line-height:1;${NO_GESTURE}`;
       this.root.appendChild(el);
     }
     this.paint();
