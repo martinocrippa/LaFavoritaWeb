@@ -47,25 +47,92 @@ const worker = (prefix: string, cache: string, files: string[]) => `// Generated
 const PREFIX = ${JSON.stringify(prefix)};
 const CACHE = ${JSON.stringify(cache)};
 const FILES = ${JSON.stringify(files)};
-// A new build takes over as soon as its files are stored (before, the old one served until every tab closed).
+// Stored at install: all but the baked pictures and the drawings (fetched when used, or by 'fill').
+const LATER = /^\\.\\/(baked\\/(t|r)\\/|art\\/.*\\.svg$)/;
+// Names that change with their content: the same name in an older build is the same file.
+const SAME = /^\\.\\/(baked\\/(t|r)\\/|assets\\/)/;
+const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
+const CORE = LOCAL ? FILES : FILES.filter((f) => !LATER.test(f));
+const OF_BUILD = new Set(FILES);
+// Stored by fill: all but the drawings, only a fallback of the baked pictures (fetched if ever asked for),
+// except the touch buttons, which the phone shows as they are.
+const FILL = FILES.filter((f) => !/^\\.\\/art\\/.*\\.svg$/.test(f) || /lf_ui_touch_/.test(f));
+const pathOf = (url) => './' + url.slice(self.registration.scope.length);
+const old = () => caches.keys().then((keys) => keys.filter((k) => k.startsWith(PREFIX + '-') && k !== CACHE));
+
+// A new build takes over as soon as its core is stored.
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(
-    keys.filter((k) => k.startsWith(PREFIX + '-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  // On the Pi the new build holds every file already: the old caches go now. Elsewhere 'fill' takes from them first.
+  e.waitUntil((LOCAL ? old().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))) : Promise.resolve()).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  const options = { ignoreSearch: true, ignoreVary: true, cacheName: CACHE };
   if (req.mode === 'navigate') {
     // Asked to the server every time (GitHub Pages lets browsers keep the page for 10 minutes: the old one showed).
-    e.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match('./', options)));
+    e.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match('./', { ignoreSearch: true, ignoreVary: true, cacheName: CACHE })));
     return;
   }
   // The files are asked for by their exact address: ignoreSearch makes Chromium read every entry of the cache
   // for each request, and on the Pi (Chromium 92, SD card) 125 baked pictures with 1916 entries took 100 s.
-  e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreVary: true })).then((hit) => hit || fetch(req)));
+  e.respondWith(caches.open(CACHE).then(async (c) => {
+    const hit = await c.match(req, { ignoreVary: true });
+    if (hit) return hit;
+    const path = pathOf(req.url);
+    const keep = !LOCAL && OF_BUILD.has(path);
+    if (keep && SAME.test(path)) {
+      for (const k of await old()) {
+        const prev = await (await caches.open(k)).match(req, { ignoreVary: true });
+        if (prev) { e.waitUntil(c.put(req, prev.clone())); return prev; }
+      }
+    }
+    const res = await fetch(req);
+    if (keep && res.ok) e.waitUntil(c.put(req, res.clone()));
+    return res;
+  }));
 });
+// The rest of the build, two files at a time, while the page builds no screen ('pause' and 'fill' from
+// offlineFill in src/screens/loading.ts); again at every start until done.
+let filling = null;
+let paused = false;
+self.addEventListener('message', (e) => {
+  if (LOCAL) return;
+  if (e.data === 'pause') paused = true;
+  if (e.data !== 'fill') return;
+  paused = false;
+  filling = filling || fill().finally(() => { filling = null; });
+  e.waitUntil(filling);
+});
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function fill() {
+  const c = await caches.open(CACHE);
+  const have = new Set((await c.keys()).map((r) => pathOf(r.url)));
+  const todo = FILL.filter((f) => !have.has(f));
+  const olds = await Promise.all((await old()).map((k) => caches.open(k)));
+  const one = async (f) => {
+    const url = new URL(f, self.registration.scope).href;
+    if (SAME.test(f)) for (const o of olds) { const prev = await o.match(url, { ignoreVary: true }); if (prev) return c.put(url, prev); }
+    const res = await fetch(url);
+    if (res.ok) await c.put(url, res);
+  };
+  const failed = [];
+  const lane = async (list) => {
+    for (let f; (f = list.shift()); ) {
+      while (paused) await sleep(500);
+      await one(f).catch(() => failed.push(f));
+    }
+  };
+  await Promise.all([lane(todo), lane(todo)]);
+  // One more try for what failed (a phone loses the network now and then).
+  if (failed.length) {
+    await sleep(3000);
+    const again = failed.splice(0);
+    await lane(again);
+  }
+  // Everything stored: the older builds are no longer needed.
+  if (!failed.length) for (const k of await old()) await caches.delete(k);
+}
 `;

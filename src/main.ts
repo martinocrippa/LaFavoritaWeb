@@ -26,7 +26,9 @@ function param(name: string, fallback: number, min: number, max: number): number
   return Number.isFinite(v) && v >= min && v <= max && v !== 0 ? Math.floor(v) : fallback;
 }
 
-// Offline: the service worker keeps the whole game cached after the first visit (not in dev).
+// Offline (not in dev): the service worker stores the core at once and the rest in the background between
+// screens (offlineFill in game.ts; tools/vite-plugin-offline.ts, D345), so a phone over 4G does not download
+// the whole game while loading its first race.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
 async function boot(): Promise<void> {
