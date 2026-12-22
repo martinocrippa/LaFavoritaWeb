@@ -7,6 +7,7 @@ import { Container, Graphics, Sprite, Text } from 'pixi.js';
 import titlesJson from '../../art/ui/lf_ui_titles.json' with { type: 'json' };
 import boardJson from '../../art/ui/lf_ui_results_board.json' with { type: 'json' };
 import { content, lineOf } from '../core/content.ts';
+import { audio } from '../audio/audio.ts';
 import { championshipOrder, type ChampionshipRun } from '../core/progress.ts';
 import type { RaceState, RacerStats } from '../core/race.ts';
 import type { NavPress } from '../input/menu-nav.ts';
@@ -16,6 +17,7 @@ import { PLAYER_COLORS } from '../ui/race-hud.ts';
 import renderJson from '../../data/render.json' with { type: 'json' };
 import { showBoard, type BoardRow } from '../ui/results.ts';
 import { TitleCard } from '../ui/titles.ts';
+import { nextHints, type Hint } from '../ui/hints.ts';
 import { ArtSet, MenuTitle, label, type Screen } from './kit.ts';
 import { Rig } from '../render/rig.ts';
 import { CLIPS } from '../render/anim-tracks.ts';
@@ -74,6 +76,10 @@ export class StandingsScreen implements Screen {
     this.t += dt;
     this.over?.update(dt);
     if (this.t > 0.6 && presses.some((p) => p.nav === 'confirm')) this.onNext();
+  }
+
+  hints(): Hint[] {
+    return nextHints();
   }
 
   destroy(): void {
@@ -158,6 +164,9 @@ export class PodiumScreen implements Screen {
   private readonly shoutOverWinner: boolean = false;
   /** The winner's line, after the shout. */
   private readonly line: Container | null = null;
+  /** Spoken lines (D354), said once when their bubble first shows. */
+  private sayWin: (() => void) | null = null;
+  private sayLose: (() => void) | null = null;
   private t = 0;
   private readonly onNext: () => void;
 
@@ -210,7 +219,7 @@ export class PodiumScreen implements Screen {
         return Rig.build(art.textures, id, w, DRIVER_CLIP?.tracks ?? [], 2).then((rig) => ({ rig, w, bottom, place: i }));
       }),
     );
-    return new PodiumScreen(art, own ? t : null, rigs, awards, onNext, who[0] ? lineOf(who[0], 'win') : '', winner, loser);
+    return new PodiumScreen(art, own ? t : null, rigs, awards, onNext, who[0] ? lineOf(who[0], 'win') : '', winner, loser, who[0]?.subject ?? '');
   }
 
   /** t: track whose landscape to show, null for the main page's countryside. */
@@ -223,6 +232,7 @@ export class PodiumScreen implements Screen {
     winLine: string,
     winner: boolean,
     loser: Character | undefined,
+    winSubject = '',
   ) {
     this.onNext = onNext;
     // Landscape close behind the podium (author 11/12: it looked far away and the rest pasted on).
@@ -279,6 +289,7 @@ export class PodiumScreen implements Screen {
       return c;
     };
     if (rigs[0] && winLine) {
+      this.sayWin = () => audio.line(winSubject, 'win', winLine, 0.3);
       this.line = bubble(548, 84, 200, winLine, 20);
       this.root.addChild(this.line);
     }
@@ -330,6 +341,7 @@ export class PodiumScreen implements Screen {
       const face = `lf_chr_${loser.subject}_portrait_afraid`;
       // The driver's own line when they have one (INT-125), else the shout.
       const line = lineOf(loser, 'lose');
+      if (line) this.sayLose = () => audio.line(loser.subject, 'lose', line, -0.5);
       const r = MEDAL.inner * MEDAL.w;
       const cx = MEDAL.x + MEDAL.w / 2;
       const cy = MEDAL.y + MEDAL.w / 2;
@@ -391,12 +403,24 @@ export class PodiumScreen implements Screen {
     }
     // The winner's line gives way to "IAAA!" while it shows (same place); "OH NO!" stands elsewhere.
     if (this.line) this.line.visible = !(this.shoutOverWinner && this.shout?.visible);
+    if (this.line?.visible && this.sayWin) {
+      this.sayWin();
+      this.sayWin = null;
+    }
+    if (this.shout?.visible && !this.shoutOverWinner && this.sayLose) {
+      this.sayLose();
+      this.sayLose = null;
+    }
   }
 
   update(dt: number, presses: NavPress[]): void {
     this.t += dt;
     this.place(dt);
     if (this.t > 0.8 && presses.some((p) => p.nav === 'confirm')) this.onNext();
+  }
+
+  hints(): Hint[] {
+    return nextHints();
   }
 
   destroy(): void {

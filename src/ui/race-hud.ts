@@ -7,8 +7,8 @@
 
 import { Container, Graphics, Sprite, Text, type Texture, type TextStyleOptions } from 'pixi.js';
 import { popIn, popOut } from './pop.ts';
-import { FONT_BUBBLE, FONT_UI } from './fonts.ts';
-import { climbOf, engineRpm } from '../audio/audio.ts';
+import { FONT_BUBBLE, FONT_COMIC, FONT_UI } from './fonts.ts';
+import { audio, climbOf, engineRpm } from '../audio/audio.ts';
 import { COMBAT, PHYSICS, lapLabel, maxSpeedOf, type RaceEvent, type RaceState, type Racer } from '../core/race.ts';
 import { content, lineOf, type LineSituation } from '../core/content.ts';
 import { SAY_ORDER, lineSituation } from '../core/lines.ts';
@@ -33,7 +33,13 @@ const WEAPON_ICON: Record<string, string> = {
   cloud: 'lf_wpn_cloud_icon', hen: 'lf_wpn_hen_icon', agrojet: 'lf_wpn_agrojet_icon',
   // The drink (author 11/12, D323).
   drink: 'lf_wpn_drink_icon',
+  // The hay shield (INT-133, D360).
+  shield: 'lf_wpn_shield_icon',
 };
+
+/** The icon beside what hurt the player (INT-129, D356): Design's two for bumps and obstacles, else the weapon's. */
+const CAUSE_ICON: Record<string, string> = { ...WEAPON_ICON, bump: 'lf_ui_cause_bump', obstacle: 'lf_ui_cause_obstacle' };
+const CAUSE_ICON_SIZE = 30;
 
 /** Icons still to be drawn, and what stands in for them meanwhile. */
 const STAND_IN: Record<string, string> = { lf_wpn_drink_icon: 'lf_wpn_fuel_icon' };
@@ -71,6 +77,8 @@ const RACE_TITLE_SCALE = 0.7;
 const RED_FLASH = { color: '#FF2A1A', alpha: 0.38, seconds: 0.35 };
 /** The driver's line: on screen this long, at most once every `every` s. In split screen the bubble and
  *  its words do not shrink below `minWidth` and `minFont` (logical px; author 14/12: readable with 4 players). */
+/** What hurt the player, under the portrait (D349): seconds shown after a hit and after an explosion. */
+const CAUSE = { hitSeconds: 1.4, boomSeconds: 3, inSeconds: 0.18, outSeconds: 0.3 };
 const HIT_LINE = { seconds: 3, every: 6, inSeconds: 0.22, outSeconds: 0.3, minWidth: 140, minFont: 14 };
 /** Design's bubble with the tip on the left (INT-127): tip and text box in fractions of the canvas. */
 const SAID_BUBBLE = 'lf_ui_bubble_left';
@@ -109,6 +117,9 @@ export async function loadHudArt(store: TextureStore, track: Track, subjects: st
   for (const id of Object.values(WEAPON_ICON)) {
     const drawn = store.has(id) ? id : STAND_IN[id];
     if (drawn) jobs.push(store.rasterize(drawn, 56 * HUD_RES, 56 * HUD_RES, smooth).then((t) => tex.set(id, t)));
+  }
+  for (const id of ['lf_ui_cause_bump', 'lf_ui_cause_obstacle']) {
+    if (store.has(id)) jobs.push(store.rasterize(id, CAUSE_ICON_SIZE * HUD_RES, CAUSE_ICON_SIZE * HUD_RES, smooth).then((t) => tex.set(id, t)));
   }
   const portraits = new Map<string, Texture>();
   for (const s of subjects) {
@@ -162,6 +173,12 @@ export class RaceHud {
   private mood: { ex: Expression; until: number } = { ex: 'idle', until: 0 };
   private readonly flash = new Graphics();
   private flashT = 0;
+  /** What hurt the player (D349), under the portrait; its time left and its full time. */
+  private readonly cause: Text;
+  private readonly causeIcon = new Sprite();
+  private readonly causeBox = new Container();
+  private causeT = 0;
+  private causeLife = 1;
   private readonly said = new Container();
   private readonly saidText: Text;
   private readonly saidBubble: Sprite;
@@ -230,6 +247,19 @@ export class RaceHud {
     this.said.position.set(this.saidTip.x, this.saidTip.y);
     this.said.visible = false;
     this.root.addChild(this.said);
+
+    // What hurt the player, under the portrait frame (D349: "why did I blow up?").
+    this.cause = new Text({
+      text: '',
+      resolution: 2,
+      style: { fontFamily: FONT_COMIC, fontSize: Math.round(Math.max(K(22), 16)), fill: '#F4EEE2', stroke: { color: '#222222', width: Math.max(K(6), 4), join: 'round' } },
+    });
+    this.cause.anchor.set(0, 0.5);
+    this.causeIcon.anchor.set(0, 0.5);
+    this.causeBox.position.set(K(12), K(10 + 88 * B) + K(18));
+    this.causeBox.visible = false;
+    this.causeBox.addChild(this.causeIcon, this.cause);
+    this.root.addChild(this.causeBox);
 
     const style = (size: number, fill: string, extra: Partial<TextStyleOptions> = {}): TextStyleOptions => ({
       fontFamily: FONT_UI, fontWeight: '700', fontStyle: 'italic', fontSize: Math.round(size), fill, ...extra,
@@ -440,11 +470,14 @@ export class RaceHud {
     // when the race is over (the results board follows).
     const words = content.texts.start;
     const numbers = words.length - 1;
-    // A race no human wins is lost by everyone: "fine partita" (author, D228); when another human
-    // wins, the others have simply lost.
+    // First wins; second and third are on the podium (D348, play-test 21/12: "it says you lost but you
+    // are on the podium"); further back, a race no human wins is lost by everyone: "fine partita"
+    // (author, D228); when another human wins, the others have simply lost.
     if (race.over) {
       const humanWon = race.racers.some((o) => o.human && o.place === 1);
       if (r.place === 1) this.title.show('lf_ui_title_win', content.texts.win, 60);
+      // Silver and bronze outlines for second and third (INT-130, D358).
+      else if (r.place <= 3) this.title.show(r.place === 2 ? 'lf_ui_title_podium_2' : 'lf_ui_title_podium_3', content.texts.onPodium ?? content.texts.win, 60);
       else if (humanWon) this.title.show('lf_ui_title_lose', content.texts.lose, 60);
       else this.title.show('lf_ui_title_gameover', content.texts.gameOver, 60);
     }
@@ -466,9 +499,50 @@ export class RaceHud {
     }
     if (say && race.time >= this.saidNext && !r.finished) {
       this.saidText.text = lineOf(r.character, say);
+      audio.line(r.character.subject, say, this.saidText.text);
       this.fitSaid();
       this.saidT = HIT_LINE.seconds;
       this.saidNext = race.time + HIT_LINE.every;
+    }
+    // What hurt: the last hit or explosion of this player in the frame (an explosion wins).
+    if (r.human) {
+      const words = content.texts.causes ?? {};
+      let boom = false;
+      let what = '';
+      let item = '';
+      for (const e of events) {
+        if (e.slot !== r.slot) continue;
+        // The hay shield took the hit (D360): its icon and word, as for a hit.
+        if (e.type === 'parry' && words.parry && !boom) {
+          what = words.parry;
+          item = 'shield';
+          continue;
+        }
+        if ((e.type !== 'hit' && e.type !== 'boom' && e.type !== 'flip') || !e.item || !words[e.item]) continue;
+        if (boom && e.type !== 'boom') continue;
+        boom = e.type === 'boom';
+        what = words[e.item]!;
+        item = e.item;
+      }
+      if (what) {
+        const icon = this.art.tex.get(CAUSE_ICON[item] ?? '');
+        this.causeIcon.visible = !!icon;
+        if (icon) {
+          this.causeIcon.texture = icon;
+          this.causeIcon.width = this.causeIcon.height = K(CAUSE_ICON_SIZE);
+        }
+        this.cause.x = icon ? K(CAUSE_ICON_SIZE + 4) : 0;
+        this.cause.text = boom ? `${words.ko ?? 'KO:'} ${what}` : what;
+        this.cause.style.fill = boom ? '#FFB020' : '#F4EEE2';
+        this.causeLife = this.causeT = boom ? CAUSE.boomSeconds : CAUSE.hitSeconds;
+      }
+    }
+    this.causeT = Math.max(0, this.causeT - dt);
+    this.causeBox.visible = this.causeT > 0;
+    if (this.causeBox.visible) {
+      const going = popOut(this.causeT, CAUSE.outSeconds);
+      this.causeBox.scale.set(popIn(this.causeLife - this.causeT, CAUSE.inSeconds) * going.scale);
+      this.causeBox.alpha = going.alpha;
     }
     this.flashT = Math.max(0, this.flashT - dt);
     this.flash.alpha = (this.flashT / RED_FLASH.seconds) * RED_FLASH.alpha;

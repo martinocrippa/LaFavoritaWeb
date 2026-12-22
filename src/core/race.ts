@@ -90,6 +90,8 @@ export function createRace(setup: RaceSetup, physics: Physics = PHYSICS): RaceSt
       slowT: 0,
       blindT: 0,
       jetT: 0,
+      shield: false,
+      shieldT: 0,
       boostT: 0,
       pace,
       prevFront: false,
@@ -137,6 +139,7 @@ export function stepRacer(state: RaceState, r: Racer, input: PlayerInput, dt: nu
   r.slowT = tick(r.slowT, dt);
   r.blindT = tick(r.blindT, dt);
   r.boostT = tick(r.boostT, dt);
+  r.shieldT = tick(r.shieldT, dt);
 
   const before = r.distance;
   const seg = segmentAt(state.track, r.distance);

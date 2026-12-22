@@ -93,7 +93,8 @@ export function aiInput(state: RaceState, r: Racer, p: AiParams = state.difficul
     m.thinkT = 0.5;
     if (state.rng.next() < p.weaponRate) {
       const item = itemById(r.weapon);
-      if (item?.directions?.includes('self')) fireFront = r.place > 1 || r.weapon === 'cloud';
+      // The hay shield is worth having anywhere, the leader most of all (D360).
+      if (item?.directions?.includes('self')) fireFront = r.place > 1 || r.weapon === 'cloud' || (r.weapon === 'shield' && !r.shield);
       else if (ahead && Math.abs(ahead.x - r.x) < 0.6) fireFront = true;
       else if (behind) fireBack = true;
     }

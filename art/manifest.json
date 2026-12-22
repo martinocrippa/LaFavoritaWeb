@@ -4048,6 +4048,54 @@
       "variant": "3"
     },
     {
+      "id": "lf_fx_hay_shield_1",
+      "path": "art/fx/lf_fx_hay_shield_1.svg",
+      "family": "fx",
+      "subject": "hay",
+      "view": "shield",
+      "width": 512,
+      "height": 512,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "1"
+    },
+    {
+      "id": "lf_fx_hay_shield_2",
+      "path": "art/fx/lf_fx_hay_shield_2.svg",
+      "family": "fx",
+      "subject": "hay",
+      "view": "shield",
+      "width": 512,
+      "height": 512,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "2"
+    },
+    {
+      "id": "lf_fx_hay_shield_3",
+      "path": "art/fx/lf_fx_hay_shield_3.svg",
+      "family": "fx",
+      "subject": "hay",
+      "view": "shield",
+      "width": 512,
+      "height": 512,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1,
+      "variant": "3"
+    },
+    {
       "id": "lf_fx_hay_wisp_1",
       "path": "art/fx/lf_fx_hay_wisp_1.svg",
       "family": "fx",
@@ -6740,6 +6788,24 @@
       "family": "prop",
       "subject": "finish",
       "view": "arch",
+      "width": 1200,
+      "height": 560,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.975
+      },
+      "layers": [
+        "body",
+        "signature"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_prop_finish_poles",
+      "path": "art/props/lf_prop_finish_poles.svg",
+      "family": "prop",
+      "subject": "finish",
+      "view": "poles",
       "width": 1200,
       "height": 560,
       "anchor": {
@@ -9496,6 +9562,36 @@
       "contractVersion": 1
     },
     {
+      "id": "lf_ui_cause_bump",
+      "path": "art/ui/lf_ui_cause_bump.svg",
+      "family": "ui",
+      "subject": "cause",
+      "view": "bump",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_cause_obstacle",
+      "path": "art/ui/lf_ui_cause_obstacle.svg",
+      "family": "ui",
+      "subject": "cause",
+      "view": "obstacle",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1
+    },
+    {
       "id": "lf_ui_hud_fuel_gauge",
       "path": "art/ui/lf_ui_hud_fuel_gauge.svg",
       "family": "ui",
@@ -10479,6 +10575,210 @@
         "y": 0.5
       },
       "layers": [],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t01",
+      "path": "art/ui/postcards/lf_ui_postcard_t01.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t01",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t02",
+      "path": "art/ui/postcards/lf_ui_postcard_t02.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t02",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t03",
+      "path": "art/ui/postcards/lf_ui_postcard_t03.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t03",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t04",
+      "path": "art/ui/postcards/lf_ui_postcard_t04.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t04",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t05",
+      "path": "art/ui/postcards/lf_ui_postcard_t05.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t05",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t06",
+      "path": "art/ui/postcards/lf_ui_postcard_t06.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t06",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t07",
+      "path": "art/ui/postcards/lf_ui_postcard_t07.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t07",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t08",
+      "path": "art/ui/postcards/lf_ui_postcard_t08.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t08",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t09",
+      "path": "art/ui/postcards/lf_ui_postcard_t09.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t09",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t10",
+      "path": "art/ui/postcards/lf_ui_postcard_t10.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t10",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t11",
+      "path": "art/ui/postcards/lf_ui_postcard_t11.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t11",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_ui_postcard_t12",
+      "path": "art/ui/postcards/lf_ui_postcard_t12.svg",
+      "family": "ui",
+      "subject": "postcard",
+      "view": "t12",
+      "width": 320,
+      "height": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [
+        "body"
+      ],
       "contractVersion": 1
     },
     {
@@ -13367,6 +13667,21 @@
       "path": "art/weapons/lf_wpn_repair_icon.svg",
       "family": "wpn",
       "subject": "repair",
+      "view": "icon",
+      "width": 256,
+      "height": 256,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "layers": [],
+      "contractVersion": 1
+    },
+    {
+      "id": "lf_wpn_shield_icon",
+      "path": "art/weapons/lf_wpn_shield_icon.svg",
+      "family": "wpn",
+      "subject": "shield",
       "view": "icon",
       "width": 256,
       "height": 256,

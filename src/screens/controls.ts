@@ -7,6 +7,7 @@ import { Container } from 'pixi.js';
 import { content } from '../core/content.ts';
 import { ACTIONS, assign, buttonName, defaultControls, keyName, keyboardConflicts, type Action, type Controls } from '../input/bindings.ts';
 import type { NavPress } from '../input/menu-nav.ts';
+import { readPads } from '../input/pad.ts';
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../render/layout.ts';
 import { ArtSet, MENU_ITEM_ART, MenuList, label, type MenuEntry, type Screen } from './kit.ts';
 
@@ -105,10 +106,9 @@ export class ControlsScreen implements Screen {
   private padPresses(): number[] {
     const out: number[] = [];
     const now = new Set<string>();
-    for (const gp of navigator.getGamepads?.() ?? []) {
-      if (!gp) continue;
+    for (const gp of readPads()) {
       gp.buttons.forEach((b, i) => {
-        if (!(b.pressed || b.value > 0.5)) return;
+        if (!b) return;
         const id = `${gp.index}/${i}`;
         now.add(id);
         if (!this.padHeld.has(id)) out.push(i);

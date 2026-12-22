@@ -59,9 +59,9 @@
         "color": "#E0502A",
         "alpha": 1.0
       },
-      "use": "grido di partenza dopo 3-2-1: \"FORSA!\" su una riga (D224, INT-049, D317)",
+      "use": "grido di partenza dopo 3-2-1: \"Forsa!\" su una riga (D224, INT-049, D317)",
       "text": [
-        "FORSA!"
+        "Forsa!"
       ],
       "font": "Leckerli One",
       "size": 100,
@@ -131,7 +131,7 @@
     "lf_ui_title_finish": {
       "use": "arrivo del giocatore (D204, da verificare)",
       "text": [
-        "L’È FINIDA!"
+        "L’è finida!"
       ],
       "background": null,
       "font": "Leckerli One",
@@ -162,7 +162,7 @@
     "lf_ui_title_win": {
       "use": "vittoria (D204, da verificare)",
       "text": [
-        "T’HEE VENGIÜ!"
+        "T’hee vengiü!"
       ],
       "background": null,
       "font": "Leckerli One",
@@ -190,10 +190,72 @@
         "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
       }
     },
+    "lf_ui_title_podium_2": {
+      "use": "secondo posto, contorno argento sul podio: «Sül pòdi!» (INT-130, D358, autore 22/12)",
+      "text": [
+        "Sül pòdi!"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 96,
+      "fill": "#F4EEE2",
+      "stroke": "#222222",
+      "strokeWidth": 10,
+      "outer": "#AEB8C2",
+      "outerWidth": 22,
+      "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "color": "#222222",
+        "alpha": 0.35
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 200,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
+    "lf_ui_title_podium_3": {
+      "use": "terzo posto, contorno bronzo sul podio: «Sül pòdi!» (INT-130, D358, autore 22/12)",
+      "text": [
+        "Sül pòdi!"
+      ],
+      "background": null,
+      "font": "Leckerli One",
+      "size": 96,
+      "fill": "#F4EEE2",
+      "stroke": "#222222",
+      "strokeWidth": 10,
+      "outer": "#B8743C",
+      "outerWidth": 22,
+      "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "color": "#222222",
+        "alpha": 0.35
+      },
+      "box": [
+        0.5,
+        0.42,
+        0.9
+      ],
+      "screen": {
+        "cx": 480,
+        "cy": 200,
+        "maxWidth": 820,
+        "note": "posizione e misure sullo schermo logico 960×540 (in split-screen scalare con il riquadro)"
+      }
+    },
     "lf_ui_title_lose": {
       "use": "sconfitta (D204, da verificare)",
       "text": [
-        "T’HEE PERDÜ!"
+        "T’hee perdü!"
       ],
       "background": null,
       "font": "Leckerli One",
@@ -224,7 +286,7 @@
     "lf_ui_ribbon_podium": {
       "use": "podio (D204, da verificare)",
       "text": [
-        "BRAV BAGAI!"
+        "Brav bagai!"
       ],
       "box": [0.5, 0.43, 0.3444],
       "font": "Leckerli One",
@@ -236,7 +298,7 @@
     "lf_ui_title_pause": {
       "use": "pausa (data/texts.json → pause), D218",
       "text": [
-        "FERMES UN MOMENT"
+        "Fèrmes un mument"
       ],
       "background": null,
       "font": "Leckerli One",
@@ -267,7 +329,7 @@
     "lf_ui_title_gameover": {
       "use": "fine partita (data/texts.json → gameOver), D218",
       "text": [
-        "L’È ANDADA MAL"
+        "L’è andada mal"
       ],
       "background": null,
       "font": "Leckerli One",
@@ -329,11 +391,11 @@
     "lf_ui_title_menu": {
       "use": "titoli delle schermate dei menu (D321, autore: \"usa il font della Favorita iniziale, non il cartello\"): giocatori, modalità, difficoltà, pista, classifica. Stesso stile del logo (lf_ui_title_logo), senza targa. Testo da data/texts.json (menuTitles, proposta).",
       "text": [
-        "QUANTI GIUGADÓR?",
-        "CUSA FÈM?",
-        "QUANT DÜR?",
-        "INDUÈ SE CUR?",
-        "CLASSIFEGA"
+        "Quanti giugadór?",
+        "Cusa fèm?",
+        "Quant dür?",
+        "Induè se cur?",
+        "Classifega"
       ],
       "background": null,
       "font": "Leckerli One",

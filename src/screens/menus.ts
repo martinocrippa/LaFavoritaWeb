@@ -287,6 +287,11 @@ export class TitleScreen implements Screen {
     }
   }
 
+  /** No button row: the title already says to press START. */
+  hints(): null {
+    return null;
+  }
+
   update(dt: number, presses: NavPress[]): void {
     this.t += dt;
     const t = this.t;
@@ -819,6 +824,7 @@ export class OptionsScreen implements Screen {
       { text: content.texts.fullscreen, enabled: !!document.fullscreenEnabled, selected: !!document.fullscreenElement },
       { text: '', enabled: true },
       { text: '', enabled: true },
+      { text: content.texts.voices ?? 'VÓS', enabled: true, selected: settings.voices },
       { text: content.texts.keys, enabled: true },
     ], 0);
     while (this.list.focus < focus && this.list.move(1));
@@ -851,7 +857,14 @@ export class OptionsScreen implements Screen {
     for (const p of presses) {
       if (p.nav === 'up') this.list.move(-1);
       else if (p.nav === 'down') this.list.move(1);
-      else if (p.nav === 'confirm' && this.list.focus === 3) return this.onControls();
+      else if (p.nav === 'confirm' && this.list.focus === 4) return this.onControls();
+      else if ((p.nav === 'left' || p.nav === 'right' || p.nav === 'confirm') && this.list.focus === 3) {
+        // The drivers' spoken lines, on or off (D354).
+        this.settings.voices = p.nav === 'left' ? false : p.nav === 'right' ? true : !this.settings.voices;
+        audio.voicesOn = this.settings.voices;
+        this.list.setEntries((x, i) => i === 3 && (x.selected = this.settings.voices));
+        this.onChange();
+      }
       else if ((p.nav === 'left' || p.nav === 'right' || p.nav === 'confirm') && (this.list.focus === 1 || this.list.focus === 2)) {
         const key = this.list.focus === 1 ? 'music' : 'sfx';
         // Left/right step by one; confirm goes round from 10 back to 0.

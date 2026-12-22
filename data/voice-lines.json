@@ -1,0 +1,989 @@
+{
+  "$note": "Generato da tools/voices/make-voices.ts (D354): non si modifica a mano. Per ogni pilota e situazione, il file di ogni battuta e le parole da cui è stato fatto.",
+  "lines": {
+    "baldo": {
+      "garage": [
+        {
+          "file": "audio/voci/baldo/garage-1.mp3",
+          "text": "Ih-oh! Pàrto... ma 'n te prometo gnent."
+        },
+        {
+          "file": "audio/voci/baldo/garage-2.mp3",
+          "text": "Sun vecc, ma la testa l'è dura."
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/baldo/overtake-1.mp3",
+          "text": "Pian pianin... ma t'ho passà!"
+        },
+        {
+          "file": "audio/voci/baldo/overtake-2.mp3",
+          "text": "Te l'ho dit: testa dura!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/baldo/hitGiven-1.mp3",
+          "text": "Scusa... no, gnanc tant."
+        },
+        {
+          "file": "audio/voci/baldo/hitGiven-2.mp3",
+          "text": "Calcio d'asino, ciapa!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/baldo/hit-1.mp3",
+          "text": "Ahia... l'orecia bona!"
+        },
+        {
+          "file": "audio/voci/baldo/hit-2.mp3",
+          "text": "Sempre a mi, sempre a mi..."
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/baldo/flip-1.mp3",
+          "text": "Ih-oh! Ancora sota sora."
+        },
+        {
+          "file": "audio/voci/baldo/flip-2.mp3",
+          "text": "Al mond l'è a l'invers!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/baldo/pickup-1.mp3",
+          "text": "Toh, un regal. Strano."
+        },
+        {
+          "file": "audio/voci/baldo/pickup-2.mp3",
+          "text": "Questa la tegn par mi."
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/baldo/win-1.mp3",
+          "text": "Ih-oh, ih-oh, ih-oh! Ho vint?"
+        },
+        {
+          "file": "audio/voci/baldo/win-2.mp3",
+          "text": "Ho vint mi? Alura dumàn piov."
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/baldo/lose-1.mp3",
+          "text": "Me l'aspetava. Cume sempre."
+        },
+        {
+          "file": "audio/voci/baldo/lose-2.mp3",
+          "text": "Va ben, al prosim an. Forse."
+        }
+      ]
+    },
+    "alfonso": {
+      "garage": [
+        {
+          "file": "audio/voci/alfonso/garage-1.mp3",
+          "text": "Son mi 'l più fort! ...'Ndo l'è 'l volant?"
+        },
+        {
+          "file": "audio/voci/alfonso/garage-2.mp3",
+          "text": "Tranquìi, ho fat la patente... quasi."
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/alfonso/overtake-1.mp3",
+          "text": "Largo, ariva 'l campion!"
+        },
+        {
+          "file": "audio/voci/alfonso/overtake-2.mp3",
+          "text": "Strategia, caro mio!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/alfonso/hitGiven-1.mp3",
+          "text": "Ops! L'era un pian segret."
+        },
+        {
+          "file": "audio/voci/alfonso/hitGiven-2.mp3",
+          "text": "Ferro de cavàl, ciapa!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/alfonso/hit-1.mp3",
+          "text": "Tut calcolà!"
+        },
+        {
+          "file": "audio/voci/alfonso/hit-2.mp3",
+          "text": "Era previst! ...Credo."
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/alfonso/flip-1.mp3",
+          "text": "Faso apposta, eh!"
+        },
+        {
+          "file": "audio/voci/alfonso/flip-2.mp3",
+          "text": "Ma chi l'ha girà 'l mund?"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/alfonso/pickup-1.mp3",
+          "text": "Arma segreta! Cos'èla?"
+        },
+        {
+          "file": "audio/voci/alfonso/pickup-2.mp3",
+          "text": "Ah, ecco 'l mè piano B!"
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/alfonso/win-1.mp3",
+          "text": "Lo savevi! Cioè no, ma lo savevi!"
+        },
+        {
+          "file": "audio/voci/alfonso/win-2.mp3",
+          "text": "Campion! Chi l'avrìa dit? Mi!"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/alfonso/lose-1.mp3",
+          "text": "Ho pers aposta, per pietà."
+        },
+        {
+          "file": "audio/voci/alfonso/lose-2.mp3",
+          "text": "Al prosim gir i distrugi!"
+        }
+      ]
+    },
+    "peppino": {
+      "garage": [
+        {
+          "file": "audio/voci/peppino/garage-1.mp3",
+          "text": "Se tu mi passi ti pungo 'l sedere!"
+        },
+        {
+          "file": "audio/voci/peppino/garage-2.mp3",
+          "text": "Chi mi tocca si buha, eh!"
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/peppino/overtake-1.mp3",
+          "text": "Ciao bello, mangia polvere!"
+        },
+        {
+          "file": "audio/voci/peppino/overtake-2.mp3",
+          "text": "Pungi e scappa, bimbo!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/peppino/hitGiven-1.mp3",
+          "text": "Tiè! Questa ti punge!"
+        },
+        {
+          "file": "audio/voci/peppino/hitGiven-2.mp3",
+          "text": "Oh scusa, m'è scappato!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/peppino/hit-1.mp3",
+          "text": "Ohi! Chi m'ha spettinato?"
+        },
+        {
+          "file": "audio/voci/peppino/hit-2.mp3",
+          "text": "Bada, ora mi rizzo!"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/peppino/flip-1.mp3",
+          "text": "Ganzo... a pancia all'aria!"
+        },
+        {
+          "file": "audio/voci/peppino/flip-2.mp3",
+          "text": "Mi so' piantato ho' l'ahulei!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/peppino/pickup-1.mp3",
+          "text": "Ganzo! Ora vi fo vedé!"
+        },
+        {
+          "file": "audio/voci/peppino/pickup-2.mp3",
+          "text": "Robina bona pe' dispetti!"
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/peppino/win-1.mp3",
+          "text": "Oh bimbo, t'ho fregato!"
+        },
+        {
+          "file": "audio/voci/peppino/win-2.mp3",
+          "text": "Primo! E ora un dispettino."
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/peppino/lose-1.mp3",
+          "text": "Ho perso? Allora vi buherello!"
+        },
+        {
+          "file": "audio/voci/peppino/lose-2.mp3",
+          "text": "'Un vale, c'era vento!"
+        }
+      ]
+    },
+    "duccio": {
+      "garage": [
+        {
+          "file": "audio/voci/duccio/garage-1.mp3",
+          "text": "Piglia me, citto: tanto vinco io!"
+        },
+        {
+          "file": "audio/voci/duccio/garage-2.mp3",
+          "text": "Il re del pollaio sono io, citti!"
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/duccio/overtake-1.mp3",
+          "text": "Chicchirichì! Addio, citto!"
+        },
+        {
+          "file": "audio/voci/duccio/overtake-2.mp3",
+          "text": "Largo al re del pollaio!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/duccio/hitGiven-1.mp3",
+          "text": "Beccata! E 'un è finita."
+        },
+        {
+          "file": "audio/voci/duccio/hitGiven-2.mp3",
+          "text": "Tò, una beccatina gratis!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/duccio/hit-1.mp3",
+          "text": "Le mi' penne!"
+        },
+        {
+          "file": "audio/voci/duccio/hit-2.mp3",
+          "text": "Oh! La hresta è sahra!"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/duccio/flip-1.mp3",
+          "text": "Zampe all'aria, maremma!"
+        },
+        {
+          "file": "audio/voci/duccio/flip-2.mp3",
+          "text": "Un re 'un cade... rotola!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/duccio/pickup-1.mp3",
+          "text": "Robba da re, la piglio io!"
+        },
+        {
+          "file": "audio/voci/duccio/pickup-2.mp3",
+          "text": "Ganzo! Ora vi spenno!"
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/duccio/win-1.mp3",
+          "text": "Chicchirichì! Sveglia, perdenti!"
+        },
+        {
+          "file": "audio/voci/duccio/win-2.mp3",
+          "text": "Il palio è mio, citti!"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/duccio/lose-1.mp3",
+          "text": "Ho perso? Vi fo hausa!"
+        },
+        {
+          "file": "audio/voci/duccio/lose-2.mp3",
+          "text": "Mi rifo, e vi becco tutti!"
+        }
+      ]
+    },
+    "agenore": {
+      "garage": [
+        {
+          "file": "audio/voci/agenore/garage-1.mp3",
+          "text": "Fatemi passà, c'ho la messa in piega!"
+        },
+        {
+          "file": "audio/voci/agenore/garage-2.mp3",
+          "text": "Largo, giovanotti, arriva la nonna!"
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/agenore/overtake-1.mp3",
+          "text": "Ciao bello, la nonna passa!"
+        },
+        {
+          "file": "audio/voci/agenore/overtake-2.mp3",
+          "text": "Bacini, citto! Ti saluto!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/agenore/hitGiven-1.mp3",
+          "text": "Tiè! Col forcone, garbata."
+        },
+        {
+          "file": "audio/voci/agenore/hitGiven-2.mp3",
+          "text": "Scusa haro, m'è scappato."
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/agenore/hit-1.mp3",
+          "text": "M'avete sciupato 'l rossetto!"
+        },
+        {
+          "file": "audio/voci/agenore/hit-2.mp3",
+          "text": "Villano! E io ti sorridevo!"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/agenore/flip-1.mp3",
+          "text": "Oddio, la sottana!"
+        },
+        {
+          "file": "audio/voci/agenore/flip-2.mp3",
+          "text": "Mi s'è sciolta la treccia!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/agenore/pickup-1.mp3",
+          "text": "Oh, un regalino per me?"
+        },
+        {
+          "file": "audio/voci/agenore/pickup-2.mp3",
+          "text": "Ganzo! La uso garbata."
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/agenore/win-1.mp3",
+          "text": "E brava la nonna! E bella, soprattutto."
+        },
+        {
+          "file": "audio/voci/agenore/win-2.mp3",
+          "text": "Brava nonna! E ora si balla!"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/agenore/lose-1.mp3",
+          "text": "Ho perso? Colpa della piega."
+        },
+        {
+          "file": "audio/voci/agenore/lose-2.mp3",
+          "text": "Lasciate stare: ero più bella."
+        }
+      ]
+    },
+    "gianni": {
+      "garage": [
+        {
+          "file": "audio/voci/gianni/garage-1.mp3",
+          "text": "Hic! Dov'è la partenza? Ah, son già partì."
+        },
+        {
+          "file": "audio/voci/gianni/garage-2.mp3",
+          "text": "Hic! Pronti? Mi sun prunt... dué?"
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/gianni/overtake-1.mp3",
+          "text": "Hic! Te passi... o te torni?"
+        },
+        {
+          "file": "audio/voci/gianni/overtake-2.mp3",
+          "text": "Scüsa! Hic! Che strada l'è?"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/gianni/hitGiven-1.mp3",
+          "text": "Hic! L'è stat el campanàc!"
+        },
+        {
+          "file": "audio/voci/gianni/hitGiven-2.mp3",
+          "text": "Ops! Hic! Te ghe vist dopi?"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/gianni/hit-1.mp3",
+          "text": "Chi l'ha spustàa la strada?"
+        },
+        {
+          "file": "audio/voci/gianni/hit-2.mp3",
+          "text": "Hic! Chi l'è che tira?"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/gianni/flip-1.mp3",
+          "text": "Hic! El ciel l'è de sota?"
+        },
+        {
+          "file": "audio/voci/gianni/flip-2.mp3",
+          "text": "Bel giro! Hic! N'alter!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/gianni/pickup-1.mp3",
+          "text": "Hic! Un regal? Grazie, neh."
+        },
+        {
+          "file": "audio/voci/gianni/pickup-2.mp3",
+          "text": "Cos'è? Hic! Ciapi sü istess."
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/gianni/win-1.mp3",
+          "text": "Ho vint? Hic... de cosa?"
+        },
+        {
+          "file": "audio/voci/gianni/win-2.mp3",
+          "text": "Hic! Prim? Ma de quala gara?"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/gianni/lose-1.mp3",
+          "text": "Hic! Ho pers? Ma l'era una gara?"
+        },
+        {
+          "file": "audio/voci/gianni/lose-2.mp3",
+          "text": "Hic! Vedevi dü traguard."
+        }
+      ]
+    },
+    "abele": {
+      "garage": [
+        {
+          "file": "audio/voci/abele/garage-1.mp3",
+          "text": "Uèèè, alura, sa fem per la partensa?"
+        },
+        {
+          "file": "audio/voci/abele/garage-2.mp3",
+          "text": "Sun de cità, mi. Quasi. Bèè."
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/abele/overtake-1.mp3",
+          "text": "Permesso, vado in centro!"
+        },
+        {
+          "file": "audio/voci/abele/overtake-2.mp3",
+          "text": "Bèè! Ciao, campagnoli!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/abele/hitGiven-1.mp3",
+          "text": "Oddio, scüsa! Bèè..."
+        },
+        {
+          "file": "audio/voci/abele/hitGiven-2.mp3",
+          "text": "Tò! Stile milanese!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/abele/hit-1.mp3",
+          "text": "El me piumin firmàa! Bèè!"
+        },
+        {
+          "file": "audio/voci/abele/hit-2.mp3",
+          "text": "Bèè! El piumin növ!"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/abele/flip-1.mp3",
+          "text": "Bèè! Tüta la lana in tera!"
+        },
+        {
+          "file": "audio/voci/abele/flip-2.mp3",
+          "text": "Che figüra... Bèè."
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/abele/pickup-1.mp3",
+          "text": "Fashion! Bèè, la tegni."
+        },
+        {
+          "file": "audio/voci/abele/pickup-2.mp3",
+          "text": "Robe de cità, finalment!"
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/abele/win-1.mp3",
+          "text": "Visto? Anche la pecora fa carriera!"
+        },
+        {
+          "file": "audio/voci/abele/win-2.mp3",
+          "text": "Prim! Adess vo a l'aperitivo!"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/abele/lose-1.mp3",
+          "text": "Bèè... l'era colpa de la lana."
+        },
+        {
+          "file": "audio/voci/abele/lose-2.mp3",
+          "text": "Perdü? Ma con stile, eh."
+        }
+      ]
+    },
+    "armando": {
+      "garage": [
+        {
+          "file": "audio/voci/armando/garage-1.mp3",
+          "text": "Speta, finissi 'l café..."
+        },
+        {
+          "file": "audio/voci/armando/garage-2.mp3",
+          "text": "Prima el café, dopu la gara."
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/armando/overtake-1.mp3",
+          "text": "Scüsa, gh'u prèsa: el café!"
+        },
+        {
+          "file": "audio/voci/armando/overtake-2.mp3",
+          "text": "Pian pian, ma rivi!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/armando/hitGiven-1.mp3",
+          "text": "Uh, scüsa! Vöret un café?"
+        },
+        {
+          "file": "audio/voci/armando/hitGiven-2.mp3",
+          "text": "Ciapa! E senza sücher!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/armando/hit-1.mp3",
+          "text": "M'è andà de travers el café!"
+        },
+        {
+          "file": "audio/voci/armando/hit-2.mp3",
+          "text": "Oh, el me thermos!"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/armando/flip-1.mp3",
+          "text": "Me s'è rebaltà la tazina!"
+        },
+        {
+          "file": "audio/voci/armando/flip-2.mp3",
+          "text": "Tüt per aria, café cumpres!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/armando/pickup-1.mp3",
+          "text": "Bun, ma l'è minga un café."
+        },
+        {
+          "file": "audio/voci/armando/pickup-2.mp3",
+          "text": "Ciapi sü, gràzie neh!"
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/armando/win-1.mp3",
+          "text": "Ho vint? Alura n'alter café!"
+        },
+        {
+          "file": "audio/voci/armando/win-2.mp3",
+          "text": "Vint! Café per tüt, pagi mi!"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/armando/lose-1.mp3",
+          "text": "Va ben istess: l'era bun el café."
+        },
+        {
+          "file": "audio/voci/armando/lose-2.mp3",
+          "text": "Perdüü? Alura ün café amar."
+        }
+      ]
+    },
+    "pietro": {
+      "garage": [
+        {
+          "file": "audio/voci/pietro/garage-1.mp3",
+          "text": "Icché c'è da guardare?"
+        },
+        {
+          "file": "audio/voci/pietro/garage-2.mp3",
+          "text": "Si homincia? Era l'ora, via!"
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/pietro/overtake-1.mp3",
+          "text": "Levati di mezzo, grullo!"
+        },
+        {
+          "file": "audio/voci/pietro/overtake-2.mp3",
+          "text": "E vai. E 'un mi garba uguale."
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/pietro/hitGiven-1.mp3",
+          "text": "Tò! Così impari, bischero!"
+        },
+        {
+          "file": "audio/voci/pietro/hitGiven-2.mp3",
+          "text": "Bada te, ce l'ho ho' tutti!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/pietro/hit-1.mp3",
+          "text": "O bischero! T'ho visto, sai!"
+        },
+        {
+          "file": "audio/voci/pietro/hit-2.mp3",
+          "text": "Ma icché fai? Sei briaho?"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/pietro/flip-1.mp3",
+          "text": "Boia, e ora hi mi rizza?"
+        },
+        {
+          "file": "audio/voci/pietro/flip-2.mp3",
+          "text": "Mi s'è sciupato 'r giornale!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/pietro/pickup-1.mp3",
+          "text": "O huesta? Bah, la piglio."
+        },
+        {
+          "file": "audio/voci/pietro/pickup-2.mp3",
+          "text": "Robaccia, ma 'un si butta."
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/pietro/win-1.mp3",
+          "text": "Ho vinto io e 'un mi garba lo stesso!"
+        },
+        {
+          "file": "audio/voci/pietro/win-2.mp3",
+          "text": "Primo. Contenti? Io no."
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/pietro/lose-1.mp3",
+          "text": "Lo sapevo. Gara truccata!"
+        },
+        {
+          "file": "audio/voci/pietro/lose-2.mp3",
+          "text": "'Un mi garbava nemmeno vincere."
+        }
+      ]
+    },
+    "vito": {
+      "garage": [
+        {
+          "file": "audio/voci/vito/garage-1.mp3",
+          "text": "Aspetta, Chicchino, mi pettino."
+        },
+        {
+          "file": "audio/voci/vito/garage-2.mp3",
+          "text": "Chicchini, guardate e imparate."
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/vito/overtake-1.mp3",
+          "text": "Ciao Hicchino, io vo!"
+        },
+        {
+          "file": "audio/voci/vito/overtake-2.mp3",
+          "text": "Chicchini, ammirate il ciuffo!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/vito/hitGiven-1.mp3",
+          "text": "Scusa Hicchino, ero bello."
+        },
+        {
+          "file": "audio/voci/vito/hitGiven-2.mp3",
+          "text": "Tiè, Chicchino! Con stile."
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/vito/hit-1.mp3",
+          "text": "Oh Hicchino, che botta!"
+        },
+        {
+          "file": "audio/voci/vito/hit-2.mp3",
+          "text": "Chicchino, la hamicia no!"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/vito/flip-1.mp3",
+          "text": "Chicchini, non guardate!"
+        },
+        {
+          "file": "audio/voci/vito/flip-2.mp3",
+          "text": "Chicchini, il ciuffo tiene!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/vito/pickup-1.mp3",
+          "text": "Chicchini, questa mi dona."
+        },
+        {
+          "file": "audio/voci/vito/pickup-2.mp3",
+          "text": "Ganzo, Chicchino! È mia."
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/vito/win-1.mp3",
+          "text": "Oh Hicchini, primo e anche bello. Normale."
+        },
+        {
+          "file": "audio/voci/vito/win-2.mp3",
+          "text": "Chicchini, autografi dopo."
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/vito/lose-1.mp3",
+          "text": "Chicchini, ho perso apposta."
+        },
+        {
+          "file": "audio/voci/vito/lose-2.mp3",
+          "text": "Secondo? Ma più bello, Chicchini."
+        }
+      ]
+    },
+    "giangy": {
+      "garage": [
+        {
+          "file": "audio/voci/giangy/garage-1.mp3",
+          "text": "L'è 'na gara? Pensavi 'na sagra!"
+        },
+        {
+          "file": "audio/voci/giangy/garage-2.mp3",
+          "text": "Alza al volüm, ch'a partum!"
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/giangy/overtake-1.mp3",
+          "text": "Scüsa, a vag a balà!"
+        },
+        {
+          "file": "audio/voci/giangy/overtake-2.mp3",
+          "text": "Um-pa-pa, t'ho pasà!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/giangy/hitGiven-1.mp3",
+          "text": "Uh! Ta l'ho fat mia apòsta."
+        },
+        {
+          "file": "audio/voci/giangy/hitGiven-2.mp3",
+          "text": "Mani a badil, scüsa neh!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/giangy/hit-1.mp3",
+          "text": "S'è fermà la cassetta!"
+        },
+        {
+          "file": "audio/voci/giangy/hit-2.mp3",
+          "text": "Uè, m'è saltà 'l disc!"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/giangy/flip-1.mp3",
+          "text": "Gir ad valzer, tüt per aria!"
+        },
+        {
+          "file": "audio/voci/giangy/flip-2.mp3",
+          "text": "Al liscio l'è finì mal!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/giangy/pickup-1.mp3",
+          "text": "Bel! Ag mancava la müsica!"
+        },
+        {
+          "file": "audio/voci/giangy/pickup-2.mp3",
+          "text": "Ròba növa? Ciapum sü!"
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/giangy/win-1.mp3",
+          "text": "Ho vinciü? Alura balum!"
+        },
+        {
+          "file": "audio/voci/giangy/win-2.mp3",
+          "text": "Primo! Stasira tüti a balà!"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/giangy/lose-1.mp3",
+          "text": "Pazienza, andum a la sagra."
+        },
+        {
+          "file": "audio/voci/giangy/lose-2.mp3",
+          "text": "Perdü? Ma la müsica l'è bela!"
+        }
+      ]
+    },
+    "oscar": {
+      "garage": [
+        {
+          "file": "audio/voci/oscar/garage-1.mp3",
+          "text": "Mola mia! ...Ma cosa gh'era de mulà?"
+        },
+        {
+          "file": "audio/voci/oscar/garage-2.mp3",
+          "text": "Pota, andóm! Mola mia nissü!"
+        }
+      ],
+      "overtake": [
+        {
+          "file": "audio/voci/oscar/overtake-1.mp3",
+          "text": "Pota, ciao bèl!"
+        },
+        {
+          "file": "audio/voci/oscar/overtake-2.mp3",
+          "text": "Mola mia! Sóta a chi tóca!"
+        }
+      ],
+      "hitGiven": [
+        {
+          "file": "audio/voci/oscar/hitGiven-1.mp3",
+          "text": "Ciapa sö, pota!"
+        },
+        {
+          "file": "audio/voci/oscar/hitGiven-2.mp3",
+          "text": "Adòss, adòss!"
+        }
+      ],
+      "hit": [
+        {
+          "file": "audio/voci/oscar/hit-1.mp3",
+          "text": "Tèèè, chi l'è stat? Vegn ché!"
+        },
+        {
+          "file": "audio/voci/oscar/hit-2.mp3",
+          "text": "Pota! Chi l'è chèl lé?"
+        }
+      ],
+      "flip": [
+        {
+          "file": "audio/voci/oscar/flip-1.mp3",
+          "text": "Pota, sóta sura!"
+        },
+        {
+          "file": "audio/voci/oscar/flip-2.mp3",
+          "text": "Mola mia! Me tire sö!"
+        }
+      ],
+      "pickup": [
+        {
+          "file": "audio/voci/oscar/pickup-1.mp3",
+          "text": "Bèl! Adès i ciape tücc!"
+        },
+        {
+          "file": "audio/voci/oscar/pickup-2.mp3",
+          "text": "Pota, chèsta l'è mia!"
+        }
+      ],
+      "win": [
+        {
+          "file": "audio/voci/oscar/win-1.mp3",
+          "text": "Pota, adòss!"
+        },
+        {
+          "file": "audio/voci/oscar/win-2.mp3",
+          "text": "Mola mia, e ho vinciüt!"
+        }
+      ],
+      "lose": [
+        {
+          "file": "audio/voci/oscar/lose-1.mp3",
+          "text": "Pota... la pròssima, mola mia."
+        },
+        {
+          "file": "audio/voci/oscar/lose-2.mp3",
+          "text": "Ho perdüt? Pota, rivincita!"
+        }
+      ]
+    }
+  }
+}

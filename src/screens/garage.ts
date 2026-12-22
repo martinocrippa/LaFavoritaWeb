@@ -13,6 +13,8 @@ import type { NavPress, SourceId } from '../input/menu-nav.ts';
 import { CLIPS, type AnimEvent } from '../render/anim-tracks.ts';
 import { LOGICAL_WIDTH } from '../render/layout.ts';
 import { audio } from '../audio/audio.ts';
+import { defaultHints, type Hint } from '../ui/hints.ts';
+import { PLAYER_COLORS } from '../ui/race-hud.ts';
 import { popIn, popOut } from '../ui/pop.ts';
 import { Rig } from '../render/rig.ts';
 import { rollTread } from '../render/textures.ts';
@@ -67,6 +69,10 @@ export class GarageScreen implements Screen {
   private readonly stage = new Container();
   private readonly name: Text;
   private readonly marker = new Container();
+  /** Whose turn it is, in their colour, beside the marker (D352; only with two players or more). */
+  private readonly turn: Text;
+  /** Seconds left of "you have already chosen" after a press of a player who already picked. */
+  private warnT = 0;
   private readonly bubble: Container;
   private readonly line: Text;
   private readonly puffs = new Container();
@@ -104,9 +110,6 @@ export class GarageScreen implements Screen {
       ['lf_trk_garage_bg', LOGICAL_WIDTH, 1],
       ['lf_ui_banner', 250],
       ['lf_ui_bubble', 250],
-      ['lf_ui_btn_left', 30],
-      ['lf_ui_btn_right', 30],
-      ['lf_ui_btn_a', 30],
       ...[...(VEHICLE_CLIP?.events ?? []), ...(DOOR_CLIP?.events ?? [])].filter((e) => e.asset).map((e) => [e.asset!, 90] as [string, number]),
       ...[1, 2, 3, 4].map((n) => [`lf_ui_player_p${n}`, 44] as [string, number]),
     ]);
@@ -151,8 +154,19 @@ export class GarageScreen implements Screen {
     this.bubble.addChild(b, this.line);
     this.bubble.visible = false;
     this.root.addChild(this.bubble);
-    this.root.addChild(art.sprite('lf_ui_btn_left', 330, 500, 30), art.sprite('lf_ui_btn_right', 362, 500, 30), art.sprite('lf_ui_btn_a', 500, 500, 30));
+    this.turn = label('', 335, 72, { size: 26, stroke: '#222222', strokeWidth: 6, align: 'left', maxWidth: 380 });
+    this.root.addChild(this.turn);
     this.showMarker();
+  }
+
+  /** "Tóca al Pilòta 2" in the colour of the player whose turn it is; after a press of one who already chose, why nothing happens. */
+  private showTurn(): void {
+    const n = this.picks.length + 1;
+    const words = content.texts.garageTurn ?? {};
+    this.turn.visible = this.players > 1 && n <= this.players;
+    const who = (words.turn ?? 'Tóca al Pilòta {n}').replace('{n}', String(n));
+    this.turn.text = this.warnT > 0 ? `${words.done ?? 'T’hee già ciapàa!'} ${who}` : who;
+    this.turn.style.fill = PLAYER_COLORS[n - 1] ?? '#F4EEE2';
   }
 
   private taken(i: number): boolean {
@@ -163,6 +177,7 @@ export class GarageScreen implements Screen {
   private showMarker(): void {
     for (const c of this.marker.removeChildren()) c.destroy();
     this.marker.addChild(this.art.sprite(`lf_ui_player_p${this.picks.length + 1}`, 282, 50, 44));
+    this.showTurn();
   }
 
   /** Shows driver i, sliding in from the side it comes from. */
@@ -209,6 +224,7 @@ export class GarageScreen implements Screen {
     // Every driver talks while shown (author 11/12: the animals' bubbles were missing), one of their two lines.
     this.shownLine = lineOf(ch, 'garage');
     this.say(this.shownLine);
+    audio.line(ch.subject, 'garage', this.shownLine, 0.2);
     this.sayT = 0;
   }
 
@@ -350,6 +366,7 @@ export class GarageScreen implements Screen {
 
   update(dt: number, presses: NavPress[]): void {
     this.t += dt;
+    if (this.warnT > 0 && (this.warnT -= dt) <= 0) this.showTurn();
     // Idle: the engine shakes the vehicle, the driver breathes; a new driver slides in.
     this.slide *= Math.max(0, 1 - dt * 10);
     this.stage.x = this.slide * 120;
@@ -393,20 +410,31 @@ export class GarageScreen implements Screen {
         this.showMarker();
         return;
       }
-      if (used.has(p.source)) continue;
+      // A player who already chose presses again: say why nothing happens (D352).
+      if (used.has(p.source)) {
+        this.warnT = 1.8;
+        this.showTurn();
+        continue;
+      }
       if (p.nav === 'left') this.step(-1);
       else if (p.nav === 'right') this.step(1);
       else if (p.nav === 'confirm' && this.veh) {
         const ch = content.characters[this.index]!;
         this.picks.push({ character: ch.id, source: p.source });
         // Picked: the driver says their other line, with a pop, and makes their noise.
-        this.say(ch.lines.garage.find((l) => l !== this.shownLine) ?? this.shownLine);
-        audio.voice(ch.subject, 1, 0.2);
+        const other = ch.lines.garage.find((l) => l !== this.shownLine) ?? this.shownLine;
+        this.say(other);
+        if (!audio.line(ch.subject, 'garage', other, 0.2)) audio.voice(ch.subject, 1, 0.2);
         this.sayT = 0.25;
         this.bubbleT = LINE_SECONDS;
         return;
       }
     }
+  }
+
+  /** ← → change driver, A choose, B back (D347: the row replaces the three loose icons). */
+  hints(): Hint[] {
+    return [{ key: 'lr', text: content.texts.hints?.change ?? 'Cambia' }, ...defaultHints()];
   }
 
   destroy(): void {

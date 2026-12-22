@@ -13,6 +13,7 @@ import {
 } from './bindings.ts';
 import { gamepadNav, keyboardNav, type NavState, type SourceId } from './menu-nav.ts';
 import type { TouchPad } from './touch.ts';
+import { readPads, type Pad } from './pad.ts';
 
 export type Device = { kind: 'keyboard'; bindings: KeyboardBindings } | { kind: 'gamepad'; index: number; bindings: GamepadBindings } | { kind: 'touch' };
 
@@ -52,7 +53,7 @@ export class InputManager {
 
   /** Index of the first gamepad with any button pressed (used by the "who plays" screen). */
   pressedGamepad(): number | null {
-    for (const gp of this.pads()) if (gp && gp.buttons.some((b) => b.pressed)) return gp.index;
+    for (const gp of this.pads()) if (gp.buttons.some(Boolean)) return gp.index;
     return null;
   }
 
@@ -64,14 +65,14 @@ export class InputManager {
       return autoAccelerate ? { ...t, accelerate: !t.brake } : t;
     }
     if (dev.kind === 'keyboard') return readPlayer(dev.bindings, { keys: this.down }, autoAccelerate);
-    const gp = this.pads()[dev.index];
+    const gp = this.pads().find((p) => p.index === dev.index);
     if (!gp) return IDLE;
-    return readPlayer(dev.bindings, { buttons: gp.buttons.map((b) => b.pressed || b.value > 0.5), axes: gp.axes }, autoAccelerate);
+    return readPlayer(dev.bindings, gp, autoAccelerate);
   }
 
   /** Connected gamepads. */
   padCount(): number {
-    return this.pads().filter(Boolean).length;
+    return this.pads().length;
   }
 
   /** Menu state of every source: both keyboard layouts and each connected gamepad. */
@@ -82,15 +83,19 @@ export class InputManager {
     out.set('kb1', keyboardNav(p1, keys, true));
     out.set('kb2', keyboardNav(p2, keys, false));
     if (this.touch?.active) out.set('touch', this.touch.nav());
-    for (const gp of this.pads()) {
-      if (gp) out.set(`pad${gp.index}`, gamepadNav({ buttons: gp.buttons.map((b) => b.pressed || b.value > 0.5), axes: gp.axes }));
-    }
+    for (const gp of this.pads()) out.set(`pad${gp.index}`, gamepadNav(gp));
     return out;
   }
 
-  private pads(): (Gamepad | null)[] {
-    return typeof navigator !== 'undefined' && navigator.getGamepads ? Array.from(navigator.getGamepads()) : [];
+  /** Connected pads, already in the standard layout (pad.ts). Any button pressed also opens the audio. */
+  private pads(): Pad[] {
+    const pads = readPads();
+    if (this.onPadPress && pads.some((p) => p.buttons.some(Boolean))) this.onPadPress();
+    return pads;
   }
+
+  /** Called when a gamepad button is down (the audio opens on it: gamepads give no user activation). */
+  onPadPress: (() => void) | null = null;
 
   dispose(): void {
     this.target.removeEventListener('keydown', this.onKey);

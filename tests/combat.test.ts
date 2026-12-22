@@ -119,6 +119,45 @@ test('combat: a bale rolls the target over for about 2 seconds', () => {
   assert.equal(b.stun, null);
 });
 
+test('combat: the hay shield takes one bale, no roll, no damage, then breaks (INT-133, D360)', () => {
+  const s = scene(['P01', 'P02'], ([a, b]) => { b!.distance = a!.distance + 3 * L; b!.speed = 2000; a!.speed = 6000; });
+  const [a, b] = s.racers as [Racer, Racer];
+  b.weapon = 'shield';
+  useWeapon(s, b, 1);
+  assert.equal(b.shield, true);
+  assert.equal(b.weapon, null);
+  drainEvents(s);
+  a.weapon = 'bale';
+  useWeapon(s, a, 1);
+  run(s, 0.6);
+  assert.equal(b.stun, null, 'no roll');
+  assert.equal(b.life, content.rules.life.max, 'no damage');
+  assert.equal(b.shield, false, 'broken');
+  const events = drainEvents(s);
+  assert.equal(events.filter((e) => e.type === 'parry' && e.slot === b.slot).length, 1, 'one parry');
+  assert.ok(!events.some((e) => e.type === 'hit' && e.slot === b.slot));
+  // Once broken, the next hit goes through.
+  run(s, 1);
+  assert.ok(damage(s, b, 20, a, 'corn') > 0);
+});
+
+test('combat: the hay shield ignores bumps and the cloud, and stops obstacles (D360, author 22/12)', () => {
+  const s = scene(['P01', 'P02']);
+  const [a, b] = s.racers as [Racer, Racer];
+  b.shield = true;
+  assert.ok(damage(s, b, 5, a, undefined, 'bump') > 0, 'a bump gets through');
+  assert.equal(b.shield, true, 'and the shield stays');
+  a.weapon = 'cloud';
+  useWeapon(s, a, 1);
+  assert.ok(b.slowT > 4, 'the cloud slows a shielded racer too');
+  assert.equal(b.shield, true);
+  assert.equal(damage(s, b, 30, null, undefined, 'obstacle'), 0, 'an obstacle is parried');
+  assert.equal(b.shield, false);
+  assert.equal(damage(s, b, 30, null, undefined, 'obstacle'), 0, 'nothing else while it breaks');
+  run(s, 1);
+  assert.ok(damage(s, b, 30, null, undefined, 'obstacle') > 0);
+});
+
 test('combat: a barrel thrown behind explodes on the racer that follows, and nothing stays on the road', () => {
   const s = scene(['P01', 'P02'], ([a, b]) => { b!.distance = a!.distance - 8 * L; b!.speed = 9000; });
   const [a, b] = s.racers as [Racer, Racer];

@@ -22,9 +22,11 @@ import { GarageScreen, type PlayerPick } from './screens/garage.ts';
 import { MenuScreen, ModeScreen, OptionsScreen, PasswordScreen, TitleScreen, TrackScreen, type ModeChoice } from './screens/menus.ts';
 import { PodiumScreen, StandingsScreen, raceAwards } from './screens/podium.ts';
 import { audio, musicFor } from './audio/audio.ts';
+import { HINT_ART, HintBar, defaultHints } from './ui/hints.ts';
 import { ControlsScreen } from './screens/controls.ts';
 import { setWideContent } from './render/layout.ts';
 import { RaceScreen, trackBuilt, type RaceSetupOptions } from './screens/race-screen.ts';
+import { TrackCardScreen } from './screens/track-card.ts';
 import type { RaceExit } from './screens/race-menu.ts';
 
 export class Game {
@@ -37,6 +39,8 @@ export class Game {
   readonly save: SaveData;
   private current: Screen | null = null;
   private loading = 0;
+  private readonly hintBar: HintBar;
+  private hintArt = false;
   /** The players of this session, from the garage. */
   private picks: PlayerPick[] = [];
   private players = 1;
@@ -49,8 +53,13 @@ export class Game {
     this.store = store;
     this.input = input;
     this.art = new ArtSet(store);
+    // The button row over every screen (D347); its icons are small and load once.
+    this.hintBar = new HintBar(this.art);
+    stage.addChild(this.hintBar.root);
+    void this.art.load(HINT_ART).then(() => (this.hintArt = true));
     this.save = loadSave();
     audio.setVolumes(this.save.settings.music, this.save.settings.sfx);
+    audio.voicesOn = this.save.settings.voices;
   }
 
   private persist(): void {
@@ -108,6 +117,8 @@ export class Game {
     }
     this.current?.update(dt, presses);
     this.art.tick(dt);
+    const hints = this.current ? (this.current.hints ? this.current.hints() : defaultHints()) : null;
+    this.hintBar.set(hints, this.input.touch?.active ? 'none' : this.input.padCount() > 0 && this.hintArt ? 'pad' : 'keys');
   }
 
   // ------------------------------------------------------------ menus
@@ -176,12 +187,28 @@ export class Game {
 
   // ------------------------------------------------------------ races
 
-  private race(opts: RaceSetupOptions, done: (race: RaceState, exit: RaceExit) => void): void {
-    this.go(async () => {
+  /**
+   * A race: first the track card (D351) while the race builds behind it, then the race. `card` false
+   * (races started from the address, for the automated checks) goes straight to the race.
+   */
+  private race(opts: RaceSetupOptions, done: (race: RaceState, exit: RaceExit) => void, card = true): void {
+    const build = async () => {
       const screen = await RaceScreen.create(this.renderer, this.store, this.art, this.input, opts, done);
       if (import.meta.env.DEV) this.debug = screen.debug;
       return screen;
+    };
+    if (!card) return this.go(build);
+    const built = build();
+    built.catch((err: unknown) => {
+      console.error(err);
+      this.menu();
     });
+    const info = {
+      trackId: opts.trackId,
+      humans: opts.field.slice(0, opts.humans),
+      race: opts.championship && this.save.current ? { n: this.save.current.next + 1, of: this.save.current.tracks.length } : undefined,
+    };
+    this.go(() => TrackCardScreen.create(this.art, info, built, () => this.go(() => built)));
   }
 
   singleRace(track: string, difficulty: Difficulty): void {
@@ -238,7 +265,7 @@ export class Game {
       if (exit !== 'next') return this.title();
       const top = raceResults(race).slice(0, 3).map((r) => r.character);
       this.go(() => PodiumScreen.create(this.art, opts.trackId, top, raceAwards(race), () => this.title(), opts.field.slice(0, opts.humans)));
-    });
+    }, false);
   }
 }
 

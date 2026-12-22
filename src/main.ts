@@ -18,6 +18,7 @@ import { TouchPad } from './input/touch.ts';
 import { TextureStore } from './render/textures.ts';
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH, fitScreen, onWideContent, setStageExtra, stageExtra, wideContentShown } from './render/layout.ts';
 import { Game } from './game.ts';
+import { audio } from './audio/audio.ts';
 
 const RACE_PARAMS = ['players', 'racers', 'track', 'seed', 'diff', 'auto', 'skip', 'perf'];
 
@@ -89,6 +90,7 @@ async function boot(): Promise<void> {
   const q = new URLSearchParams(location.search);
   const store = await TextureStore.load(import.meta.env.BASE_URL, q.get('live') !== '1' && (import.meta.env.PROD || q.get('baked') === '1'));
   const input = new InputManager();
+  input.onPadPress = () => audio.wake();
   input.touch = new TouchPad({ ...content.texts.controls, ...content.texts.touch }, (id) => store.urlOf(id));
   const game = new Game(screen, app.renderer, store, input);
   // Development only: game and race state for the console and the automated checks.

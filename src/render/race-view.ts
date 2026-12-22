@@ -169,6 +169,8 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
     cloud: [] as Texture[],
     /** Water kit under every vehicle on a water track (D314, author: kit A), same canvas as the rear view. */
     waterKit: null as Texture | null,
+    /** Hay shield around the vehicle (INT-133, D360): Design's whole ring, opening, falling. */
+    shield: [] as Texture[],
     /** Start light, one texture per step of its sequence (INT-031). */
     lights: [] as Texture[],
     racers: new Map<string, RacerTextures>(),
@@ -254,7 +256,14 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
     jobs.push(store.rasterize(id, R.boost.padTexture[0] ?? 480, R.boost.padTexture[1] ?? 400, opt).then((t) => void tex.pads.push([id, t])));
   }
   defer('lf_fx_flame', size2('projectile'));
-  if (R.startArch && store.has(FINISH_ARCH)) want(FINISH_ARCH, size2('finishArch'));
+  // The track's own arch if it has one (INT-131: mooring poles on the lake of T07), kept under the arch's name.
+  const archId = (R.finishArchByTrack as Record<string, string | undefined>)[track.def.id] ?? FINISH_ARCH;
+  if ((R.startArch || R.finishArch) && store.has(archId)) {
+    jobs.push(store.rasterize(archId, ...size2('finishArch'), { ...opt }).then((t) => {
+      tex.sprites.set(FINISH_ARCH, t);
+      tex.anchors.set(t, anchorOf(archId));
+    }));
+  }
   const lights: Texture[] = [];
   if (store.has(START_LIGHT)) {
     const [lw, lh] = size2('startLight');
@@ -264,8 +273,14 @@ export async function loadRaceTextures(store: TextureStore, track: Track, racers
     const [kw, kh] = size2('vehicle');
     jobs.push(store.rasterize(WATER_KIT, kw, kh, { ...opt, padX: R.vehicleFramePad }).then((t) => void (tex.waterKit = t)));
   }
+  const shield: Texture[] = [];
+  if (SHIELD_FRAMES.every((id) => store.has(id))) {
+    const [sw, sh] = size2('vehicle');
+    SHIELD_FRAMES.forEach((id, i) => jobs.push(store.rasterize(id, sw, sh, { ...opt, padX: R.vehicleFramePad }).then((t) => void (shield[i] = t))));
+  }
   await Promise.all(jobs);
   tex.lights = lights;
+  tex.shield = shield;
 
   const [vw, vh] = size2('vehicle');
   // Some turn views draw past their 512 frame (combine bars, INT-030): the frame is widened to show them.
@@ -343,6 +358,8 @@ const MAX_SPRITES = 300;
 /** Pixels a ground point may sit below the crest line before the sprite is cut (rounding noise). */
 const CLIP_TOLERANCE = 3;
 const WATER_KIT = 'lf_fx_waterkit_rear';
+/** Hay shield frames (INT-133): on the 512 canvas of the rear views, laid over the vehicle like the kit. */
+const SHIELD_FRAMES = ['lf_fx_hay_shield_1', 'lf_fx_hay_shield_2', 'lf_fx_hay_shield_3'];
 /** Start/finish arch (INT-022): poles at x 120 and 1080 of its 1200 canvas, standing on the outer rumble edge. */
 const FINISH_ARCH = 'lf_prop_finish_arch';
 const ARCH_POLES = 960 / 1200;
@@ -624,15 +641,17 @@ export class RaceView {
     // A point-to-point race starts where its difficulty puts it (D314): the chequered line is drawn there too.
     const startSeg = race.linear ? Math.round(race.linear.startZ / track.def.segmentLength) : -1;
     const lineAt = (ps: ProjectedSegment) => ps.segment.band === 'start' || ps.segment.index === startSeg;
+    // The chequered band of the finish is wider than its line (D350): the line and the segments before it.
+    const chequerAt = (ps: ProjectedSegment) => lineAt(ps) || this.finishBand(track).has(ps.segment.index);
     for (const ps of proj.visible) {
-      const band = lineAt(ps) ? pal.start : pal[ps.segment.band];
+      const band = chequerAt(ps) ? pal.start : pal[ps.segment.band];
       if (ps.segment.water) {
         // A river under the road: the grass becomes water, edge to edge (author 11/12, D269).
         const w = pal.water ?? ['#5E8AA8', '#527E9C'];
-        this.strip(rm, ps, { ...band, grass: (ps.segment.band === 'dark' ? w[1] : w[0]) ?? '#5E8AA8' }, lineAt(ps));
+        this.strip(rm, ps, { ...band, grass: (ps.segment.band === 'dark' ? w[1] : w[0]) ?? '#5E8AA8' }, chequerAt(ps));
         continue;
       }
-      this.strip(rm, ps, band, lineAt(ps));
+      this.strip(rm, ps, band, chequerAt(ps));
       if (marks && markTex.length) this.groundSprites(ps, marks, markTex);
       else if (marks) this.groundMarks(g, ps, marks);
     }
@@ -675,11 +694,14 @@ export class RaceView {
         const [aw, ah] = ARCH_SIZE as [number, number];
         const width = (2 * RUMBLE_SHARE * ps.near.w) / ARCH_POLES;
         const h = (width * ah) / aw;
-        const arch = R.startArch ? this.tex.sprites.get(FINISH_ARCH) : undefined;
+        // The arch is back over the finish once the start is over (D350); a point-to-point start never has it.
+        const finishLine = ps.segment.band === 'start' && race.time >= R.startLightSeconds;
+        const arch = R.startArch || (R.finishArch && finishLine) ? this.tex.sprites.get(FINISH_ARCH) : undefined;
         const placed = arch ? this.place(arch, ps.near.x, ps.near.y, h, ps.clipY) : null;
         const a = placed ?? { x: Math.round(ps.near.x), y: Math.round(ps.near.y - h * R.startLightRaise) };
         const light = this.tex.lights[lightStep(race.countdown, race.countdownTotal, this.tex.lights.length)];
-        if (light && (placed || race.time < R.startLightSeconds)) {
+        // The light only belongs to the start: on the finish arch (D350) it is gone.
+        if (light && ((placed && R.startArch) || race.time < R.startLightSeconds)) {
           const lw = (width * LIGHT_WIDTH) / aw;
           const s = this.sprite(light);
           if (s) {
@@ -979,6 +1001,17 @@ export class RaceView {
     }
   }
 
+  /** Segments of the chequered band before each finish line (D350), once per track. */
+  private finishSegs: { track: Track; set: Set<number> } | null = null;
+  private finishBand(track: Track): Set<number> {
+    if (this.finishSegs?.track === track) return this.finishSegs.set;
+    const set = new Set<number>();
+    const n = track.segments.length;
+    for (const i of track.def.startSegments ?? []) for (let k = 1; k < R.finishLine.segments; k++) set.add((((i - k) % n) + n) % n);
+    this.finishSegs = { track, set };
+    return set;
+  }
+
   private strip(m: RoadMesh, ps: ProjectedSegment, c: { road: string; grass: string; rumble: string; lane: string | null }, chequer = false) {
     const { x: x1, y: y1, w: w1 } = ps.near;
     const { x: x2, y: y2, w: w2 } = ps.far;
@@ -989,7 +1022,8 @@ export class RaceView {
     m.quad(x1 + w1 + r1, y1, x1 + w1, y1, x2 + w2, y2, x2 + w2 + r2, y2, c.rumble);
     m.quad(x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, c.road);
     if (chequer) {
-      // Start/finish line: a chequered band across the road, two rows of ten squares.
+      // Start/finish line: a chequered band across the road, two rows of ten squares per segment, dark and
+      // light (D350: dark squares alone vanished on light roads and snow).
       const cols = 10;
       const rows = 2;
       for (let j = 0; j < rows; j++) {
@@ -999,10 +1033,11 @@ export class RaceView {
         const xb = x1 + ((x2 - x1) * (j + 1)) / rows;
         const wa = w1 + ((w2 - w1) * j) / rows;
         const wb = w1 + ((w2 - w1) * (j + 1)) / rows;
-        for (let i = (ps.segment.index + j) % 2; i < cols; i += 2) {
+        for (let i = 0; i < cols; i++) {
           const u0 = -1 + (2 * i) / cols;
           const u1 = -1 + (2 * (i + 1)) / cols;
-          m.quad(xa + u0 * wa, ya, xa + u1 * wa, ya, xb + u1 * wb, yb, xb + u0 * wb, yb, '#222222');
+          const dark = (i + ps.segment.index + j) % 2 === 0;
+          m.quad(xa + u0 * wa, ya, xa + u1 * wa, ya, xb + u1 * wb, yb, xb + u0 * wb, yb, dark ? R.finishLine.dark : R.finishLine.light);
         }
       }
       return;
@@ -1148,6 +1183,18 @@ export class RaceView {
     veh.position.set(Math.round(x), Math.round(y));
     veh.tint = tint;
     this.exhaust(r, first, x, y, size, flip ? -vw : vw, time);
+
+    // The hay shield (INT-133, D360): the whole ring while it is on; when it takes a hit, the ring
+    // opening for the first half of the break and the straw falling for the second, fading out.
+    const breaking = r.shieldT > 0 ? 1 - r.shieldT / COMBAT.shield.breakSeconds : -1;
+    const ring = r.shield ? this.tex.shield[0] : breaking >= 0 ? this.tex.shield[breaking < 0.5 ? 1 : 2] : undefined;
+    const s = this.sprite(ring);
+    if (s) {
+      s.height = size;
+      s.width = Math.max(2, Math.round((size * s.texture.width) / s.texture.height / 2) * 2);
+      s.position.set(Math.round(x), Math.round(y + (breaking >= 0.5 ? (breaking - 0.5) * size * 0.3 : 0)));
+      if (breaking >= 0.5) s.alpha = Math.min(1, (1 - breaking) * 3);
+    }
 
     if (r.slowT > 0) {
       // The rain falls and the lightning flashes as in Design's weapon_cloud clip (D319): rain every 0.7 s,

@@ -16,6 +16,7 @@ import { MenuScreen, ModeScreen, OptionsScreen, PasswordScreen, TitleScreen, Tra
 import { PodiumScreen, StandingsScreen } from '../../src/screens/podium.ts';
 import { loadRaceMenuArt } from '../../src/screens/race-menu.ts';
 import { loadTrack, trackBuilt } from '../../src/screens/race-screen.ts';
+import { TrackCardScreen } from '../../src/screens/track-card.ts';
 import { loadHudArt } from '../../src/ui/race-hud.ts';
 import { loadFonts } from '../../src/ui/fonts.ts';
 
@@ -129,6 +130,8 @@ async function bake(): Promise<void> {
   await loadRaceMenuArt(art);
   for (const id of tracks) {
     say(`race ${id}`);
+    // The track card before the race, with the track's postcard (D351, D360).
+    await screen(`card ${id}`, () => TrackCardScreen.create(art, { trackId: id, humans: [chars[0]!.id] }, Promise.resolve(), noop));
     const track = await loadTrack(id);
     const t = await loadRaceTextures(store, track, racers);
     await t.loadLater();

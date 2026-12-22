@@ -26,6 +26,8 @@ export type TitleId =
   | 'lf_ui_title_go'
   | 'lf_ui_title_finish'
   | 'lf_ui_title_win'
+  | 'lf_ui_title_podium_2'
+  | 'lf_ui_title_podium_3'
   | 'lf_ui_title_lose'
   | 'lf_ui_title_pause'
   | 'lf_ui_title_gameover'

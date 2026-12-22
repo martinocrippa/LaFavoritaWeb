@@ -178,7 +178,7 @@ export class FxWorld {
                 ...on,
               });
             }
-          } else if (e.other !== undefined && e.item) {
+          } else if (e.other !== undefined && e.item && e.item !== 'bump' && e.item !== 'obstacle') {
             this.add({ asset: 'lf_fx_impact', z, x, lift: 500, height: H.impact, life: 0.5, grow: 0.6, ...on });
             this.add({ asset: 'lf_fx_sparks', z, x, lift: 700, rise: 400, height: H.sparks, life: 0.4, grow: 0.5, spin: 3, ...on });
           }

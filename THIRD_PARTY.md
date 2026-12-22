@@ -13,3 +13,7 @@ These are bundled into the published game. Their licences travel with them.
 The full licence texts ship inside each npm package under `node_modules/` after `npm install`, next to the font files in `art/fonts/`, and in `licenses/` of the built site.
 
 Development-only tools (Vite, TypeScript) are not part of the published site.
+
+## Voices
+
+The pilots' spoken lines (`audio/voci/`) were generated with [ElevenLabs](https://elevenlabs.io) (free plan, non-commercial use). The note travels in `licenses/voci-elevenlabs.txt` of the built site.

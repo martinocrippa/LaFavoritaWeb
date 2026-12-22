@@ -123,10 +123,20 @@ export interface Texts {
   henSquawk?: string;
   /** Titles over the menus (D321/D322), by screen. */
   menuTitles?: { players?: string; mode?: string; difficulty?: string; track?: string; standings?: string };
+  /** What hurt a player, written under their portrait (D349), by cause; `ko` goes before it at an explosion. */
+  causes?: Record<string, string>;
+  /** Whose turn it is in the garage with two players or more (D352). */
+  garageTurn?: { turn?: string; done?: string };
+  /** Words of the track card before a race (D351). */
+  trackCard?: { race?: string };
+  /** Words of the button row at the bottom of every screen (D347). */
+  hints?: { choose?: string; back?: string; next?: string; change?: string; keyConfirm?: string; keyBack?: string };
   /** The players' cry on the podium: won, lost (author 11/12). */
   podiumShout?: { win?: string; lose?: string };
   finish: string;
   win: string;
+  /** Second or third at the end of a race: on the podium, not lost (D348). */
+  onPodium?: string;
   lose: string;
   podium: string;
   lap: string;
@@ -146,6 +156,8 @@ export interface Texts {
   /** Championship table: total points, points of the last race. */
   standings: { points: string; race: string };
   fullscreen: string;
+  /** Options: the drivers' spoken lines on or off (D354). */
+  voices?: string;
   music: string;
   sfx: string;
   keys: string;
@@ -242,8 +254,9 @@ export function validateContent(c: Content): string[] {
     for (let i = 1; i < table.length; i++) if ((table[i] as number) >= (table[i - 1] as number)) err(`points ${d.racers}: not strictly decreasing`);
   }
 
-  // 9 items: 7 weapons/bonuses in the slot (spec §8.2) + the drink (author 11/12, D269) + repair; fuel separate.
-  if (c.items.length !== 9) err(`items: expected 9, got ${c.items.length}`);
+  // 10 items: 7 weapons/bonuses in the slot (spec §8.2) + the drink (author 11/12, D269) + the hay shield
+  // (author 22/12, D360) + repair; fuel separate.
+  if (c.items.length !== 10) err(`items: expected 10, got ${c.items.length}`);
   for (const it of c.items) {
     if (it.slot === 'weapon') {
       if (!it.weights || it.weights.length !== 3) err(`${it.id}: weights must have 3 position bands`);

@@ -8,10 +8,11 @@
     "push": 0.2,
     "sideSegments": 0.5,
     "slowShare": 0.93,
-    "damage": 3,
-    "cooldownSeconds": 0.8,
+    "$d349": "Prova del 21/12 (D349): in gruppo si esplodeva e si volava in aria senza capire perché. Tamponamento da 3 a 1 punto con attesa da 0,8 a 1,2 s; niente più ribaltamenti fra mezzi (flipRobustnessGap 99: prima 2).",
+    "damage": 1,
+    "cooldownSeconds": 1.2,
     "flipSpeedShare": 0.75,
-    "flipRobustnessGap": 2
+    "flipRobustnessGap": 99
   },
   "obstacles": {
     "hitWidth": 0.3,
@@ -19,7 +20,7 @@
     "cooldownSeconds": 1,
     "soft":    { "speedShare": 0.55 },
     "solid":   { "damage": 10, "speedShare": 0, "flipAboveSpeedShare": 0.45 },
-    "fragile": { "damage": 3,  "speedShare": 0.8 },
+    "fragile": { "$d349": "da 3 a 1 (D349)", "damage": 1,  "speedShare": 0.8 },
     "animal":  { "fleeSeconds": 1.6, "fleeDistance": 1.6 },
     "byAsset": {
       "lf_prop_bale": "soft",
@@ -136,6 +137,7 @@
     }
   },
   "pickups": { "hitWidth": 0.5, "$respawnSeconds": "Autore 12/12: da 4 a 0,5 s, con un avversario davanti la cassa non si riusciva a prendere.", "respawnSeconds": 0.5, "$surpriseRepair": "D258: una cassa delle armi può dare una riparazione. Peso per fascia di posizione [testa, metà, coda] contro i pesi delle armi, moltiplicato per la vita che manca (0 a vita piena, pieno a vita zero).", "surpriseRepair": [8, 16, 24] },
+  "shield": { "$note": "Scudo di fieno (INT-133, D360): dopo aver parato, per breakSeconds l'anello si sfalda (fotogrammi 2 e 3 di Design) e nessun altro colpo passa: un colpo che fa danno e ribalta, o un barilotto che prende due volte, conta come uno.", "breakSeconds": 0.6 },
   "weapons": {
     "corn":   { "shots": 8, "intervalSeconds": 0.06, "speedShare": 0.9, "lifeSeconds": 1.2, "spread": 0.12, "hitWidth": 0.3, "slowShare": 0.75 },
     "apples": { "shots": 3, "intervalSeconds": 0.15, "speedShare": 0.8, "lifeSeconds": 1.4, "spread": 0.08, "hitWidth": 0.35, "slowShare": 0.65 },

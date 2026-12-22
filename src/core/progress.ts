@@ -41,6 +41,8 @@ export interface Settings {
   /** Volumes 0..1. */
   music: number;
   sfx: number;
+  /** The drivers' spoken lines (D354): off until switched on in the options (author 21/12). */
+  voices: boolean;
   /** Remapped keys and buttons (options). */
   controls: Controls;
 }
@@ -58,7 +60,7 @@ export interface SaveData {
 }
 
 export function newSave(): SaveData {
-  return { version: 1, groups: 1, won: [], current: null, records: {}, settings: { music: 0.8, sfx: 0.8, controls: defaultControls() } };
+  return { version: 1, groups: 1, won: [], current: null, records: {}, settings: { music: 0.8, sfx: 0.8, voices: false, controls: defaultControls() } };
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -95,6 +97,7 @@ export function parseSave(text: string | null): SaveData {
   if (isObj(raw.settings)) {
     save.settings.music = num(raw.settings.music, 0, 1, save.settings.music);
     save.settings.sfx = num(raw.settings.sfx, 0, 1, save.settings.sfx);
+    save.settings.voices = raw.settings.voices === true;
     save.settings.controls = restoreControls(raw.settings.controls);
   }
   if (isObj(raw.current) && validRun(raw.current)) save.current = raw.current as unknown as ChampionshipRun;

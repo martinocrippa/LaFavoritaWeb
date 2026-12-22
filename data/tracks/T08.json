@@ -1,6 +1,7 @@
 {
  "$note": "T08 Piani di Artavaggio, giornata limpida d'inverno (D314). Fatto da tools/tracks/make_t08.py: si cambia lo script, non questo file. Giro di Design (INT-107): partenza alla funivia, rettilineo coi banchi di neve, discesa a curve tra gli abeti, lungo lo skilift, rifugio con pupazzo, slittino e sci, salita con le staccionate, curvone verso le Grigne, arrivo. Fondo di neve: poca aderenza.",
  "id": "T08",
+ "speedScale": 0.97,
  "segmentLength": 200,
  "roadHalfWidth": 2000,
  "rumbleLength": 3,

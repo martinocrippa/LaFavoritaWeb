@@ -88,6 +88,10 @@ export interface Racer {
   slowT: number;
   blindT: number;
   jetT: number;
+  /** Hay shield on (INT-133, D360): it takes the next hit that is not a bump. */
+  shield: boolean;
+  /** Seconds of the shield breaking after it took a hit: nothing else gets through meanwhile. */
+  shieldT: number;
   /** Seconds of speed boost left: a pad on the road or the drink (author 11/12). */
   boostT: number;
   /** Top speed factor of this race: difficulty × track group × track (D265). */
@@ -126,7 +130,8 @@ export interface PropState {
 
 export type RaceEventType =
   | 'pickup' | 'fire' | 'hit' | 'bump' | 'flip' | 'boom' | 'respawn' | 'obstacle' | 'break' | 'flee'
-  | 'fuelOut' | 'refuel' | 'repair' | 'overtake' | 'overtaken' | 'finish' | 'explosion' | 'cloud' | 'jet' | 'boost';
+  | 'fuelOut' | 'refuel' | 'repair' | 'overtake' | 'overtaken' | 'finish' | 'explosion' | 'cloud' | 'jet' | 'boost'
+  | 'shield' | 'parry';
 
 export interface RaceEvent {
   type: RaceEventType;
@@ -212,16 +217,21 @@ export function tangible(r: Racer): boolean {
   return !r.finished && r.stun !== 'boom' && r.jetT <= 0;
 }
 
-/** Damage through robustness (D145); explosion at zero life (spec §7). Returns the damage applied. */
-export function damage(state: RaceState, r: Racer, amount: number, by: Racer | null, item?: string): number {
+/**
+ * Damage through robustness (D145); explosion at zero life (spec §7). Returns the damage applied.
+ * `cause` says what did it, for the player's HUD (D349): the weapon by default, else 'bump' or
+ * 'obstacle'; it rides on the hit event and, at zero life, on the explosion.
+ */
+export function damage(state: RaceState, r: Racer, amount: number, by: Racer | null, item?: string, cause: string | undefined = item): number {
   if (amount <= 0 || r.protect > 0 || r.finished || r.stun === 'boom' || r.jetT > 0) return 0;
+  if (parried(state, r, by, cause)) return 0;
   const scale = content.robustnessDamageScale[String(r.character.stats.robustness)] ?? 1;
   const dealt = Math.min(r.life, Math.round(amount * scale));
   r.life -= dealt;
   r.hitFlash = COMBAT.hitFlashSeconds;
   r.stats.damageTaken += dealt;
   if (by && by !== r && item) by.stats.attacks++; // weapon hits only, not bumps
-  emit(state, { type: 'hit', slot: r.slot, other: by?.slot, item, x: r.x, z: r.distance });
+  emit(state, { type: 'hit', slot: r.slot, other: by?.slot, item: cause, x: r.x, z: r.distance });
   if (r.life <= 0) {
     r.life = 0;
     r.stun = 'boom';
@@ -229,16 +239,36 @@ export function damage(state: RaceState, r: Racer, amount: number, by: Racer | n
     r.speed = 0;
     r.burst = null;
     if (by && by !== r) by.stats.explosions++;
-    emit(state, { type: 'boom', slot: r.slot, other: by?.slot, x: r.x, z: r.distance });
+    emit(state, { type: 'boom', slot: r.slot, other: by?.slot, item: cause, x: r.x, z: r.distance });
   }
   return dealt;
 }
 
+/** True while the hay shield covers `r` against a hit of `cause`: on or breaking (INT-133, D360). */
+export function shielded(r: Racer, cause: string | undefined): boolean {
+  return cause !== 'bump' && (r.shield || r.shieldT > 0);
+}
+
+/**
+ * The hay shield takes the hit (INT-133, D360, author 22/12): any hit but a bump between vehicles,
+ * which are frequent and light. The first one breaks it; while it breaks nothing else gets through.
+ */
+function parried(state: RaceState, r: Racer, by: Racer | null, cause: string | undefined): boolean {
+  if (!shielded(r, cause)) return false;
+  if (r.shield) {
+    r.shield = false;
+    r.shieldT = COMBAT.shield.breakSeconds;
+    emit(state, { type: 'parry', slot: r.slot, other: by?.slot, item: cause, x: r.x, z: r.distance });
+  }
+  return true;
+}
+
 /** Rollover: about two seconds without control (spec §7). */
-export function flip(state: RaceState, r: Racer, by: Racer | null): void {
+export function flip(state: RaceState, r: Racer, by: Racer | null, cause?: string): void {
   if (r.stun || r.protect > 0 || r.finished || r.jetT > 0) return;
+  if (parried(state, r, by, cause)) return;
   r.stun = 'flip';
   r.stunT = content.rules.life.flipStopSeconds;
   r.stats.flips++;
-  emit(state, { type: 'flip', slot: r.slot, other: by?.slot, x: r.x, z: r.distance });
+  emit(state, { type: 'flip', slot: r.slot, other: by?.slot, item: cause, x: r.x, z: r.distance });
 }

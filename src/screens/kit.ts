@@ -3,6 +3,7 @@
 // screen, height from the drawing's aspect), functional texts in Barlow Condensed 700 italic
 // (D218), and the wooden menu list of art/ui/lf_ui_menu.json.
 
+import type { Hint } from '../ui/hints.ts';
 import { Container, Sprite, Text, type Texture } from 'pixi.js';
 import menuJson from '../../art/ui/lf_ui_menu.json' with { type: 'json' };
 import titlesJson from '../../art/ui/lf_ui_titles.json' with { type: 'json' };
@@ -29,6 +30,8 @@ export interface Screen {
   readonly root: Container;
   update(dt: number, presses: NavPress[]): void;
   destroy(): void;
+  /** The button row it wants at the bottom (D347): absent = "A choose · B back", null = none. */
+  hints?(): Hint[] | null;
 }
 
 /** Loads the art a screen needs before it shows: id → texture at width w (and height h if given). */
@@ -225,6 +228,16 @@ export class MenuTitle {
     this.root.scale.set(1);
     this.root.position.set(at.cx, at.cy);
     if (this.text.width > at.maxWidth) this.root.scale.set(at.maxWidth / this.text.width);
+  }
+
+  /** Any words in the same style, centred at (cx, cy), at most maxWidth wide (the track card, D351). */
+  words(text: string, cx: number, cy: number, maxWidth: number): this {
+    this.text.text = text;
+    this.shadow.text = text;
+    this.root.scale.set(1);
+    this.root.position.set(cx, cy);
+    if (this.text.width > maxWidth) this.root.scale.set(maxWidth / this.text.width);
+    return this;
   }
 }
 

@@ -2,6 +2,7 @@
 // then the win/lose title and the results board; a confirm press after the board ends the screen.
 // (Until M2 this lived in main.ts and the game booted straight into it.)
 
+import { defaultHints, type Hint } from '../ui/hints.ts';
 import { Container, Text, type Renderer } from 'pixi.js';
 import { content, type Difficulty } from '../core/content.ts';
 import { FixedStep } from '../core/fixed-step.ts';
@@ -107,6 +108,8 @@ export class RaceScreen implements Screen {
       loadRaceMenuArt(art),
     ]);
     if (store.missing.length) console.info('placeholders for missing art:', [...new Set(store.missing)].join(', '));
+    // The players' drivers' spoken lines (D354) load with the race: in a race a line must be heard at once.
+    audio.preloadLines(race.racers.filter((r) => r.human).map((r) => r.character.subject));
     const screen = new RaceScreen(renderer, store, art, input, opts, race, textures, hudArt, onDone);
     // Effects, shots and the computer's turn views are rasterised while the start lights count down.
     void textures.loadLater();
@@ -240,6 +243,11 @@ export class RaceScreen implements Screen {
     }
     const t2 = performance.now();
     this.measure(elapsed, t1 - t0, t2 - t1);
+  }
+
+  /** The button row (D347): only when a menu is open (pause, end of the race), never while racing. */
+  hints(): Hint[] | null {
+    return this.menu ? defaultHints() : null;
   }
 
   /** Shows `menu` (or none), closing the one open. */

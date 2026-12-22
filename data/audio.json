@@ -76,6 +76,13 @@
     "boost":     { "priority": 3, "layers": [
       { "wave": "sawtooth", "f0": 220, "f1": 880, "dur": 0.35, "gain": 0.09 },
       { "wave": "noise", "dur": 0.4, "gain": 0.1, "filter": { "type": "bandpass", "freq": 2400 } } ] },
+    "shield":    { "priority": 2, "$note": "D360: lo scudo di fieno si accende, un fruscio di paglia e due note che salgono", "layers": [
+      { "wave": "noise", "dur": 0.25, "gain": 0.15, "filter": { "type": "highpass", "freq": 3000 } },
+      { "wave": "triangle", "f0": 392, "f1": 392, "dur": 0.08, "gain": 0.18 },
+      { "wave": "triangle", "f0": 587, "f1": 587, "dur": 0.12, "gain": 0.18, "delay": 0.08 } ] },
+    "parry":     { "priority": 3, "$note": "D360: lo scudo para il colpo, un tonfo morbido e la paglia che si sparge", "layers": [
+      { "wave": "triangle", "f0": 220, "f1": 110, "dur": 0.15, "gain": 0.28 },
+      { "wave": "noise", "dur": 0.45, "gain": 0.2, "delay": 0.05, "filter": { "type": "highpass", "freq": 2500 } } ] },
     "respawn":   { "priority": 1, "layers": [
       { "wave": "triangle", "f0": 400, "f1": 800, "dur": 0.2, "gain": 0.15 } ] },
     "countdown": { "priority": 5, "layers": [
@@ -145,6 +152,8 @@
       { "wave": "sawtooth", "f0": 145, "f1": 100, "dur": 0.2, "gain": 0.2, "delay": 0.32, "filter": { "type": "bandpass", "freq": 420 } } ] }
   },
   "$voices": "Versi dei piloti (audio spec, Vocalizzi; D334): sintetizzati da Code. Si sentono quando il pilota di un giocatore viene colpito, si ribalta o esplode (al massimo ogni 3 s), quando lo si sceglie nel garage e quando vince.",
+  "voiceLineGain": 1.0,
+  "$voiceLines": "Battute parlate dei piloti (D354): file in public/audio/voci/, elenco in data/voice-lines.json, fatti da tools/voices/make-voices.ts. voiceLineGain è il loro volume, sotto quello degli effetti.",
   "$files": "File veri (D333): un effetto con \"file\" (es. \"audio/sfx/hit.ogg\") suona la registrazione al posto degli strati, che restano finché il file non è caricato o se manca. La musica: un pezzo per voce del catalogo dell'audio spec, file vuoto = silenzio. I file stanno in public/audio/ (si pubblicano così come sono); formati: .ogg e .m4a non vanno bene ovunque, meglio .mp3 (Chromium 92 sul Pi e Safari). Le piste scelgono il pezzo in data/tracks.json (music).",
   "music": {
     "main_theme":    { "file": "", "gain": 0.7 },

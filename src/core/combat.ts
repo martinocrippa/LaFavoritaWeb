@@ -4,7 +4,7 @@
 import { content } from './content.ts';
 import { boost } from './boost.ts';
 import {
-  COMBAT, PHYSICS, damage, emit, flip, itemById, loopDelta, maxSpeedOf, tangible,
+  COMBAT, PHYSICS, damage, emit, flip, itemById, loopDelta, maxSpeedOf, shielded, tangible,
   type Projectile, type RaceState, type Racer,
 } from './state.ts';
 
@@ -98,6 +98,10 @@ export function useWeapon(state: RaceState, r: Racer, dir: 1 | -1): void {
     } else if (id === 'drink') {
       // The drink (author 11/12, choice B): the same push as a pad, longer.
       boost(state, r, PHYSICS.boost.drinkSeconds, id);
+    } else if (id === 'shield') {
+      // The hay shield (INT-133, D360): on until it takes a hit.
+      r.shield = true;
+      emit(state, { type: 'shield', slot: r.slot });
     }
     return;
   }
@@ -189,9 +193,12 @@ function hitRacer(state: RaceState, p: Projectile, o: Racer): void {
     explode(state, p);
     return;
   }
+  // A shielded racer is not slowed or blinded either: the shield takes the whole hit (D360).
+  const guarded = shielded(o, p.item);
   damage(state, o, item?.damage ?? 0, owner, p.item);
+  if (guarded) return;
   o.speed *= tune.slowShare ?? 1;
-  if (item?.canFlip) flip(state, o, owner);
+  if (item?.canFlip) flip(state, o, owner, p.item);
   if (item?.blindSeconds) o.blindT = item.blindSeconds;
 }
 
@@ -206,8 +213,9 @@ function explode(state: RaceState, p: Projectile): void {
     if (!tangible(o) || o === owner) continue;
     if (Math.abs(loopDelta(state, o.distance, p.z)) > (tune.radiusSegments ?? 3) * L) continue;
     if (Math.abs(o.x - p.x) > (tune.radiusWidth ?? 0.9)) continue;
+    const guarded = shielded(o, 'barrel');
     damage(state, o, dmg, owner, 'barrel');
-    o.speed *= tune.slowShare ?? 0.2;
+    if (!guarded) o.speed *= tune.slowShare ?? 0.2;
   }
 }
 
@@ -247,13 +255,13 @@ export function racerContacts(state: RaceState): void {
       if (Math.abs(dz) >= L * bump.sideSegments) {
         const [front, rear] = dz > 0 ? [a, b] : [b, a];
         rear.speed = Math.min(rear.speed, front.speed * bump.slowShare);
-        damage(state, a, bump.damage, b);
-        damage(state, b, bump.damage, a);
+        damage(state, a, bump.damage, b, undefined, 'bump');
+        damage(state, b, bump.damage, a, undefined, 'bump');
         emit(state, { type: 'bump', slot: rear.slot, other: front.slot, item: 'rear', x: rear.x, z: rear.distance });
       } else emit(state, { type: 'bump', slot: a.slot, other: b.slot, item: 'side', x: (a.x + b.x) / 2, z: (a.distance + b.distance) / 2 });
       // A strong side hit at speed can roll the much lighter vehicle over.
       const [strong, weak] = ra >= rb ? [a, b] : [b, a];
-      if (Math.abs(ra - rb) >= bump.flipRobustnessGap && Math.abs(dz) < L * 0.5 && strong.speed > maxSpeedOf(strong) * bump.flipSpeedShare) flip(state, weak, strong);
+      if (Math.abs(ra - rb) >= bump.flipRobustnessGap && Math.abs(dz) < L * 0.5 && strong.speed > maxSpeedOf(strong) * bump.flipSpeedShare) flip(state, weak, strong, 'bump');
     }
   }
 }
@@ -289,11 +297,11 @@ export function obstacleContacts(state: RaceState, r: Racer, before: number): vo
       } else if (p.kind === 'fragile') {
         p.broken = true;
         r.speed *= o.fragile.speedShare;
-        damage(state, r, o.fragile.damage, null);
+        damage(state, r, o.fragile.damage, null, undefined, 'obstacle');
         emit(state, { type: 'break', slot: r.slot, item: p.def.asset, x: p.def.offset, z: p.def.segment * L });
       } else {
-        damage(state, r, o.solid.damage, null);
-        if (pct > o.solid.flipAboveSpeedShare) flip(state, r, null);
+        damage(state, r, o.solid.damage, null, undefined, 'obstacle');
+        if (pct > o.solid.flipAboveSpeedShare) flip(state, r, null, 'obstacle');
         r.speed *= o.solid.speedShare;
         // Stopped dead without rolling over: it sets off again with a push (author 12/12, comeback).
         if (!r.stun) boost(state, r, PHYSICS.boost.restartSeconds);

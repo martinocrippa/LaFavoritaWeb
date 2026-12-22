@@ -1,0 +1,8 @@
+Voci dei piloti / Pilot voices
+
+Le battute parlate dei piloti (audio/voci/) sono state generate con ElevenLabs
+(https://elevenlabs.io), piano gratuito, uso non commerciale.
+Voci create con Voice Design, prompt in data/voices.json.
+
+The pilots' spoken lines (audio/voci/) were generated with ElevenLabs
+(https://elevenlabs.io), free plan, non-commercial use.

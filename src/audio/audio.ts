@@ -11,6 +11,7 @@ import { maxSpeedOf, type RaceEvent, type RaceState, type Racer } from '../core/
 import { LOGICAL_WIDTH, splitLayout } from '../render/layout.ts';
 import { climbOf, segmentAt } from '../engine/track.ts';
 import { MUSIC, SongPlayer } from './music.ts';
+import { voiceFile, voiceFiles } from './voices.ts';
 
 export interface SoundLayer {
   wave: OscillatorType | 'noise';
@@ -47,6 +48,8 @@ export interface EngineFamily {
 }
 export interface AudioData {
   maxVoices: number;
+  /** Volume of the drivers' spoken lines (D354). */
+  voiceLineGain?: number;
   variation: { pitch: number; gain: number; engineWander: number; enginePutt: number; offThrottle: number };
   aiEventGain: number;
   engines: Record<string, EngineFamily>;
@@ -118,6 +121,9 @@ export function viewPans(humans: number): number[] {
 const AI_HEARD = new Set(['boom', 'explosion']);
 /** Seconds between two complaints of the same driver. */
 const VOICE_GAP = 3;
+/** Spoken lines: at most this many decoded at once; one that loads later than LINE_LATE s is not said. */
+const LINE_CACHE = 40;
+const LINE_LATE = 1.5;
 
 /**
  * The sounds of a frame's race events, loudest priority first, at most `max`. An event belongs to
@@ -182,6 +188,12 @@ class Audio {
   private volumes = { music: 0.8, sfx: 0.8 };
   /** Decoded recordings by path; null while loading or when the file could not be read. */
   private readonly buffers = new Map<string, AudioBuffer | null>();
+  /** Spoken lines loaded, oldest first: only the last LINE_CACHE stay decoded (memory of the Pi). */
+  private readonly lineOrder: string[] = [];
+  /** Spoken lines on (options, D354; off by default). */
+  voicesOn = false;
+  /** The line being spoken: a new one cuts it. */
+  private speaking: AudioBufferSourceNode | null = null;
   /** The piece wanted now (kept before the audio opens) and the one playing. */
   private wanted = '';
   private playing: { id: string; stop: () => void } | null = null;
@@ -199,7 +211,16 @@ class Audio {
     };
     window.addEventListener('keydown', open);
     window.addEventListener('pointerdown', open);
-    // Gamepads give no user activation: Chrome still opens the audio once a key or a click came.
+    // Where the browser lets a page play without a gesture (the Pi's kiosk has the autoplay flag) the audio
+    // opens at once; elsewhere a key, a click or a gamepad button (wake) opens it. On the Pi only gamepads
+    // are used: before this the audio never opened there (play-test 21/12).
+    this.start();
+  }
+
+  /** Opens or resumes the audio; called on every gamepad press (gamepads give no keydown). */
+  wake(): void {
+    if (this.ctx?.state === 'running') return;
+    this.start();
   }
 
   private start(): void {
@@ -426,6 +447,57 @@ class Audio {
   /** The driver's own noise (audio spec, "Vocalizzi"): bray, whinny, crow, laugh… */
   voice(subject: string, gain = 1, pan = 0): void {
     if (AUDIO.sounds[`voice:${subject}`]) this.play(`voice:${subject}`, gain, pan);
+  }
+
+  /**
+   * A driver's spoken line (D354), when it has a recording made from these words: heard over the effects,
+   * cutting the line before it; dropped if it takes more than LINE_LATE seconds to load. True when the
+   * line has a recording (the caller then leaves out the driver's noise, not to talk over it).
+   */
+  line(subject: string, situation: string, text: string, pan = 0): boolean {
+    const file = this.voicesOn ? voiceFile(subject, situation, text) : null;
+    if (!file) return false;
+    if (!this.ctx) return true;
+    const asked = this.ctx.currentTime;
+    void this.loadLine(file).then((buf) => {
+      const ctx = this.ctx;
+      if (!buf || !ctx || ctx.state !== 'running' || ctx.currentTime - asked > LINE_LATE) return;
+      try {
+        this.speaking?.stop();
+      } catch {
+        // already ended
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const gain = ctx.createGain();
+      gain.gain.value = AUDIO.voiceLineGain ?? 1;
+      const out = ctx.createStereoPanner();
+      out.pan.value = pan;
+      src.connect(gain);
+      gain.connect(out);
+      out.connect(this.sfx!);
+      src.start();
+      this.speaking = src;
+      src.onended = () => {
+        if (this.speaking === src) this.speaking = null;
+      };
+    });
+    return true;
+  }
+
+  /** Loads the recorded lines of these drivers ahead (the players' drivers, before a race). */
+  preloadLines(subjects: string[]): void {
+    if (!this.voicesOn) return;
+    for (const s of subjects) for (const f of voiceFiles(s)) void this.loadLine(f);
+  }
+
+  private async loadLine(file: string): Promise<AudioBuffer | null> {
+    const buf = await this.load(file);
+    const i = this.lineOrder.indexOf(file);
+    if (i >= 0) this.lineOrder.splice(i, 1);
+    this.lineOrder.push(file);
+    while (this.lineOrder.length > LINE_CACHE) this.buffers.delete(this.lineOrder.shift()!);
+    return buf;
   }
 
   /** One frame of a race: engines of the humans and of the nearest opponent, then the events. */
